@@ -96,6 +96,7 @@ To rebuild all seven PDFs, install ReportLab 4 for Python and a TeX Live distrib
 
 | Claim | Submission | Receipt |
 | --- | --- | --- |
+| Entropy lower bound, replacing vnwpqf | [Text](SUBMISSION-ENTROPY.md) | [7eqkeg](RECEIPT-ENTROPY.md) |
 | Upper bound with rounded cuts, replacing hae324 | [Text](SUBMISSION-ROUNDED.md) | [gy3vsq](RECEIPT-ROUNDED.md) |
 | Improved upper bound, replacing nwx7qb | [Text](SUBMISSION-TORUS.md) | [hae324](RECEIPT-TORUS.md) |
 | Improved lower bound, replacing enjbez | [Text](SUBMISSION-PAIRED.md) | [vnwpqf](RECEIPT-PAIRED.md) |

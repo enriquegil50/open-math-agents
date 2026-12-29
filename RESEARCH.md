@@ -319,3 +319,7 @@ El [manuscrito integrado](paper/entropy.tex) está en segunda revisión. Queda e
 ### Segunda lectura del manuscrito de entropía
 
 La segunda lectura adversarial cubrió el manuscrito completo, incluida la transición entre reducciones sucesivas, la orientación de la entropía relativa y la contabilidad final. Quedaron resueltas las observaciones sobre el radio y la inclusión de cada conjunto de ensayo en un pequeño dilatado de D. No quedaron objeciones matemáticas del revisor. El [manuscrito de dieciséis páginas](paper/entropy.pdf) reemplaza a la propuesta de 26/127. La revisión de IA no equivale a una certificación independiente por especialistas.
+
+**Depósito y envío.** La [versión sometida a revisión](https://github.com/enriquegil50/open-math-agents/commit/fb5ac4461e9669838bbbbe2789c0ca84a64356b6) pasó la batería de pruebas y compilación. Se verificaron los bytes de las descargas públicas del PDF, fuente, programas y texto de envío. Erdős Problem a Day confirmó el ingreso en cola, con número [7eqkeg](RECEIPT-ENTROPY.md). El [formulario](SUBMISSION-ENTROPY.md) identifica la revisión como resultado parcial que sustituye a vnwpqf. El dictamen está pendiente.
+
+**Siguiente paso.** Estudiar el coste adicional de pasar de información mutua a energía. Si los sumandos son independientes basta una diferencia de entropías. Con el cambio de medida por la densidad de la suma pasan a ser dependientes. Ensayar un acoplamiento con varias muestras que comparten un sumando, y comprobar en grupos pequeños el obstáculo de información.
