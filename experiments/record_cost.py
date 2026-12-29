@@ -165,6 +165,49 @@ def mass_and_frontier():
     print("Variable trees:", stats)
 
 
+def annulus():
+    from collections import Counter
+    # Uniform rho on a small discrete cube. Sum_ux of convolution
+    # counts squared equals the count obtained by pairing differences.
+    pairs = bad = 0
+    shifts = list(product(range(3), repeat=2))
+    universe = list(product(range(3), repeat=2))
+    def add(a, b):
+        return a[0]+b[0], a[1]+b[1]
+    def sub(a, b):
+        return a[0]-b[0], a[1]-b[1]
+    def ann(d):
+        return 2 <= d[0]**2+d[1]**2 <= 5
+    noise = Counter(sub(a, b) for a, b in product(shifts, repeat=2))
+    fail = sum(k for d, k in noise.items() if not ann(d))
+    for mask in range(1, 1 << len(universe)):
+        points = {p for j, p in enumerate(universe) if mask >> j & 1}
+        irregular = {p for p in points
+                     if not any(ann(sub(p, q)) for q in points)}
+        def counts(X):
+            sums = Counter(add(v, t) for v in X for t in shifts)
+            n = sum(k*k for k in sums.values())
+            assert n == sum(noise[sub(a,b)] for a, b in product(X, repeat=2))
+            assert len(sums)*n >= (len(X)*len(shifts))**2
+            return n
+        assert counts(irregular) <= len(irregular)*fail
+        bad += counts(points) > len(points)*fail
+        pairs += 1
+    assert bad > 0
+    assert 4*45000**2*F(3, 2) < 120000**2 and 120000 < 2**17
+    total = 0
+    for m in range(1, 500):
+        for h in range(m//100+1):
+            lo = (m-h)*39994**2
+            hi = (m-h)*50006**2+h*120006**2
+            assert m*30000**2 < lo <= hi < m*60000**2
+            assert 10000*m*39994**2 >= hi and m*50006**2 <= 1024*lo
+            total += 1
+    print("Annular tests:", total, "bounds,", pairs, "sets,", bad,
+          "failures if using all points.")
+
+
+
 def balance():
     for k in range(64, 512):
         lam = F(k-1, k)
@@ -188,3 +231,4 @@ if __name__ == "__main__":
     digits()
     mass_and_frontier()
     balance()
+    annulus()

@@ -40,6 +40,8 @@ The [previous paper](paper/torus-centres.pdf) and [source](paper/torus-centres.t
 
 On the full boxes $N=q^D$, any construction satisfying the three requirements in the supplement must actually use at least $\exp((\log N)^{9/13-o(1)})$ colours. Thus varying the dimensions and branching of these records cannot improve the main power. The argument counts images of the maps, allowing joint encodings. It includes point-dependent lists and dictionaries with a point-dependent choice of shift.
 
+An [annular variant](notes/annulus.md) retains these conclusions when centre agreement is required only at the tested distances and only on a fixed positive proportion of blocks selected at one endpoint.
+
 The result is a **limitation of the construction**. Arbitrary valid colourings need not meet these three requirements. The lower estimate for $h(N)$ is the separate one obtained from Roth's theorem.
 
 ### Several fixed shifts
