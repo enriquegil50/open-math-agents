@@ -9,6 +9,8 @@ check:
 	$(PYTHON) experiments/schedule.py
 	$(PYTHON) experiments/lower_checks.py
 	$(PYTHON) experiments/torus.py
+	$(PYTHON) experiments/energy_split.py
+	$(PYTHON) experiments/sign_layers.py
 
 paper:
 	mkdir -p .build
@@ -17,5 +19,7 @@ paper:
 	cp .build/alternating-shells.pdf paper/alternating-shells.pdf
 	cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=../.build decreasing-caps.tex
 	cp .build/decreasing-caps.pdf paper/decreasing-caps.pdf
+	cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=../.build paired-shifts.tex
+	cp .build/paired-shifts.pdf paper/paired-shifts.pdf
 	cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=../.build torus-centres.tex
 	cp .build/torus-centres.pdf paper/torus-centres.pdf

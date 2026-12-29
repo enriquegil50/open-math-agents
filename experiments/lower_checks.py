@@ -166,8 +166,8 @@ def late_expansion():
     print(f"Copying an expanded side: {checks} instances, {decreases} decreases.")
 
 
-def audit_stages():
-    """Exact ceilings and bounds for the two regimes in decreasing-caps.tex.
+def audit_stages(paired=False):
+    """Exact ceilings and bounds for the the two cap schedules.
 
     L is integral. Determine the stopping index by bracketing log L
     with rational bounds for log 2, using the bit length as well.
@@ -181,11 +181,25 @@ def audit_stages():
             hi = Fr(694*(t+1), 1000)
             k = (2*L-1).bit_length()
             J = k
-            while 4*2**(k-J+1) < lo:
-                J -= 1
-            # Verify uniqueness of the terminal dyadic scale in the interval.
-            end = 2**(k-J)
-            assert hi <= 8*end and 4*end < lo
+            if paired:
+                # Compare H_*^13 to dyadic powers. With the new schedule
+                # only take powers of two for a tight rational log bracket.
+                if L != 2**t:
+                    continue
+                a = Fr(693147180559945309, 10**18)*t
+                b = Fr(693147180559945310, 10**18)*t
+                minimum = L**3*a**52
+                maximum = L**3*b**52
+                while (2**(k-J+1))**13 < minimum:
+                    J -= 1
+                end = 2**(k-J)
+                assert end**13 < minimum <= maximum <= (2*end)**13
+                hi = 2*end
+            else:
+                while 4*2**(k-J+1) < lo:
+                    J -= 1
+                end = 2**(k-J)
+                assert hi <= 8*end and 4*end < lo
             cumulative = c0*L**2
             expansions, losses = 0, Fr(0)
             for j in range(J):
@@ -207,14 +221,15 @@ def audit_stages():
                 cumulative += 1002*(lam**2+lam)
                 assert cumulative <= c1*L*L
                 expansions += early_phases*early_sum+late_sum
-                # Discard fixed constants in the comparison to L^3*lam/sqrt(log L).
+                # Discard fixed constants in the comparison to L^3*lam/sqrt(cutoff).
                 assert a**24*L**2*hi <= 10**36*lam**2*q**2
                 losses += zeta
                 count += 1
                 possible_late += B*q <= lam
             assert expansions < L**12-1 and losses < Fr(4, 10**6)
             starts += 1
-    print(f"Budgets: {count} stages for {starts} initial parameters, "
+    tag = "paired" if paired else "original"
+    print(f"Budgets ({tag}): {count} stages for {starts} initial parameters, "
           f"{possible_late} with cap allowing the late procedure.")
 
 
@@ -226,3 +241,4 @@ if __name__ == "__main__":
     reset_test()
     late_expansion()
     audit_stages()
+    audit_stages(paired=True)

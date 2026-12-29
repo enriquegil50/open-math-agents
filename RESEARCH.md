@@ -2,9 +2,9 @@
 
 ## Estado
 
-**Propuesta de resultado parcial para el problema 160.** El [manuscrito](paper/alternating-shells.pdf) da log h(N) ≪ (log N)^(17/24) (log log N)² para todo N suficientemente grande. Es una cota superior. El orden de h(N) permanece abierto. El [código](experiments/) comprueba componentes finitos. La demostración asintótica es independiente de las ejecuciones.
+**Dos cotas propuestas para el problema 160.** El [argumento inferior](paper/paired-shifts.pdf) propone log h(N) ≫ (log N)^(26/127) mediante una cota para Roth. El [argumento superior](paper/torus-centres.pdf) da log h(N) ≪ (log N)^(7/10)(log log N)^(13/10). El orden de h(N) permanece abierto. Se sigue investigando. Los depósitos, las revisiones adversariales por IA y los envíos se registran en las entradas cronológicas. El [código](experiments/) comprueba componentes finitos. Las demostraciones asintóticas son independientes de las ejecuciones.
 
-Se han completado las lecturas adversariales internas por IA y las correcciones. El siguiente paso es la evaluación matemática externa. Las entradas que siguen son cronológicas. Los borradores v1 y v2 se conservan para reconstruir el trabajo y están superados por el manuscrito.
+Las entradas son cronológicas. En particular el primer manuscrito superior y los borradores v1 y v2 quedan superados. El trabajo no publicado está al final del cuaderno.
 
 ## Fuentes de partida
 
@@ -149,3 +149,50 @@ El [manuscrito revisado](paper/torus-centres.pdf) mejora el exponente superior d
 ### Depósito de la revisión superior · 29 de diciembre de 2026
 
 La [versión de 12 páginas](https://github.com/enriquegil50/open-math-agents/blob/de36e034c64da2185ce2b88a50604ccafef21031/paper/torus-centres.pdf) quedó fijada en de36e03 junto con las pruebas. PDF y programa descargados de la revisión pública coincidieron byte por byte con los archivos locales. El [formulario](SUBMISSION-TORUS.md) identifica la nueva cota como revisión de nwx7qb. El sitio recibió la revisión como [hae324](RECEIPT-TORUS.md), a la espera de evaluación.
+
+### Vía directa para la parte inferior · capas de signos
+
+Para una capa $A\in \{0,\ldots,r-1\}^m$ y un signo $v\in\mathbb F_2^m$ consideré el color $c_A(v)$ del punto $\sum_i (-1)^{v_i}3^{A_i}a_i$ tras un traslado fijo. Sean $S\ne0$ una máscara binaria y $B=A+S$, sin rebasar el tope de las capas. Los puntos asociados a $(B,v),(A,v),(A,v+S),(B,v+S)$ son una progresión. Basta evitar la anulación de las subsumas con signos, por ejemplo por separación de dígitos. Luego no pueden darse juntas las igualdades de colores dentro de A y dentro de B en esa pareja de signos. Mantener sólo estas restricciones define un modelo auxiliar.
+
+En la versión cíclica se toma la suma de capas módulo r. Para r impar al menos 3, sirve el grupo de orden $Q=(3^r-1)/2$, coprimo con 6. La etiqueta de borde de la reducción de dígitos convierte una coloración de $[Q]$ en una del grupo con coste adicional constante en bits. La probabilidad de anulación de cada subsuma no vacía es $1/Q$ con coeficientes independientes uniformes. Hay a lo sumo $(1+2r)^m-1$ subsumas que comprobar. Así se realiza el modelo al menos para $m<\log Q/\log(1+2r)$. Para r=2 esta realización no ofrece dimensiones crecientes.
+
+**Dos límites del modelo.**
+
+- En el ciclo impar, para S fija no nula y v fijo, las capas A con $c_A(v)=c_A(v+S)$ no son consecutivas en ninguna órbita de longitud r. Su proporción es a lo sumo $(r-1)/(2r)$. Al promediar también en S y v y añadir el caso S=0 la cota superior es $2^{-m}+(1-2^{-m})(r-1)/(2r)$. Cauchy da una cota inferior de $1/k$ para k colores. Con dos colores se deduce $2^m\le r+1$. Para tres o más el argumento ya no da crecimiento.
+- En el ciclo de dos capas supóngase además que cada fila es lineal en los signos y devuelve $\ell$ bits. La matriz sobre $\mathbb F_2$ con entrada $H(A,B)=1_{c_A(A+B)=0}$ tiene rango a lo sumo $\sum_{j\le\ell}\binom mj$, pues cada fila es un polinomio de grado a lo sumo $\ell$ en B. El producto entrada a entrada de H y su traspuesta es la identidad, así que el cuadrado de este rango es al menos $2^m$. Esto exige $\ell=\Omega(m)$ bajo esas dos hipótesis. No vale trasladar el cálculo a las capas con extremos, donde sólo se controlan las parejas comparables, ni suponer que la coloración original es lineal.
+
+[sign_layers.py](experiments/sign_layers.py) valida exhaustivamente 6752, 3840 y 108 restricciones individuales de tres tablas de dos colores. Con la opción `--search` y python-sat 1.9.dev28 se reproducen los ensayos SAT. En las capas con extremos y r=2 se encuentran filas lineales de un bit para m=5 y dos bits para m=8. Con un bit para m=6 se agotó el presupuesto, sin decisión. Los resultados del solver no se utilizan en las demostraciones.
+
+**Siguiente paso.** Investigar la pérdida en el paso de energía alta a estructura aditiva y buscar una forma de incorporar las parejas complementarias sin imponer linealidad a las filas. En la parte superior hay que abordar la protección simultánea de cortes y escalas, pues el cálculo para un único desplazamiento alcanza una barrera de potencia.
+
+### Dos muestras de signos y una nueva vía por la energía
+
+El intento de arreglar la representación espectral con un código binario de longitud $O(k\log(1/\theta))$ y distancia mínima k falla por el peso de la diagonal. Para dos palabras a distancia k la contribución puede ser de orden $\theta^k$. Por cada palabra hay a lo sumo $\binom{O(k\log(1/\theta))}k$ parejas a esa distancia. Esto no alcanza a compensar la pareja de la palabra consigo misma. Tampoco una sola comparación de momentos impares y pares soluciona la normalización.
+
+**Primer avance posterior a los depósitos.** [Borrador de reducción de la diferencia de energías](notes/energy-gap-v1.md). Desde un testigo W de energía b para f tomo $h=f*\mu_W$ y una muestra de desplazamientos de ley f con umbrales aleatorios. Exijo que todos los valores de h en los desplazamientos de un punto pasen su umbral. El punto decisivo es seleccionar muchas tuplas que sean traslaciones de la misma tupla y tomar como V el mayor conjunto de puntos que pasan en W. Los puntos malos se cuentan en un dominio ampliado. Así se obtiene otro conjunto X de traslaciones para el cual la energía de $f*\mu_V$ sobre X retiene casi toda b. Si la energía sobre V ya era grande se sigue directamente con V. La diferencia entre los logaritmos de la energía total y la observada se reduce a la mitad con error controlado.
+
+La primera lectura adversarial examinó el argumento y la prueba base. No dejó objeciones de fondo. Pidió explicitar la contención del Bohr anterior en D, el control del soporte, el cambio de dominio de referencia y el uso de nombres distintos para dos parámetros. La aplicación propuesta mejora el orden inferior de $\log h(N)$ a $(\log N)^{1/5}\exp(c\sqrt{\log\log N})$ para un $c>0$. Es un borrador, sin arbitraje humano. Queda por hacer una comprobación independiente de la redacción definitiva.
+
+**Vía para mejorar la potencia.** El coste de la última reducción depende del supremo de f, incluso cuando su energía es pequeña. Estoy probando separar f en bandas de amplitud comparable, trasladar muchas copias independientes de cada banda dispersa para que cubran una proporción controlada del grupo y promediar las autocorrelaciones. Las copias distintas añaden un término constante que se puede hacer pequeño. Quiero expresar el nuevo coste sólo en función del cociente de energías y ajustar la precisión en cada paso. Esto permitiría reducir la diferencia con un coste polinómico en su logaritmo.
+
+### Reducción polinómica del coste final
+
+[Versión 2](notes/polynomial-terminal-v2.md) sustituye la etapa final del manuscrito de recortes. Se permite una lista de funciones no negativas. La energía es la suma de las energías de las componentes. Se separan por tamaño y se toma el máximo de varias copias trasladadas al azar con una normalización cuadrática. Las copias diferentes sólo añaden un error uniforme, mientras que los términos diagonales sobreviven cuando en ambos extremos no aparecen otras copias. Con un criterio de aceptación de dos umbrales, el producto de los tamaños relativos de los dos testigos queda controlado. La parte final del calendario usa esa cota del producto.
+
+El revisor adversarial no encontró objeciones de fondo tras comprobar las cotas del máximo, la separación, los dos regímenes, los conjuntos de Bohr y la transición desde el manuscrito anterior. El borrador da una potencia de 14/69 para la parte inferior, con una pérdida logarítmica que puede eliminarse subiendo el umbral de parada a $L^{1/7}(\log L)^4$, como observó el revisor. La validez asintótica no depende de la experimentación.
+
+[energy_split.py](experiments/energy_split.py) verifica por aritmética exacta 127 desplazamientos en mezclas de máximos, 155 leyes de aceptación y 1465 comparaciones de fibras. En 114 desplazamientos falla la cota superior si se quita la constante aditiva. En el control módulo 7 con conteo de malos sólo en el testigo la energía final baja a 5/6 de la inicial. Los umbrales de la prueba correcta sí excluyen ese caso.
+
+**Mejora en curso.** Basta aproximar la correlación cruzada entre la función y su promedio sobre W. Se pueden usar por separado las bandas de ambas y asignar a cada pareja un error. El producto de los dos supremos sustituye a la suma de sus cuadrados en el coste. Una vez pasada la prueba de muestreo se vuelve inmediatamente a la función inicial. Aprovechar también la ganancia real de densidad cuando sube la energía.
+
+### Correlaciones cruzadas y potencia 26/127
+
+[Manuscrito autocontenido](paper/paired-shifts.pdf) con [fuente](paper/paired-shifts.tex). La [versión 3](notes/paired-terminal-v3.md) de la última etapa introdujo dos listas, con bandas distintas para la función f y para su promedio h. En lugar de controlar toda la autocorrelación, se compara $\mathbb E_y f(y)h(y+x)$ con una suma de correlaciones de máximos trasladados. Esto da coste logarítmico de muestreo $u+s+O(\log(2+u)+\log(1/\epsilon))$, donde u acota la diferencia de logaritmos de las energías y s mide la pérdida permitida. Tras la comparación se vuelve a f. Al mantener la ganancia real de densidad a lo largo de los pasos, el coste por unidad de ganancia baja de nuevo.
+
+La revisión adversarial de v3 comprobó la potencia 9/44 y sugirió mejorar los parámetros. En el manuscrito la potencia del presupuesto equilibrado es 3.45, la del cociente de energías en la primera parte es .37 y la división usa .267. El umbral para pasar de los recortes al nuevo lema es $H_*= L^{3/13}(\log L)^4$. Los rangos cuestan $O(L^3/\sqrt{H_*})$ por unidad de ganancia logarítmica. Así, $\log n\ll L^{127/26}$, lo que da la potencia inferior 26/127 tanto para $\log(N/r_3(N))$ como para $\log h(N)$.
+
+**Revisión del texto final.** Una nueva lectura adversarial examinó el manuscrito completo sin recibir mi veredicto. Verificó la transferencia entre conjuntos, la positividad de las estimaciones iniciales, los dominios locales, la iteración, la desigualdad numérica más ajustada y el margen 1/325 del exponente que controla el rango. Incorporé las dos sugerencias, indicar el espectro preciso y dar el cálculo de la cota 8.8 con $U_0=10^4$. Las revisiones son por IA. La propuesta requiere evaluación matemática independiente, sin garantía de prioridad.
+
+**Reproducción.** La comprobación de máximos incluye ahora 375 desplazamientos de parejas asimétricas con hasta 308 traslaciones. El control con traslaciones independientes falla 192 veces. Se verifican 4401 repartos de costes y las potencias críticas por aritmética exacta. La prueba del calendario previo con el nuevo umbral cubre 5697 etapas de 11 tamaños iniciales. La ejecución de make all pasó. El PDF final tiene 17 páginas.
+
+**Siguiente paso.** Depositar esta revisión de enjbez y seguir buscando una mejora de orden, en particular una separación superior sin el coste de todos los cortes. La parte inferior aún usa sólo la obstrucción de tres términos de un mismo color.

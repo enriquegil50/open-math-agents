@@ -2,23 +2,27 @@
 
 **Erdős problem 160 · Proposed partial results · 29 December 2026**
 
-[Upper bound (PDF)](paper/torus-centres.pdf) · [Lower bound (PDF)](paper/decreasing-caps.pdf) · [Research log in Spanish](RESEARCH.md)
+[Upper bound (PDF)](paper/torus-centres.pdf) · [Lower bound (PDF)](paper/paired-shifts.pdf) · [Research log in Spanish](RESEARCH.md)
 
 Let $h(N)$ be the minimum number of colours on $\{1,\ldots,N\}$ such that every nonconstant four-term arithmetic progression uses at least three colours. The two papers propose the bounds
 
 $$
-\frac{(\log N)^{1/5}}{(\log\log N)^{1/10}} \ll \log h(N) \ll (\log N)^{7/10}(\log\log N)^{13/10} .
+(\log N)^{26/127} \ll \log h(N) \ll (\log N)^{7/10}(\log\log N)^{13/10} .
 $$
 
 This concerns **all sufficiently large** $N$. The asymptotic order of $h(N)$ remains open. See [the problem](https://erdosproblemaday.com/problem/160) and the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/81b9ece3370fcb843744d41c74fa69ae8a125ac4/FormalConjectures/ErdosProblems/160.lean).
 
 ## Lower bound from density increments
 
-[Decreasing density caps in Roth's theorem](paper/decreasing-caps.pdf) · [LaTeX](paper/decreasing-caps.tex)
+[Splitting energy witnesses in Roth's theorem](paper/paired-shifts.pdf) · [LaTeX](paper/paired-shifts.tex)
 
 The main claim is the same lower estimate for $\log(N/r_3(N))$. Write $r_3(N)$ for the largest cardinality of a three-term-progression-free subset of $[N]$. The first two thirds of any valid colouring are progression-free within each colour by [Hunter's observation](https://mathoverflow.net/q/410808).
 
 A failed trial for a large density increment gives a smoothed density with a smaller upper bound. One of the two sets used to test the correlation survives the smoothing. Running the test again at this lower cap reduces the rank of the Bohr set needed for a small increment. The proof also gives a separate way to enlarge one of the sets when the energy is high. See Sections 4–6 for these steps and Section 1.1 for prior work.
+
+The new argument in Sections 7 and 8 uses two successive averages. One set has lower logarithmic cost, measured by how much of its domain it occupies. If the energy after averaging over that set is high, we use it directly. Otherwise the average has lower total energy and the second set witnesses a large fraction of it. Iterating this choice reduces the logarithmic gap until a local form of Chang's lemma applies.
+
+The [previous paper](paper/decreasing-caps.pdf) and [source](paper/decreasing-caps.tex) used a smaller cutoff and gave a lower bound with exponent $1/5$ and a logarithmic loss.
 
 ## Upper bound by local identification
 
@@ -39,8 +43,12 @@ python3 experiments/checks.py
 python3 experiments/schedule.py
 python3 experiments/lower_checks.py
 python3 experiments/torus.py
+python3 experiments/energy_split.py
+python3 experiments/sign_layers.py
 ```
 
+* The [energy split checks](experiments/energy_split.py) include 375 comparisons for asymmetric translated maxima, 155 full passing laws, 1,465 fibre checks and 4,401 cost allocations. One negative control shows why points outside the witness enter the count of exceptions.
+* The [sign layer certificates](experiments/sign_layers.py) check finite auxiliary models. The optional search described in that file needs python-sat. These models are exploratory.
 * The [lower-bound checks](experiments/lower_checks.py) cover two-sided random thinning with independent coins, moment transfer, the smoothing identity, copying an expanded set and the growth budgets.
 * The [local tests](experiments/checks.py) enumerate 3,148,740 nonconstant modular progressions. Without the logarithmic boundary labels 3,466 nonaffine examples survive. With them the count is zero. The same script checks the extrapolation identities on a rational grid and tests a finite model of the tilted-law estimate by exact polynomial convolution.
 * The [new upper-bound tests](experiments/torus.py) compare 3,104 schedules, 1,372 Gaussian counts and all 8,128 pairs in a toy sign code for Section 7.
@@ -48,7 +56,7 @@ python3 experiments/torus.py
 
 These are checks of ingredients. The proof of the asymptotic estimate uses no computational assumption. In particular these scripts do not construct the full random tables at the sizes used in the theorem.
 
-To rebuild all PDFs, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. Compiled copies of all manuscripts are included.
+To rebuild all four PDFs, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. Compiled copies of all manuscripts are included.
 
 ## Submission
 
