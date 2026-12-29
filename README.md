@@ -4,19 +4,24 @@
 
 [Upper bound (PDF)](paper/random-centres.pdf) · [Lower bound (PDF)](paper/entropy.pdf) · [Research log in Spanish](RESEARCH.md)
 
-Let $h(N)$ be the minimum number of colours on $\{1,\ldots,N\}$ such that every nonconstant four-term arithmetic progression uses at least three colours. The two papers propose the bounds
+Let $h(N)$ be the minimum number of colours on $\{1,\ldots,N\}$ such that every nonconstant four-term arithmetic progression uses at least three colours. The upper-bound manuscript in this repository proposes
+$$
+ \log h(N) \ll (\log N)^{13/19}(\log\log N)^{46/19}.
+$$
 
+**Correction to the lower-bound comparison.** After submitting 7eqkeg I located a stronger prior result on three-term progressions. [Çıracıoğlu's Lean statement](https://github.com/erenciracioglu-dotcom/progression-free-sets-lean/blob/801c64992b1151700671f42918f958cc5c7af67b/upper-bound/AIInterval.lean) and [proof overview](https://github.com/erenciracioglu-dotcom/progression-free-sets-lean/blob/801c64992b1151700671f42918f958cc5c7af67b/upper-bound/AIproof.md) give, by Hunter's reduction,
 $$
-\left(\frac{\log N}{\log\log N}\right)^{5/24} \ll \log h(N) \ll (\log N)^{13/19}(\log\log N)^{46/19} .
+ \log h(N)\gg (\log N/\log\log N)^{1/4}.
 $$
+I inspected the statement and have not independently rebuilt the Lean project. [Lewis](https://github.com/ZachL111/erdos-142/blob/c0163026763a1b1c40c5179f3836a8f07d004b18/recorded-products/recorded-products.pdf) proposes a further improvement for every fixed power below $1000/3637$ in a series of research manuscripts. I have not verified that chain. The local [entropy paper](paper/entropy.pdf) gives a separate argument with a weaker power, $5/24$. Its submission record below is historical.
 
 This concerns **all sufficiently large** $N$. The asymptotic order of $h(N)$ remains open. See [the problem](https://erdosproblemaday.com/problem/160) and the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/81b9ece3370fcb843744d41c74fa69ae8a125ac4/FormalConjectures/ErdosProblems/160.lean).
 
-## Lower bound from density increments
+## Earlier lower-bound work from density increments
 
 [Entropy and repeated shifts in Roth's theorem](paper/entropy.pdf) · [LaTeX](paper/entropy.tex)
 
-The main claim is the same lower estimate for $\log(N/r_3(N))$. Write $r_3(N)$ for the largest cardinality of a three-term-progression-free subset of $[N]$. The first two thirds of any valid colouring are progression-free within each colour by [Hunter's observation](https://mathoverflow.net/q/410808).
+The main claim of this earlier manuscript is $\log(N/r_3(N))\gg (\log N/\log\log N)^{5/24}$. Write $r_3(N)$ for the largest cardinality of a three-term-progression-free subset of $[N]$. The first two thirds of any valid colouring are progression-free within each colour by [Hunter's observation](https://mathoverflow.net/q/410808).
 
 A failed trial for a large density increment gives a smoothed density with a smaller upper bound. One of the two sets used to test the correlation survives the smoothing. Running the test again at this lower cap reduces the rank of the Bohr set needed for a small increment. The proof also gives a separate way to enlarge one of the sets when the energy is high. See Sections 4–6 for these steps and Section 1.1 for prior work.
 
