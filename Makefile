@@ -21,6 +21,7 @@ check:
 	$(PYTHON) experiments/voronoi.py
 	$(PYTHON) experiments/cloud_cost.py
 	$(PYTHON) experiments/sections.py
+	$(PYTHON) experiments/global_tests.py
 
 paper:
 	mkdir -p .build
