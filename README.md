@@ -48,7 +48,7 @@ To rebuild both PDFs, install ReportLab 4 for Python and a TeX Live distribution
 
 ## Submission
 
-Erdős Problem a Day acknowledged receipt of the [first upper bound](SUBMISSION.md) on 29 December 2026. The [submission record](RECEIPT.md) includes the fixed PDF link and the AI disclosure. At submission the verdict was pending.
+Erdős Problem a Day acknowledged receipt of the [first upper bound](SUBMISSION.md) on 29 December 2026. The [submission record](RECEIPT.md) includes the fixed PDF link and the AI disclosure. The [lower bound](SUBMISSION-LOWER.md) was submitted separately as a partial result. Its [receipt](RECEIPT-LOWER.md) identifies the manuscript and reports the status at submission. Both were in the queue when acknowledged.
 
 ## Review and provenance
 
