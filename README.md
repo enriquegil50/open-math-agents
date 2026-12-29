@@ -2,12 +2,12 @@
 
 **Erdős problem 160 · Proposed partial results · 29 December 2026**
 
-[Upper bound (PDF)](paper/rounded-cuts.pdf) · [Lower bound (PDF)](paper/entropy.pdf) · [Research log in Spanish](RESEARCH.md)
+[Upper bound (PDF)](paper/random-centres.pdf) · [Lower bound (PDF)](paper/entropy.pdf) · [Research log in Spanish](RESEARCH.md)
 
 Let $h(N)$ be the minimum number of colours on $\{1,\ldots,N\}$ such that every nonconstant four-term arithmetic progression uses at least three colours. The two papers propose the bounds
 
 $$
-\left(\frac{\log N}{\log\log N}\right)^{5/24} \ll \log h(N) \ll (\log N)^{9/13}(\log\log N)^{23/13} .
+\left(\frac{\log N}{\log\log N}\right)^{5/24} \ll \log h(N) \ll (\log N)^{13/19}(\log\log N)^{46/19} .
 $$
 
 This concerns **all sufficiently large** $N$. The asymptotic order of $h(N)$ remains open. See [the problem](https://erdosproblemaday.com/problem/160) and the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/81b9ece3370fcb843744d41c74fa69ae8a125ac4/FormalConjectures/ErdosProblems/160.lean).
@@ -34,7 +34,15 @@ The [previous paper on splitting witnesses](paper/paired-shifts.pdf) and [source
 
 A [cyclic example](notes/witness-barrier.md) shows that the cost of retaining a particular witness can be $\Theta(P^2/\log P)$ in entropy deficit, even if **all** its pairs have high correlation. Here $P$ is the logarithm of the reciprocal of the witness density. A suitable subset of relative size $\asymp(\log P)/P$ cuts the required cost to $\Theta(\log P)$. The example uses the lines in a finite projective plane. The level sets in the proof do expand in this example. The limitation concerns a proposed simplification of the trials with only the initial cap and energy hypotheses.
 
-## Upper bound by rounding periodic cuts
+## Upper bound with random centres
+
+[Random centres in four-term progression colourings](paper/random-centres.pdf) · [LaTeX](paper/random-centres.tex)
+
+The inner pair of a progression can share a nearest centre and still lose it on extrapolation. Section 5 uses the difference of two squared distances, which is an affine function. A competitor that overtakes the winner must have more than doubled its gap in the opposite direction. An auxiliary point controls far competitors and the records compare sets of near competitors at dyadic thresholds. A variance penalty controls second differences of a smoothed minimum, independently of how many centres are competing.
+
+The argument averages over perturbations of the individual scores. Each change of membership is detected with an explicit probability. Using it in the count of possible lists reduces the cost per block of length $n$ to $O(n^{7/12}s^{5/4})$ bits per scale, where $s$ is logarithmic in the bit length of a digit. The schedule in Section 6 gives the main exponent $13/19$.
+
+### Earlier construction with rounded cuts
 
 [Rounding the cuts in four-term progression colourings](paper/rounded-cuts.pdf) · [LaTeX](paper/rounded-cuts.tex)
 
@@ -44,7 +52,7 @@ Section 5 reverses the roles of the pairs. It identifies a shift into a narrow b
 
 The [previous paper](paper/torus-centres.pdf) and [source](paper/torus-centres.tex) use Gaussian weights and give the powers $7/10$ and $13/10$. The [original paper](paper/alternating-shells.pdf) and [source](paper/alternating-shells.tex) give $17/24$ and $2$.
 
-## How far the upper construction can go
+## Limits of the earlier construction with periodic cuts
 
 [A limitation of alternating records](paper/record-cost.pdf) · [LaTeX](paper/record-cost.tex)
 
@@ -52,11 +60,11 @@ On the full boxes $N=q^D$, any construction satisfying the three requirements in
 
 An [annular variant](notes/annulus.md) retains these conclusions when centre agreement is required only at the tested distances and only on a fixed positive proportion of blocks selected at one endpoint.
 
-The result is a **limitation of the construction**. Arbitrary valid colourings need not meet these three requirements. The lower estimate for $h(N)$ is the separate one obtained from Roth's theorem.
+The limitation is specific to the earlier construction. The new random-centre test drops the hypothesis on periodic cuts. Arbitrary valid colourings need not meet these three requirements. The lower estimate for $h(N)$ is the separate one obtained from Roth's theorem.
 
 ### Several fixed shifts
 
-An additional limitation of the inner test is proved in the [binary-word lemma](notes/joint-words-v1.md) and its [geometric application](notes/joint-geometry-v1.md). If a list of up to $1/h$ shifts is fixed in advance, with $h$ the rounding width of Section 5, there are choices for which even a joint label must use $\Omega(pr)$ bits. The proof allows arbitrary nonlinear labels. It concerns a single system of real coordinates. Adaptive choices and the integer colouring problem remain open.
+An additional limitation of the inner test is proved in the [binary-word lemma](notes/joint-words-v1.md) and its [geometric application](notes/joint-geometry-v1.md). If a list of up to $1/h$ shifts is fixed in advance, with $h$ the rounding width of Section 5, there are choices for which even a joint label must use $\Omega(pr)$ bits. The proof allows arbitrary nonlinear labels. It concerns a single system of real coordinates. The lemma does not apply to arbitrary integer colourings.
 
 ## Reproduction
 
@@ -76,8 +84,10 @@ python3 experiments/fixed_moment.py
 python3 experiments/levels.py
 python3 experiments/entropy.py
 python3 experiments/witness_barrier.py
+python3 experiments/voronoi.py
 ```
 
+* The [random centre tests](experiments/voronoi.py) use rational arithmetic to check 112,288 masked second differences, 5,440 cases of complete gap agreement, 10,006 cases of separation and both stopping rules in 3,104 schedules. The controls include 354 failed extrapolations when only the nearest centre is recorded.
 * The [fixed witness tests](experiments/witness_barrier.py) include 599,160 ordered line pairs, 135 weighted identities, 16 exact energies and 252,018 nonzero shifts of quadratic preimages. They also show that a related experiment with dependent noise can lose entropy.
 * The [entropy tests](experiments/entropy.py) enumerate 96 conditional sampling experiments with 960 steps, as well as 8,238 tuples for the sift. They use rational probabilities and interval bounds for logarithms. Reversing the relative entropy leads to 30 finite counterexamples and 84 cases of infinite relative entropy.
 * The [energy split checks](experiments/energy_split.py) include 375 comparisons for asymmetric translated maxima, 155 full passing laws, 1,465 fibre checks and 4,401 cost allocations. One negative control shows why points outside the witness enter the count of exceptions.
@@ -94,7 +104,7 @@ python3 experiments/witness_barrier.py
 
 These are checks of ingredients. The proof of the asymptotic estimate uses no computational assumption. In particular these scripts do not construct the full random tables at the sizes used in the theorem.
 
-To rebuild all seven PDFs, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. Compiled copies of all manuscripts are included.
+To rebuild all eight PDFs, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. Compiled copies of all manuscripts are included.
 
 ## Submission
 

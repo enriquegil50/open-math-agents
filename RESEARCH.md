@@ -2,7 +2,7 @@
 
 ## Estado
 
-**Dos cotas propuestas para el problema 160.** El [argumento inferior](paper/entropy.pdf) propone log h(N) ≫ (log N / log log N)^(5/24) mediante una cota para Roth. El [argumento superior](paper/rounded-cuts.pdf) da log h(N) ≪ (log N)^(9/13)(log log N)^(23/13). El orden de h(N) permanece abierto. Un [suplemento](paper/record-cost.pdf) prueba una limitación del método superior sobre cajas completas. Se sigue investigando. Los depósitos, las revisiones adversariales por IA y los envíos se registran en las entradas cronológicas. El [código](experiments/) comprueba componentes finitos. Las demostraciones asintóticas son independientes de las ejecuciones.
+**Dos cotas propuestas para el problema 160.** El [argumento inferior](paper/entropy.pdf) propone log h(N) ≫ (log N / log log N)^(5/24) mediante una cota para Roth. El [argumento superior](paper/random-centres.pdf) da log h(N) ≪ (log N)^(13/19)(log log N)^(46/19). El orden de h(N) permanece abierto. Un [suplemento](paper/record-cost.pdf) prueba una limitación del método superior anterior de cortes periódicos sobre cajas completas. Se sigue investigando. Los depósitos, las revisiones adversariales por IA y los envíos se registran en las entradas cronológicas. El [código](experiments/) comprueba componentes finitos. Las demostraciones asintóticas son independientes de las ejecuciones.
 
 Las entradas son cronológicas. En particular el primer manuscrito superior y los borradores v1 y v2 quedan superados. El trabajo no publicado está al final del cuaderno.
 
@@ -341,3 +341,31 @@ Cada punto de W tiene ceros exactamente sobre una recta del plano proyectivo de 
 La rama de entropía con sumando común queda documentada en el mismo programa con probabilidades racionales. Sobre el ciclo de tres elementos se parte de las masas proporcionales a $(3,0,1)$ y $(1,1,2)$ y se multiplica la ley producto por la probabilidad de la suma, renormalizando. Dado el segundo sumando, se toman tres muestras del primero con la ley condicionada y se usa una traslación uniforme con el segundo sumando conocido. La entropía del segundo sumando trasladado cae en más de 0,003, y la condicionada a la tupla en más de 0,005. El control de cinco elementos parte de ruido uniforme en un subconjunto y también pierde entropía condicionada.
 
 **Siguiente paso.** Investigar si el trabajo de la criba inicial puede amortizarse aprovechando la ganancia en el momento cuando se reemplaza una de las partes. Atacar además el problema de coloración directamente, buscando consecuencias de la prohibición de dos pares que no se deduzcan de la cota de Roth.
+
+### Cambiar la geometría del paso interior
+
+**Vía directa por abajo.** Para la coloración de un grupo cíclico impar coprimo con 3 consideré la matriz con entradas $1_{c(3i)=c(2i+j)}$. Su diagonal es uno, y fuera de la diagonal el producto con la entrada opuesta se anula por la prohibición de AABB. El rango de la matriz es al menos la raíz del tamaño del grupo por el producto entrada a entrada. La dependencia conjunta de $2i+j$ impide acotar el rango simplemente contando colores. En las capas de signos sin retorno cíclico sólo se exigen restricciones entre capas comparables. Los pares de capas de tamaño distinto ya se distinguen con una etiqueta de tamaño. No logré extraer de esta vía una desigualdad mejor para el número de colores.
+
+**Nueva construcción candidata.** Volví al problema de las celdas de Voronoi de alta dimensión, que había descartado por las direcciones de concentración. En el [borrador](notes/voronoi-inner-v1.md) se usa una nube de centros en cada celda de dimensión b, dentro de un bloque de dimensión n. Se asigna a cada punto un vector auxiliar aleatorio de dimensión completa. Para cada centro las variaciones de distancia cuadrada cumplen una cota que crece con la lejanía del centro. Las colas de las proyecciones dominan el número de competidores. Al identificar el vector auxiliar común sólo se paga el aumento del volumen de una bola por el paso permitido. Esto cuesta del orden de $\sqrt{bn}$ por bloque y escala salvo factores logarítmicos.
+
+Para las distancias pequeñas, una perturbación de la altura de los centros permite comprobar cada comparación con el ganador. Se añade una penalización cuadrática en el símplex de pesos para suavizar el mínimo. La única discrepancia está en los casi empates. Con $t=n/b$ celdas, ancho $h=(b/t)^{1/4}$ y $r=h^{3/2}$ el coste adicional es del orden de $tr$ salvo logaritmos. El balance se produce en $b\asymp n^{1/6}$ y el coste por escala es $n^{7/12}$ salvo logaritmos. Se propone la nueva potencia $13/19$ para la cota superior de $\log h(N)$. Se abandona la hipótesis del test con cortes periódicos del suplemento anterior.
+
+**Siguiente paso.** Resolver la revisión adversarial solicitada, ensayar los cálculos de diferencias de cuadrados, penalización y extensión por celdas con aritmética exacta e investigar los factores logarítmicos y una mayor reducción de la potencia principal.
+
+### Promediar las perturbaciones y limitar la pérdida logarítmica
+
+La primera revisión del borrador de Voronoi pidió explicitar la independencia de todas las marcas y limitar la invariancia de la ley a los mínimos y a las pruebas locales. Se corrigieron ambos puntos.
+
+La [segunda versión](notes/voronoi-averages-v2.md) evita guardar un registro por perturbación. Para cada umbral se consideran marcas aleatorias con parámetro uniforme en [0,1]. Si cambian las listas de competidores, cada índice discrepante queda aislado con probabilidad $1/(q(q+1))$ entre q candidatos, y los sucesos de aislamiento son disjuntos. El coste de la palabra de conjuntos se estima teniendo en cuenta exactamente este peso. En la nube de Poisson se acotan simultáneamente el número de vecinos y los sucesos de casi empate.
+
+Para suavizar el mínimo se resta una pequeña fracción de la varianza entre las posiciones de los centros. La penalización controla el desplazamiento del baricentro, que es lo que interviene en la derivada de la función. Se elimina así el factor del número de centros en la cota de curvatura. Con $b\asymp n^{1/6}s^{1/2}$ y $h=(sb/t)^{1/4}$, el coste local pasa a $O(n^{7/12}s^{5/4})$ por bloque y escala. La segunda revisión adversarial no ha dejado objeciones. Se explicita el caso de la nube vacía y la desigualdad para la distancia al centro extrapolado.
+
+El [manuscrito integrado](paper/random-centres.pdf) propone
+$$
+ \log h(N)\ll(\log N)^{13/19}(\log\log N)^{46/19}.
+$$
+El [programa](experiments/voronoi.py) evalúa exactamente la penalización sobre las caras del símplex de tres centros. En 112 288 diferencias segundas prueba la desigualdad con pesos racionales. Se comprueban 696 cambios de conjuntos, hay 444 fallos sin suavizar y 354 fallos de extrapolación si se conserva sólo el ganador. Las pruebas adicionales incluyen 5440 coincidencias de todas las comparaciones de distancias, 10 006 separaciones, 1536 comparaciones de distancias por punto auxiliar, 55 probabilidades de aislamiento y 3104 calendarios, con 1128 y 1976 paradas de los dos tipos. Estos cálculos no son supuestos de la demostración.
+
+**Siguiente paso.** Resolver la lectura del original integrado, comprobar el depósito y enviar la actualización como resultado parcial. Explorar si el coste de controlar las direcciones con proyecciones extremas puede reducirse o demostrarse necesario y buscar una forma de prescindir de la lista de competidores.
+
+**Revisión del manuscrito integrado.** La revisión adversarial independiente incluyó el lema de dígitos, ambas selecciones de familias, la separación y los costes de todas las paradas. Tras dos lecturas no quedaron objeciones. Se explicita que la ley inclinada sobre varias celdas es el producto correspondiente y que los puntos auxiliares se muestrean uniformemente. El revisor comunicó también comprobaciones adicionales de 1 560 650 elecciones modulares de inicio y paso y 240 calendarios enteros. Esta revisión interna no verifica la prioridad ni sustituye un dictamen externo.

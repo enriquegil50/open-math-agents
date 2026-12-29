@@ -18,6 +18,7 @@ check:
 	$(PYTHON) experiments/levels.py
 	$(PYTHON) experiments/entropy.py
 	$(PYTHON) experiments/witness_barrier.py
+	$(PYTHON) experiments/voronoi.py
 
 paper:
 	mkdir -p .build
@@ -36,3 +37,5 @@ paper:
 	cp .build/record-cost.pdf paper/record-cost.pdf
 	cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=../.build entropy.tex
 	cp .build/entropy.pdf paper/entropy.pdf
+	cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=../.build random-centres.tex
+	cp .build/random-centres.pdf paper/random-centres.pdf

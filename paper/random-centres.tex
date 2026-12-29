@@ -1,0 +1,1042 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,enumitem}
+\usepackage{xcolor,caption,fancyhdr,titlesec}
+\definecolor{navy}{HTML}{15374F}
+\definecolor{teal}{HTML}{08685E}
+\definecolor{grey}{HTML}{475B69}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={Random centres in progression colourings},
+  pdfauthor={enriquegil50 with OpenAI Codex (GPT-6)}]{hyperref}
+\hypersetup{pdfdisplaydoctitle}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{grey}Random centres in progression colourings}
+\fancyhead[R]{\small\sffamily\color{grey}Erd\H os 160}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Research note for review \quad 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{navy}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.7ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.3ex}{1.1ex}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist{itemsep=.3em,topsep=.4em,leftmargin=*}
+\setlength\parindent{1.25em}
+\setlength\parskip{.24em}
+\setlength\emergencystretch{1.2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Out}{\mathsf{O}}
+\newcommand{\Inn}{\mathsf{I}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\kicker}[1]{\noindent{\small\sffamily\bfseries\color{teal}#1}\par}
+\begin{document}
+\thispagestyle{start}
+\kicker{ADDITIVE COMBINATORICS \qquad ERD\H OS PROBLEM 160}
+\vspace{2mm}
+{\noindent\fontsize{24}{28}\selectfont\sffamily\bfseries\color{navy}
+Random centres in four-term\\progression colourings\par}
+\vspace{3mm}
+\noindent{\large enriquegil50 \quad\textnormal{with OpenAI Codex (GPT-6)}}\par
+\noindent{\small\color{grey}29 December 2026 \quad$\cdot$\quad Proposed partial result for external review}
+\vspace{3mm}
+
+\noindent\textbf{Abstract.}
+Let $h(N)$ be the minimum number of colours on $[N]=\{1,\ldots,N\}$
+for which every four-term arithmetic progression of positive step
+receives at least three colours. We obtain
+$\log h(N)=O((\log N)^{13/19}(\log\log N)^{46/19})$.
+We use two different records for the two pairs in a symmetrically
+coloured progression. For the inner pair we work with the squared
+distance to the nearest point of a random cloud in each of many
+coordinate spaces. A variance penalty smooths the minimum, and an
+average over perturbations measures changes in the set of centres
+competing with the winner. The order of $h(N)$ remains open.
+
+\section{The estimate}
+Erd\H os asked for estimates on $h(N)$ \cite{Bloom}.
+An equivalent formulation is that the union of any two colour classes
+must contain no four-term progression, with monochromatic progressions
+also forbidden. Write $\log$ for the natural logarithm.
+
+\begin{thm}\label{main}
+There is an absolute constant $C$ such that, for all sufficiently large $N$,
+\begin{equation}\label{target}
+ h(N)\le \exp\!\left(C(\log N)^{13/19}(\log\log N)^{46/19}\right).
+\end{equation}
+\end{thm}
+
+The estimate improves the main power $9/13$ of our earlier note
+\cite{Rounded}, which followed the bounds of
+\cite{Chord,Old,Torus}. By
+\link{https://mathoverflow.net/q/410808}{Zach Hunter's observation},
+for $M=\floor{2N/3}$ each colour class restricted to
+$[M]$ is free of nonconstant three-term progressions. Any such
+progression extends one step to the right in $[N]$. Hence
+$h(N)\ge M/r_3(M)$, where $r_3(M)$ is the largest size of a
+three-term-progression-free subset of $[M]$. See Raghavan \cite{Raghavan}.
+A separate proposed lower bound \cite{Caps} gives
+$\log h(N)\gg(\log N/\log\log N)^{5/24}$.
+
+\paragraph{Origins of the argument.}
+Deng, Tidor and Zhao \cite{DTZ} isolated the symmetric pattern.
+Shi and Dong \cite{ShiDong} used a cubic norm and digit restrictions.
+Davis and Codex \cite{Davis} obtained a subpolynomial bound.
+We use their digit reduction, Pokulevskii's shell construction
+\cite{Shell}, and the asymmetric records from Truth Mines
+\cite{Records,Chord}. We retain the alternating recursion, local
+identification and use of more than one score from
+\cite{Old,Torus,Rounded}. The new inner step in
+Section~\ref{reverse} replaces the periodic cuts used in
+\cite{Rounded}. The limitation proved in \cite{Cost} used the
+specific tests of that earlier construction. The remainder of
+this note includes the earlier ingredients and the new schedule.
+
+\section{A pair of records}
+
+For a finite set of integer vectors, two maps $\Out$ and $\Inn$, called
+the outer and inner records, have the following task. If
+\[
+  x,\quad y=x+d,\quad z=x+2d,\quad w=x+3d
+\]
+belong to the set, we require
+\begin{equation}\label{duty}
+   \Out(x)=\Out(w),\quad \Inn(y)=\Inn(z)\quad\Longrightarrow\quad d=0 .
+\end{equation}
+All maps are fixed before any progression is tested. A cost in bits is
+an upper bound on the length of a fixed-length binary encoding of a
+record. Different records may have very different costs.
+
+\begin{lem}[Digit reduction]\label{digit}
+Let $q\equiv1\pmod{6}$ and $q\ge 7$. Given records satisfying
+\eqref{duty} on $\{0,\ldots,q-1\}^D$, there is a colouring of $[q^D]$
+as in Theorem~\ref{main} whose bit cost is the sum of the two record
+costs plus $O(D+\log q)$.
+\end{lem}
+\begin{proof}
+Expand each integer minus one in base $q$, using $D$ positions.
+At each digit $a$ store the four labels
+\[
+ a\bmod6,\quad \floor{10a/q},\quad
+ \floor{\log_{5/4}(1+a)}\bmod20,\quad
+ \floor{\log_{5/4}(q-a)}\bmod20 .
+\]
+Also store the total squared Euclidean norm of the digit vector and
+both records on that vector. These data have the advertised cost.
+
+Suppose a progression uses at most two colours. Its units digits
+form a progression modulo $q$. Two positions $i<j$ have equal labels,
+so their digit difference divided by $j-i$ is an integer $u$ with
+$|u|<q/10$. As $j-i$ is invertible modulo $q$, this $u$ represents
+the modular step. We claim the four digits form an ordinary progression.
+
+With a wrap there is only one wrap, and digits on opposite sides
+differ by at least $q-3|u|>7q/10$. So the labels must be constant
+separately on either side. Read the digits in reverse order if necessary
+and use $u$ for the resulting positive step. At the wrap write $r=q-a$ for the last
+distance before it and $v=a'+1$ for the first after it. Then
+$r,v\ge1$ and $r+v=u+1$.
+
+If the split is two and two, use the larger of $r,v$, say $b$.
+The two distances on that side are $b,b+u$, of ratio in $[2,3]$.
+If there are three positions on one side, their two largest distances
+are $b+u,b+2u$ for some $1\le b\le u$, of ratio in $[3/2,2]$.
+Either ratio forces different logarithmic labels, a contradiction.
+This proves the claim. Subtracting these digits and dividing by $q$
+leaves an integer progression. Iteration gives an affine digit line.
+
+Its squared norm is a quadratic with positive leading coefficient.
+If it takes at most two values on four positions, it takes each twice.
+The equal pairs have the same index sum and hence are precisely
+$(0,3)$ and $(1,2)$. The colours agree within these pairs, contradicting
+\eqref{duty} for the nonzero digit step.
+\end{proof}
+
+
+\section{Two ways to pass to smaller blocks}\label{steps}
+
+Fix a large integer $s$ and put $K=2^s$. All domains below are finite
+sets of integer vectors, of dimension a power of two, with coordinate magnitudes at most $2^{2K}$.
+Their dimension $p$ is at most $K^3$. Thus there are fewer than
+$\exp(K^5)$ possible inputs at a node. In the recursion, the domain
+of each child can be taken to be the image of the whole parent domain
+under the specified integer linear map to that block. Section~\ref{budget}
+checks the coordinate bound throughout.
+
+For a split $p=mn$ we use $m$ blocks of length $n$, with
+\begin{equation}\label{size}
+ m\ge s^2,\qquad n\ge K^{1/10}.
+\end{equation}
+Suppose each required child domain admits records with costs at most
+$u$ for $\Out$ and $v$ for $\Inn$. A child is indexed by the system and block
+$(M,j)$ in Section~\ref{spread}. Fix both its functions on the entire
+image $x\mapsto(Mx)_j$ before the parent chooses any lists. Use
+this same pair for all inputs and scales.
+
+\begin{lem}[Two reductions]\label{rec}
+There is an absolute $A$ such that either row of the table gives
+valid upper bounds for the costs of a pair of parent records.
+\[
+\begin{array}{c|cc}
+ &\Out&\Inn\\ \hline
+ \text{Outer step}& A(Kp/\sqrt n+mu)& A s(s+v)\\[2pt]
+ \text{Inner step}& A s(s+u)&
+ A\big(Kp s^{5/4}/n^{5/12}+mv\big)
+\end{array}
+\]
+\end{lem}
+
+\noindent
+The side naming the step will be called the \emph{active side}.
+It stores a child's active record at every block. The other side
+selects a short list of blocks and stores the corresponding records
+there. In both cases the list depends only on the point at which the
+record is being formed.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.94\linewidth]{records.pdf}
+\caption{A schematic split. A filled rectangle means a child record
+is included. At a listed block both records are available if the
+parent equalities hold.}
+\end{figure}
+
+Here is the reason for the exponents in the table. The outer step
+uses a sphere of radius $\sqrt n$ and pays $O(\sqrt n)$ bits per
+block and scale to identify a local centre. The inner step uses smaller cells of dimension
+$b\asymp n^{1/6}s^{1/2}$ within each block. Identifying an auxiliary
+point that controls all far competitors costs $O(s\sqrt{nb})$ bits
+per block at each scale. To control near competitors we use
+$O(s)$ tests at cost $O((n/b)(s b^2/n)^{3/8})$ bits each per
+block. The choice of $b$ balances the two contributions.
+
+\subsection{Two coordinate systems and a scale}\label{spread}
+We first record a spreading fact used in both rows. All norms are
+Euclidean. There are two integer matrices $M$ of size $p$ with
+operator norms at most $2p^2$ such that for every $d\ne0$, one of
+them has at least $m/64$ blocks satisfying
+\begin{equation}\label{moderate}
+ 10^{-4}\frac{\norm d^2}{m}
+ \ \le\ \frac{\norm{(Md)_j}^2}{p^4}\
+ \le\ 1024\frac{\norm d^2}{m}.
+\end{equation}
+Call these blocks moderate for this $d$ and $M$.
+
+Take the first matrix to be $p^2$ times the identity. For the other,
+let $U$ be a Haar random orthogonal matrix. With positive probability
+\[
+  |\langle Ue,f\rangle|\le .95
+\]
+for all unit vectors $e,f$ each supported on at most $m/32$ blocks.
+Indeed take $1/100$-nets on all such coordinate spheres. By packing
+disjoint balls of radius $1/200$ in a ball of radius $1+1/200$,
+each net needs at most $201^{p/32}$ points. There are at most
+$2^{2m}201^{p/16}$ net pairs. For each, the probability of exceeding
+$.93$ in absolute value is $O(\sqrt p(1-.93^2)^{(p-3)/2})$ by the
+density proportional to $(1-x^2)^{(p-3)/2}$ of one spherical coordinate.
+The product tends to zero by \eqref{size}, and approximation adds at
+most $.02$.
+
+Fix such a $U$ and round $p^2 U$ entrywise to obtain the second
+matrix. After division by $p^2$ the error in operator norm is at most
+$1/p$. If neither system has $m/32$ blocks meeting the lower cutoff,
+normalize $d$ to length one. Then $d$ and $Ud$ each have norm at
+most $.01+1/p$ off a set of at most $m/32$ blocks. Each is within
+$.03$ of its normalized projection onto that support. This gives
+$\norm{Ue-f}\le .06$ for a forbidden pair. At most $4m/1024$ blocks
+can exceed the upper cutoff by the operator bound. This proves
+\eqref{moderate}.
+
+For each system use all scaled inputs $2^r Mx$, with $r$ an integer,
+$|r|\le 10K$. At one of these scales the scaled step $g=2^r Md$ has
+the following properties in the system given by \eqref{moderate}.
+\begin{itemize}
+\item In an outer step choose $2^r p^2\norm d/\sqrt m\in[10^4,2\cdot10^4)$.
+Then $10^4\le\norm{g_j}^2\le10^{12}$ on moderate blocks.
+\item In an inner step choose $2^r p^2\norm d/\sqrt p\in[1,2)$.
+Then $\norm{g_j}^2\ge10^{-4}n$ on moderate blocks and
+$\norm g^2\le16p$ overall.
+\end{itemize}
+Indeed $1\le\norm d\le 2^{3K}$. The system and scale just described
+are chosen only in the proof of \eqref{duty}. The active record includes
+the local data at every system and scale. The opposite record uses one
+list per system covering all scales. The child records use
+$(Mx)_j$ \emph{before} this scaling, once per required block per
+system. This last distinction saves a factor of order $K$.
+
+
+\subsection{Sampling families and choosing a short list}\label{family}
+
+Fix a system and scale. We write $x,y,z,w$ for the scaled points
+in the arguments about the local data, so $y=x+g$, $z=x+2g$ and
+$w=x+3g$. Each of the next two sections specifies a random object
+called a family, and predicates on a point for that family.
+A point is \emph{good} with a probability $G>0$ independent of
+the point. It is \emph{dangerous} with probability at most $B$, where
+\begin{equation}\label{ratio}
+ B/G\le e^{-m}.
+\end{equation}
+Each dangerous point must have at least $m/64$ designated \emph{deep} blocks.
+Goodness rules out depth in every block. Depth of a specified block
+is determined by its coordinates and the family alone.
+
+Draw $J=\ceil{K^8/G}$ independent families. A fixed point has no
+good family with probability at most $e^{-K^8}$. By the union bound
+over $K^8$-element subsets of these families, the probability it is
+dangerous for at least $K^8$ families is at most
+\[
+ \binom J{K^8} B^{K^8}\le (2e\,e^{-m})^{K^8}.
+\]
+A union bound over the points, both systems and all scales costs
+$O(K)\exp(K^5)$. Hence with probability tending to one every point
+has a good family and fewer than $K^8$ dangerous families at each
+system and scale. In each step we will impose one further simultaneous
+event of probability tending to one.
+
+Fix these data. Each point selects the first good family at each
+system and scale. The active side records the full family index
+in an outer step and a local family identifier in an inner step, together
+with the extra information specified below.
+For each point and system, consider all the sets of deep blocks of
+its dangerous families over \emph{all} scales. There are $O(K^9)$
+such sets. A list of $\ell$ independent uniform block indices misses
+any one with probability at most $(63/64)^\ell$. Thus a list of
+length $O(s)$ meets every set. Take the first such list in a fixed
+ordering, with padding to a common length. The opposite record
+stores the indices and its own child records at those indices. This
+costs $O(s(s+v))$ in an outer step and $O(s(s+u))$ in an inner step.
+
+\paragraph{How this proves separation.}
+Suppose both parent equalities hold on a nonconstant progression.
+Use the system and scale from Section~\ref{spread}. The constructions below ensure
+that the active pair selected the same good family and that a
+particular point of the opposite pair is dangerous for this family.
+Its list then contains one of the family's deep blocks. The opposite
+pair has equal lists and matching child data there. The active pair
+has matching child data at every block. Property \eqref{duty} for
+that child makes the unscaled step zero on the listed block, and
+so all four scaled points coincide there. This is inconsistent with
+both depth at the opposite point and goodness at the active pair.
+
+This argument only needs a deep block on the list. That block
+need not be one of the moderate blocks used to establish danger.
+
+
+\section{The outer step}\label{forward}
+
+We give details of the spherical construction of \cite{Shell,Records}
+in the range of dimensions needed here. In each block take a large
+cube containing all the balls to be tested, including balls of radius
+$\sqrt n+3\cdot10^6$ about every possible scaled block. Let $\nu$
+be the volume of a radius $\sqrt n$ ball divided by the volume of
+the cube. Use one cube for all blocks. A family consists of independent
+sets of $\ceil{1000/\nu}$ uniform centres in this cube, one set for
+each block.
+
+A point is good if in every block the squared distance to the nearest
+centre belongs to $(n-5000,n]$. A block is deep if that distance
+squared is at most $n-10000$. A point is dangerous if at least
+$m/64$ blocks are deep.
+
+The chance that a block fails the upper test is at most $e^{-1000}$.
+For $a>0$ fixed and $n>a$ the probability of a centre at squared
+distance at most $n-a$ is bounded by the expected count
+\[
+ 1001(1-a/n)^{n/2}\le 1001 e^{-a/2}.
+\]
+Thus $G\ge e^{-m}$ for large $s$. Block independence gives $B\le 2^m\exp(-4000m/64)$, proving \eqref{ratio}.
+
+\paragraph{Identifying a centre.}
+We may also assume that all the enlarged balls of radius
+$\sqrt n+3\cdot10^6$ tested in all families contain at most
+$R=\ceil{\exp(10^8\sqrt n)}$ centres from that block and family.
+Each expected count is at most
+$1001(1+3\cdot10^6/\sqrt n)^n\le1001\exp(3\cdot10^6\sqrt n)$.
+The binomial bound $(e\,\text{mean}/R)^R$ is less than $e^{-R}$
+for large $s$. There are at most $\exp(O(K^5))$ tests, since
+$J\le 2K^8 e^m$, and $R$ dominates every fixed power of $K$.
+
+At a good point select a nearest centre in each block, breaking ties
+by index. A uniform random map from the centre indices to $[2R]$
+isolates this index from all others in the enlarged ball with
+probability at least $1/2$. With $K^8$ independent maps and the
+same union bound we can fix maps allowing such isolation at every
+required point. Record a successful map index and its value there.
+Together with the good family index this costs $O(m\sqrt n)$ bits
+per scale, since $s=O(\sqrt n)$.
+
+\paragraph{Checking danger.}
+On each moderate block the two outer points are at distance at most
+$3\cdot10^6$. The nearest centre chosen at $w$ therefore lies in the
+enlarged ball about $x$. Equality of the map indices and values
+forces a common centre $c$. Then
+\[
+ \norm{y_j-c}^2=\tfrac23\norm{x_j-c}^2+\tfrac13\norm{w_j-c}^2
+                 -2\norm{g_j}^2\le n-20000 .
+\]
+This makes $y$ dangerous. Summing over the scales and adding child
+records gives the outer row of Lemma~\ref{rec}.
+
+
+
+\section{The inner step}\label{reverse}
+
+We want equal inner records at $y,z$ to put $x=2y-z$ above a high
+score threshold. A single quadratic gives a positive second
+difference, but we will use a minimum of many quadratics. The
+winner at $y$ might lose at $x$. To see the issue even when the
+winner is the same at $y$ and $z$, denote a competitor's gap to
+this winner by $g$. This signed difference is affine, so the competitor
+beats that winner at $x$ if $g(z)>2g(y)$. We will control such changes
+by testing membership of individual centres in the sets of
+competitors within a dyadic distance of the winner.
+
+In this section multiply the scaled vectors of
+Section~\ref{spread} by the additional factor $(10^8s/n)^{1/2}$.
+We use $x,y,z,w$ for these new vectors. Write $d=z-y$ within this
+section. At the checking scale,
+\begin{equation}\label{checksizes}
+ \norm d^2\le16\cdot10^8ms,\qquad
+ 10^4s\le\norm{d_j}^2\le4096\cdot10^8s
+ \quad\text{for each moderate block }j.
+\end{equation}
+We will use $d$ also for the restriction of the step to a single
+cell when only that cell is in consideration.
+
+\subsection{Distances to the nearest centre}
+
+Split each block into $t=n/b$ cells of dimension $b$, a power of
+two within a factor two of $n^{1/6}s^{1/2}$. Put
+\[
+ h=(s b/t)^{1/4},\quad r=h^{3/2},\quad \eta=2^{-20s},
+ \quad H=2\log(Cs)
+\]
+for a sufficiently large absolute $C$. Thus $t h^3=s b/h$ and
+\[
+ s t r\asymp s\sqrt{bn}\asymp n^{7/12}s^{5/4}.
+\]
+Here $h$ without an argument is a smoothing width. All fixed
+powers of $s$ are negligible compared to a positive power of $n$.
+In particular $r\to0$, and $t h^3,tr$ exceed any fixed power of
+$s$.
+In each cell take a cloud of centres with intensity the reciprocal
+of the volume of a radius $\sqrt b$ ball, independently across cells.
+That is, in a large cube take a Poisson number of points of mean
+intensity times its volume, then draw that many points independently
+and uniformly. The cube contains the balls of radius
+$\sqrt{2b+H+20}$ around all inputs. These clouds constitute a family.
+Use the entries $A_i(v)=\|v-c_i\|^2-b$ and set
+\[
+ F(v)=\min(H,\min_i A_i(v)),\qquad Z=\mathbb E e^F.
+\]
+Use $\min\varnothing=+\infty$. Denote the law tilted by $e^F/Z$ using a
+subscript $*$. On $l$ cells use the product of the tilted laws,
+with density $\exp(\sum F)/Z^l$ relative to the original product law.
+On $[-b,b+H+10]$ the expected count of entries
+at most $u$ is $\Psi(u)=(1+u/b)^{b/2}$. Disjoint ranges give independent
+Poisson counts. Indeed conditioning on the total count gives the
+multinomial law, and summing cancels its factorials against the
+Poisson weights. Conditional on the counts, the locations in each
+range are independent samples from the restricted normalized intensity.
+
+The minimum before clipping, on $u<H$, has density $\Psi'(u)e^{-\Psi(u)}$.
+Conditional on its value $u$, the remaining entries above it still
+have independent Poisson counts with the same intensities. This follows
+by designating one sample as the minimum in the density calculation.
+The choice of this sample changes the coefficient $1/j!$ into
+$1/(j-1)!$ at total size $j$, and requiring the others above $u$
+gives the void factor $e^{-\Psi(u)}$.
+
+For $-b\le u\le H+5$ we have $\Psi(u),\Psi'(u)\ll e^{u/2}$ by
+$1+x\le e^x$ (use the exponent $b/2-1$ for the derivative).
+Also $\Psi(u)\gg e^{u/2}$ for $0\le u\le H+5$, since $H^2/b=o(1)$.
+Thus $Z\ge\mathbb P(F\ge0)=e^{-1}$ and all fixed positive
+exponential moments of $F$ are bounded, also after tilting, by
+the superexponential upper tail.
+
+When $F\le H-2$, let $c$ denote its winning index, using a fixed
+tie rule. Write $g_i=A_i-F$ and $\mathcal N_v=\{i:g_i\le2\},\ N_v=|\mathcal N_v|$. For any fixed
+integer $k\ge0$ and interval $I\subset[0,2]$,
+\begin{equation}\label{nearmoment}
+ \mathbb E_*\left[1_{F\le H-2} N_v^k
+     \sum_{i\ne c} 1_{g_i\in I}\right]\ll_k |I|.
+\end{equation}
+To see this condition on $F=u$. The other count in $[0,2]$
+is Poisson of mean at most $C' e^{u/2}$. The count singled out
+in $I$ has intensity at most $C'e^{u/2}|I|$. Selecting one of its
+entries leaves again the Poisson law and adds one to the count
+inside the moment, by the same factorial calculation. Its $k$th
+moment, including the two designated entries, is $O_k(1+e^{ku/2})$
+by expanding into falling factorials. Integrate with the moment
+bounds just proved.
+
+\subsection{Scores with smoothed gradients}
+
+Use tests indexed by $\tau=0$ and by the dyadic numbers $2^{-j}$
+for $0\le j\le20s$. In a test draw $\xi$ uniformly in $[0,1]$.
+Given $\xi$, mark each centre independently with probability $\xi$.
+Subtract $\tau$ from the marked entries to get $A_i^\omega$,
+where $\omega$ records these choices at the given test. For a fixed
+cloud and cell, subsequent averages over $\omega$ use this same
+mask for every argument. The average is deterministic given the cloud. The probability
+of any specified pattern with $k$ marks on $q$ selected centres
+is $1/((q+1)\binom qk)$ by integration in $\xi$. Marks outside
+this selection are marginalized. Thus these averages may be
+evaluated on a local list of centres whenever the quantity being
+averaged depends only on that list.
+
+At points with $F\le H-2$, define $F^\omega=\min_i A_i^\omega$.
+Let $J_v$ consist of indices with $A_i(v)\le H+2$.
+For probability vectors $\alpha$ supported on $J_v$ set
+\[
+ \bar c_\alpha=\sum_i\alpha_i c_i,\qquad
+ V(\alpha)=\sum_i\alpha_i\|c_i-\bar c_\alpha\|^2,
+\]
+\[
+ S^\omega(v)=\min_\alpha\Big(\sum_i\alpha_i A_i^\omega(v)
+                 -\epsilon V(\alpha)\Big),\qquad
+ \epsilon=\frac{h}{100b}.
+\]
+Write $T^\omega=F^\omega-S^\omega$ and
+$T_\tau=\mathbb E_\omega T^\omega$. At other points set all corrections
+to zero. Every centre in $J_v$ lies within $2\sqrt b$ of $v$.
+Consequently $0\le T^\omega\le h$. Further, a minimizing vector
+can put weight only on entries within $h$ of $F^\omega$. Otherwise
+move a small amount of weight from such an entry to a winner. The
+directional derivative of the variance is the difference of the
+two squared distances to $\bar c_\alpha$, of magnitude at most
+$16b$. Thus the objective decreases. This proof works also if the
+list is enlarged with centres still within $2\sqrt b$ of $v$.
+
+If the correction is positive, two modified entries are within $h$
+of the minimum. Both are among the $N_v$ centres with $g_i\le2$.
+The probability that some pair there has original difference
+within $h$ of a specified value in $[-1,1]$ is $O(h)$ jointly with
+$F\le H-2$. Pairs including $c$ are covered by \eqref{nearmoment}. For two other
+entries use the ordered-pair intensity after conditioning on $F=u$,
+bounded by $O(e^u)$ on the square of side two, and integrate. Apply
+this to $0,\tau,-\tau$. Thus for
+\[
+ G_\tau=F-T_0-T_\tau,\qquad a_\tau=\mathbb E_*(T_0+T_\tau)
+\]
+we have
+\begin{equation}\label{tiltmoment}
+ \mathbb E_*(T_0+T_\tau)^2\ll h^3,\qquad
+ \log\mathbb E e^{G_\tau}\le\log Z-a_\tau+C_1 h^3 .
+\end{equation}
+The second estimate uses $e^{-x}\le1-x+x^2/2$ for $x\ge0$.
+All the statistics here use bounded radii within the prescribed
+cube, and their laws do not depend on the input.
+
+\subsection{Good and dangerous points}
+
+For a cell with $F\le H-2$ define
+\[
+ W_\tau=\sum_{i\ne c,\ g_i\le2}
+          \exp\left(-\frac{|g_i-\tau|}{N_v(N_v+1)r}\right),
+\]
+and set it to zero elsewhere. We have $\mathbb E_* W_\tau\ll r$
+and $\mathbb E_* W_\tau^2\ll r$. In fact $W_\tau^2\le N_v W_\tau$,
+and each exponential is
+$O(N_v^4(1+|g_i-\tau|/r)^{-2})$. Use \eqref{nearmoment} with $k=5$ and integrate
+this last kernel, whose integral is $O(r)$.
+
+Require in each good cell that $F\le H-4$, that all gaps
+$g_i$ for $i\ne c$ exceed $\eta$ and avoid the finitely many
+dyadic thresholds (only exact equality is excluded there), and
+that for each integer $0\le k\le b$ the number of real centres with
+$A_i\le H+k+4$ be at most $s^3 e^k$. Each condition fails with
+tilted probability $o(K^{-4})$ for large $C$ in $H$. For the
+first use $\mathbb P(F>H-4)=e^{-\Psi(H-4)}$ and the tilt at most
+$e^{H+1}$. For the gaps use \eqref{nearmoment} and continuity. For the counts,
+the Poisson mean is at most $C' s e^{k/2}$, so a union bound and
+the usual factorial moment estimate $\mathbb P(X\ge l)\le
+(e\mathbb E X/l)^l$ for a Poisson count apply.
+
+In each block require also that for all $\tau$
+\[
+ \sum W_\tau\le C_2 t r,\qquad
+ \left|\sum(T_0+T_\tau)-t a_\tau\right|\le t h^3 .
+\]
+Together with the cell requirements these still have tilted
+probability at least $1/2$, for large absolute $C_2$. Indeed
+Chebyshev over independent cells gives failure rates
+$O((tr)^{-1})$ and $O((th^3)^{-1})$ per test. Both denominators
+dominate $s$, and there are $O(s)$ tests. Finally require the
+block sum of $F$ to lie in $[a,a+1]$ for a common $a$. The range
+of that sum has length at most $2n$, so we can fix a band for
+which all requirements hold with tilted probability at least
+$1/(8n)$. A point is good when all blocks are good. Thus
+\begin{equation}\label{goodfamily}
+ G\ge (8n)^{-m} Z^{mt} \exp(-m(a+1)).
+\end{equation}
+Depth means either that the $F$ sum is at least $a+20s$ or that
+the $G_\tau$ sum for some test is at least
+$a-t a_\tau+C_3 t h^3$, with $C_3>C_1+2$.
+Goodness excludes depth. Danger means depth on at least $m/64$
+blocks and passage of one of these tests globally, i.e. for the
+sum across all cells divided by $m$. By \eqref{tiltmoment}, \eqref{goodfamily} and exponential
+Markov, the ratio of danger to goodness is at most
+\[
+ (8n)^m\left(e^{m(1-20s)}
+       +O(s)e^{m(1-(C_3-C_1)t h^3)}\right)\le e^{-m}.
+\]
+\subsection{Identifying a family and an auxiliary point}\label{auxid}
+
+We will use the following elementary device several times. At
+each of the fewer than $\exp(K^5)$ inputs, suppose there is a
+specified object in a list of length at most $R$. Give each
+object in the union of the lists a random label in $[2\ceil R]$,
+independently. The specified object is isolated in its list by
+its label with probability at least $1/2$. Using $K^8$ independent
+tables we can fix them so that at every input some table isolates
+the object. Store the index of the first successful table and the
+label, at cost $O(s+\log R)$ bits. If the records agree and the
+object chosen at one point occurs in the list of the other point,
+the two objects are identical. We use a common set of tables on
+the entire domain for each such task.
+
+\paragraph{The family.}
+In Section~\ref{family} we sample $J=\ceil{K^8/G}$ families.
+At a given input take as candidates all family indices for which
+the sum of $F$ over the entire vector is at least
+$ma-10^6 m\sqrt{ns}$. This includes the selected good family.
+Indeed the $F$ sum is $2\sqrt{mt(b+H)}$-Lipschitz. Each quadratic
+truncated above at $H$ has Lipschitz constant $2\sqrt{b+H}$,
+and we take a minimum and then use Cauchy--Schwarz across cells.
+Thus, by \eqref{checksizes} and $H=o(b)$, at the checking scale
+the selected index at $y$ is also a candidate at $z$.
+
+By \eqref{goodfamily} and exponential Markov the expected list size
+is at most
+\[
+ 2K^8(8n)^m \exp(m+10^6 m\sqrt{ns}).
+\]
+The count is binomial. We can impose the bound
+$R_1=\ceil{\exp(10^7 m\sqrt{ns})}$ at all inputs when sampling.
+Indeed the probability of exceeding it is at most $e^{-R_1}$
+for large $s$, permitting the same union bound as in
+Section~\ref{family}. Identify the selected family in this list
+using $O(m\sqrt{ns})$ bits. Equal records at the checking scale
+force the selected families to agree.
+
+\paragraph{Simultaneous comparisons with all centres.}
+We need the winner and its close competitors at one endpoint
+to remain among the centres considered at the other. The allowed
+change in a score can grow with the score once it is above $H$.
+This permits the use of one auxiliary point to control all the
+comparisons.
+
+Fix the sampled families and each input's first good choice. For
+a vector $v$ and its selected family, call a vector $u$ acceptable
+if for every cell $j$ and real centre in that cell
+\begin{equation}\label{accept}
+ \norm{u_j-v_j}\le .01,\qquad
+ |A_i(u_j)-A_i(v_j)|\le .01(1+(A_i(v_j)-H)_+).
+\end{equation}
+Here $j$ ranges over the $mt$ cells. At least half the ball of radius
+\[
+ R_0=c_0\sqrt{mn/(bs)}
+\]
+about $v$ is acceptable for small enough absolute $c_0>0$.
+In fact, for a uniform displacement $e$ in the ball about zero,
+the probability that any fixed unit projection exceeds $D$ in
+absolute value is at most
+$C'\sqrt p\exp(-c b s D^2/c_0^2)$ for $p=mn$.
+To see this, integrate the ball's cross sections, using
+$[-R_0/\sqrt p,R_0/\sqrt p]$ for a lower bound on the denominator.
+Requiring every coordinate of $e$ to have magnitude at most
+$.01/\sqrt b$ has failure probability $o(1)$ over $p\le K^3$
+coordinates and gives the cell norm bound.
+
+For $A_i(v_j)-H\le b$ the norm of $v_j-c_i$ in the cell
+is at most $\sqrt{3b}$. Put $k=\floor{(A_i(v_j)-H)_+}$ and
+require $|\langle v_j-c_i,e_j\rangle|\le .004(1+k)$.
+By the count condition on good cells, the union bound for failures
+is at most
+\[
+ C' p^{3/2}\sum_{k\ge0} s^3 e^k\exp(-c' s(1+k)^2/c_0^2)=o(1).
+\]
+This gives \eqref{accept} by expanding the squared distance.
+For $a'=A_i(v_j)-H>b$ the cell norm bound alone suffices since
+$.02\sqrt{b+H+a'}+.0001\le.01(1+a')$ for large $b$.
+
+Sample the auxiliary points independently and uniformly in a cube containing all
+balls about inputs of radius $R_0+10^6\sqrt{ms}$ in dimension $p$.
+If $\omega_0$ is the relative volume of the $R_0$ ball, take
+$\ceil{2K^8/\omega_0}$ samples. Each input has an acceptable point
+within $R_0$ except with probability at most $e^{-K^8}$.
+The expected count within the enlarged ball is at most
+\[
+ 3K^8(1+10^6\sqrt{ms}/R_0)^p
+ \le \exp(O(m\sqrt{bn}\,s)).
+\]
+As for the family indices, the binomial tail bound permits us to
+impose this last bound, with a larger absolute constant, on all
+lists simultaneously. Take the first acceptable auxiliary point
+in the smaller ball and identify it in the enlarged list. This
+costs $O(m\sqrt{bn}\,s)$ bits. Equal records at the checking scale
+give a common auxiliary point by \eqref{checksizes}. That point
+only serves for comparison. It need not be an input or good for
+the family.
+
+\paragraph{Consequence at the checking scale.}
+
+Suppose the inner records agree. In each cell, \eqref{accept} gives
+$\|z-y\|\le .02$ and
+$|A_i(z)-A_i(y)|\le .03(1+(A_i(y)-H)_+)$ for all centres.
+Indeed $|A_i(z)-A_i(y)|$ is at most
+$.01(2+(A_i(y)-H)_++(A_i(z)-H)_+)$, and the positive part is
+$1$-Lipschitz. We have the same with $y,z$ reversed. Since
+$A_i(x)=2A_i(y)-A_i(z)+2\|z-y\|^2$, every cell with good $y,z$
+has $F(x)\le H-3$. Every centre in any of $J_x,J_y,J_z$ is in
+the ball $A_i(y)\le H+4$, hence within $2\sqrt b$ of each point.
+For instance if $A_i(y)>H+4$ its drop to either $x$ or $z$ is
+at most $.03(1+A_i(y)-H)$, leaving $A_i>H+2$ at both. Thus use
+the union of the three lists for all smoothed minima. By the
+support property this does not change them since omitted centres
+at a given point have score greater than $H+2$ there.
+
+\subsection{A curvature estimate}
+
+In each cell write $D_d B(y)=B(y-d)-2B(y)+B(y+d)$ with $d=z-y$.
+Set
+\[
+ L_\omega=2\|d\|^2-D_d F^\omega(y).
+\]
+For \emph{any} winning index $i$ at $y$ in this test,
+\begin{equation}\label{loss}
+ L_\omega\ge A_i^\omega(z)-F^\omega(z)\ge0.
+\end{equation}
+This follows by bounding $F^\omega(x)$ above by $A_i^\omega(x)$.
+Put $L_\tau=\mathbb E_\omega L_\omega$.
+Let $\alpha$ minimize the objective of $S^\omega(y)$ on the
+common list. At other weights $\beta$ the objective at $y$ is
+at least $S^\omega(y)+\epsilon\|\bar c_\beta-\bar c_\alpha\|^2$.
+Indeed $-V(\beta)=\|\bar c_\beta\|^2-\sum_i\beta_i\|c_i\|^2$,
+and the first derivative toward $\beta$ is nonnegative. At
+$y\pm d$ one adds
+\[
+ \pm 2\langle y-\bar c_\beta,d\rangle+\|d\|^2 .
+\]
+Completing a square with the penalty gives
+\[
+ D_d S^\omega(y)\ge 2\|d\|^2-2\|d\|^2/\epsilon .
+\]
+As $G_\tau=S^0+\mathbb E_\omega(S^\omega-F^\omega)$
+where $S^0$ denotes the unmodified smoothing, it follows that
+\begin{equation}\label{second}
+ D_d G_\tau(y)\ \ge\ L_\tau-C_4(b/h)\|d\|^2.
+\end{equation}
+\subsection{Encoding the near competitors}
+
+Within each block and also globally use the identification
+device of Section~\ref{auxid}. Use one word for
+the winning indices $c$ of the unmodified scores. For each
+positive threshold use the word of \emph{sets} of indices
+\[
+ U_\tau(v)=\{i:g_i(v)<\tau\}.
+\]
+For a list on $l$ cells ($l=t$ or $mt$), take all words of the
+following kind where the sum of cell prices is at most
+$C_5 l h^3$, with $C_5$ a sufficiently large absolute constant fixed in terms
+of $C_3$ and $C_4$.
+
+\begin{itemize}
+\item For the unmodified word, a candidate $i$ must have $g_i\le 2$
+  at that cell of the input, with price $g_i$.
+\item For a positive threshold, a candidate is any subset $U'$ of
+  $\{i:g_i\le2\}$ containing $c$, with price
+  $\sum_{i\in U'\triangle U_\tau}|g_i-\tau|/(N_v(N_v+1))$.
+\end{itemize}
+
+Specify all words using the point's selected family. The specified
+word belongs to its list. In both cases each list
+has size at most
+\[
+ \exp(C_5 l h^3/r)\prod_{\text{cells}}(1+W_0)
+ \quad\text{or}\quad
+ \exp(C_5 l h^3/r)\exp\Big(\sum_{\text{cells}} W_\tau\Big),
+\]
+respectively. Weight each word by the exponential of minus the
+total price divided by $r$. For the first bound, the price
+$g_i$ is at least $g_i/(N_v(N_v+1))$. In the second case the weight sum
+is a product over possible single changes and we use $1+x\le e^x$.
+The good-block estimates give log sizes $O(lr)$.
+Over all $O(s)$ tests, $m$ blocks and the global test, the cost is
+$O(s[(m+1)s+2mtr])=O(smtr)$ bits, including the table indices.
+
+Consider a moderate block, or the whole vector. For these $l$
+cells suppose the unmodified words at $y,z$ differ. The winner
+at $y$ in each cell is eligible at $z$. In fact if $g_i(y)\le1$
+then $A_i(y)\le H-3$ and $g_i(z)\le1+.06<2$ by the auxiliary
+comparison at the winners and at $i$. The word at $y$ cannot
+belong to the list at $z$ by the matching records. Thus \eqref{loss}
+gives $\sum L_0>C_5 l h^3$.
+
+Otherwise the unmodified winners agree everywhere in the group
+of cells considered. Suppose the sets for some $\tau>0$ differ.
+In a single cell let $\mathcal N=\{i:g_i(z)\le2\}$ and
+$N_z=|\mathcal N|$. Both sets $U_\tau(y),U_\tau(z)$ are contained
+in $\mathcal N$ by the preceding comparison and contain the common
+winner. For each index $i$ in their symmetric difference, the event
+that it is marked and all other indices in $\mathcal N$ are
+unmarked has probability
+\[
+ \int_0^1 \xi(1-\xi)^{N_z-1}d\xi=\frac1{N_z(N_z+1)} .
+\]
+On this event the two modified winners are $i$ and $c$ in some
+order. Marked indices outside $\mathcal N$ cannot win at either
+point since their gaps exceed the threshold. Ties at the threshold
+are excluded by goodness. Thus the right side of \eqref{loss} is
+$|g_i(z)-\tau|$. These events are disjoint in $i$, and \eqref{loss}
+always gives nonnegativity. Consequently $L_\tau$ bounds the full
+price of $U_\tau(y)$ at $z$ from above. Again the word of $y$
+must be outside the list at $z$, so $\sum L_\tau>C_5 l h^3$.
+
+In both cases \eqref{second} gives summed second difference for $G_\tau$ at least
+\[
+ C_5 l h^3-O((b/h)sl/t)= (C_5-O(1))l h^3.
+\]
+Both input sums lie within $2l h^3$ of $l(a/t-a_\tau)$, so for
+large $C_5$ the required high score holds at $x$. The constants
+here are uniform in the test, block and family.
+
+If all words agree, consider the winning index $c$ in a cell.
+If another centre $i$ beats it strictly at $x$, affinity of
+$A_i-A_c$ implies $g_i(z)>2g_i(y)$. Since $A_c(x)\le H-4+.03+.0008<H-3$, this centre lies in $J_x$,
+hence $A_i(y)\le H+4$, and we get
+$|g_i(y)-g_i(z)|\le .03\cdot5+.03<1$.
+Thus $\eta<g_i(y)<1$. Taking a dyadic threshold
+$g_i(y)<\tau\le \min(1,2g_i(y))$ contradicts equality of the sets.
+Therefore $c$ wins at $x$, allowing ties. Then
+$F(x)=2F(y)-F(z)+2\|d\|^2$ in each cell. Thus the sum on a
+moderate block is at least $a-1+2\cdot10^4s$. For the global sum
+divided by $m$ the lower bound is $a-1+2\cdot10^4s/64$ since at
+least $m/64$ blocks are moderate. Each exceeds $a+20s$.
+
+These cases can be applied separately to each moderate block and
+then to the whole vector. They prove the global test and depth on every
+moderate block. Section~\ref{family} gives the separation
+claim at this node. Use both systems and $O(K)$ scales, with just
+one choice of children per system. Since $s t r$ and $s\sqrt{bn}$
+are both comparable to $s^{5/4} n^{7/12}$ this gives the claimed cost.
+
+
+\section{Alternating the steps}\label{budget}
+
+Write $\ell=\ceil{\log_2 s}$, $L=2^\ell$. Choose
+\begin{equation}\label{dimensions}
+ D=2^{\ceil{13s/6+23\ell/3}},\qquad q=6\cdot2^K+1,\qquad N_s=q^D .
+\end{equation}
+Thus $D\asymp K^{13/6}L^{23/3}$ and $D<K^3$ for all sufficiently
+large $s$. We seek a total cost of $O(D)$ bits. Apply the outer
+step first with block length $K^2$. Its local cost is $O(D)$,
+and the next level has $O(D/K^2)$ outer records and $O(L)$ inner
+records. An inner step on dimension $K^2$ with a split polynomial
+in $s$ costs $K(K^2)^{7/12}=K^{13/6}$ up to powers of $s$.
+
+\subsection{The schedule}
+Take a large enough absolute constant $C_0$ to absorb all fixed
+factors in the two cost recurrences. Fix an integer
+$M>2\log_2 C_0+2$, put $\Lambda=\ell+M$ and set $a_{-1}=b_{-1}=0$.
+For $j=0,1,\ldots$ take $Q_j=\ceil{(4/3)^j}$ and define
+\begin{align*}
+ A_j&=13(j+1)\Lambda+Q_j, & a_j&=\min(\ceil{1.02s},A_j),\\
+ B_j&=11(j+1)\Lambda+Q_j, & b_j&=\min(\ceil{.86s},B_j).
+\end{align*}
+After the initial outer step, perform the following cycle.
+\begin{enumerate}
+\item Apply the inner step with $m=2^{a_j-a_{j-1}}$. If
+$a_j\ge1.02s$, stop with the complete child vector in $\Out$
+and $\Inn$ empty.
+\item Otherwise apply the outer step with $m=2^{b_j-b_{j-1}}$.
+If $b_j\ge.85s$, stop with the complete child vector in $\Inn$
+and $\Out$ empty.
+\end{enumerate}
+Either leaf has cost $O(Kp)$ on its nonempty side. The functions
+can be constructed from the leaves upwards after fixing the maps
+to the child domains.
+
+
+There are $O(\log s)$ cycles. After cumulative exponents $a,b$
+the dimension is $K^2 2^{-a-b}$. At any split $a+b\le1.88s+2$,
+so every child dimension exceeds $K^{1/10}$. The split exponents
+are at least $2\ell$. For untruncated values this follows from
+their formulas. A preceding $b_{j-1}$ in a reached cycle was
+less than $.85s$ and hence untruncated. This gives slack at least
+$.01s$ if $b_j$ is truncated. If $a_j$ is truncated, the preceding
+$a_{j-1}=b_{j-1}+2j\Lambda<.85s+O((\log s)^2)$ suffices. The
+root split also meets \eqref{size}.
+
+The depth bound gives a total increase of $O(s\log s)$ in coordinate
+bit length along any path, since the integer matrices have entries
+bounded by $2p^2$. Starting with digits of $K+O(1)$ bits this
+justifies the coordinate restriction of Section~\ref{steps}.
+
+\subsection{Accounting for the two records}
+Before the inner step of cycle $j$, the multiplicities with which
+outer and inner costs enter the final sum are bounded respectively by
+\begin{equation}\label{mult}
+ C_0^{2j+1}(D/K^2)2^{b_{j-1}}L^j,
+ \qquad C_0^{2j+1}2^{a_{j-1}}L^{j+1}.
+\end{equation}
+Indeed, in a split the active multiplicity is multiplied by at
+most $C_0m$ and the opposite one by at most $C_0 L$. This proves
+\eqref{mult} by induction from the first outer step.
+
+For the local inner cost substitute parent dimension
+$K^2 2^{-a_{j-1}-b_{j-1}}$ and child dimension $K^2 2^{-a_j-b_{j-1}}$
+into Lemma~\ref{rec}. Multiply by the inner multiplicity and divide
+by $D$. Using $s\le L$ gives a bound of
+\begin{equation}\label{rI}
+ C_0^{2j+2}L^{j+1+5/4-23/3}2^{(5a_j-7b_{j-1})/12}.
+\end{equation}
+For an outer step that is performed the outer multiplicity has
+become at most $C_0^{2j+2}(D/K^2)2^{b_{j-1}}L^{j+1}$. Its local
+cost divided by $D$ is therefore bounded by
+\begin{equation}\label{rO}
+ C_0^{2j+3}L^{j+1}2^{(b_j-a_j)/2}.
+\end{equation}
+
+
+The untruncated value of $b_{j-1}$ gives
+$5a_j-7b_{j-1}\le(65-12j)\Lambda+5$, also valid at $j=0$.
+Here $5Q_j-7Q_{j-1}\le5$ for $j\ge1$.
+When the outer step is performed, $a_j=A_j$ gives
+$b_j-a_j\le-2(j+1)\Lambda$. Thus \eqref{rI} and \eqref{rO}
+are at most, respectively,
+\[
+ C_0^{2j+2}2^{(65/12-j)M+5/12},\qquad
+ C_0^{2j+3}2^{-(j+1)M}.
+\]
+Both sums over $j$ are bounded by absolute constants by the
+choice of $M$.
+
+List indices use the opposite multiplicity at each step. They
+cost $O(s^2)$ per copy. At all stages the multiplicities are
+bounded by
+\[
+ (C_0L)^{O(\log s)}
+ \left((D/K^2)2^{.86s+1}+2^{1.02s+1}\right).
+\]
+Since $(C_0 L)^{O(\log s)}=K^{o(1)}$, the total cost of indices
+is $o(D)$ including the root list. For a leaf with a complete
+outer record the cost divided by $D$ is at most
+$K^{o(1)}2^{s-a_j}$. For a complete inner record it is at most
+$K^{o(1)}2^{5s/6-b_j}$ since $K^3/D\le K^{5/6}$.
+Both bounds are $o(1)$ at their respective stops. Together with
+the $O(D)$ root payment these estimates prove the total bound.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Lemma~\ref{digit} to the two records constructed above.
+As $K=O(D)$ we obtain $\log h(N_s)=O(D)$. Now
+\[
+ \log N_s\asymp K D,\qquad \log\log N_s\asymp s,\qquad
+ D\asymp(K D)^{13/19}L^{46/19}.
+\]
+The ratio $\log N_{s+1}/\log N_s$ is bounded even when $\ell$
+changes. Restricting the colouring from the next $N_s$ proves
+\eqref{target} for all sufficiently large $N$.
+\end{proof}
+
+\section*{Scope and verification}
+The result gives an upper estimate. In particular the proof does not
+give an asymptotic formula or a matching lower estimate for $h(N)$.
+The colouring uses finite input sets at every node. The proof
+does not require building the sampled tables in practice.
+
+The accompanying Python scripts check small modular progressions,
+the two stopping rules for the schedule, comparisons using auxiliary
+points, and gap tests. They also enumerate perturbations and compute
+the smoothed minima for small clouds using rational arithmetic.
+These checks are independent of the asymptotic proof.
+
+\paragraph{Provenance.}
+This note was prepared at the request of \texttt{enriquegil50}.
+OpenAI Codex (GPT-6) developed and wrote the proposed argument
+and the checks using the works cited below. Separate AI agents
+performed adversarial readings. The note is offered for independent
+mathematical assessment. No human peer review or formal verification
+of this argument is claimed.
+
+
+
+\newpage
+\begin{thebibliography}{13}
+\small
+\setlength{\itemsep}{.45em}
+\bibitem{Bloom}
+T. F. Bloom, \emph{Erd\H os problem \#160}.
+\link{https://www.erdosproblems.com/160}{Problem page}.
+See also \link{https://erdosproblemaday.com/problem/160}{Erd\H os Problem a Day}
+and the \link{https://github.com/google-deepmind/formal-conjectures/blob/81b9ece3370fcb843744d41c74fa69ae8a125ac4/FormalConjectures/ErdosProblems/160.lean}{Formal Conjectures statement}.
+\bibitem{DTZ}
+M. Deng, J. Tidor and Y. Zhao,
+\emph{Uniform sets with few progressions via colorings}.
+\link{https://arxiv.org/abs/2307.06914}{arXiv:2307.06914}.
+\bibitem{ShiDong}
+R. Shi and Y. Dong,
+\emph{An improved upper bound for colorings without symmetrically
+colored $k$-term arithmetic progressions}.
+\link{https://arxiv.org/abs/2607.20752}{arXiv:2607.20752}.
+\bibitem{Davis}
+C. Davis and OpenAI Codex,
+\emph{At most one repeated pair in a bounded arithmetic progression}.
+\link{https://itsdavis.com/solved-conjectures/results/ruzsa-uniform-progressions/coloring/}{Construction and verification notes}, 2026.
+See also A. Arifuddin,
+\link{https://itsdavis.com/solved-conjectures/results/ruzsa-uniform-progressions/erdos-160/colouring/}{Block energies and an improved upper bound for Erd\H os 160}.
+\bibitem{Shell}
+D. Pokulevskii, \emph{An upper bound for Erd\H os problem 160}.
+\link{https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000083-v1.json}{Palomar 2026-12-18-000083, v1}.
+See the \link{https://github.com/555tery/quandle-orbit-series/issues/135\#issuecomment-7682550265}{thin-shell construction, research log 32},
+and the \link{https://github.com/555tery/palomar-formalization/tree/3bba89d23510420d35233921c1bc1a0ac5fd8077/erdos160-upper}{associated proof archive}.
+\bibitem{Records}
+Truth Mines, \emph{Two different budgets for the two pairs in Erd\H os 160}.
+\link{https://github.com/tomato414941/truth-mines/blob/bff69b73bd69b3b53945cbf226a183ace30a4d36/TruthMines/ProgressionColors/README.md}{Proof guide}, 2026.
+\bibitem{Chord}
+Truth Mines, \emph{A periodic quadratic for Erd\H os 160}.
+\link{https://github.com/tomato414941/truth-mines/blob/bff69b73bd69b3b53945cbf226a183ace30a4d36/TruthMines/ProgressionColors/QuadraticScores.md}{Proof guide}
+and \link{https://github.com/tomato414941/truth-mines/pull/893}{pull request 893}, 20 December 2026.
+\bibitem{Raghavan}
+R. Raghavan, \emph{Improved bounds for 3-progressions}.
+\link{https://arxiv.org/abs/2603.27045}{arXiv:2603.27045}.
+\bibitem{Old}
+enriquegil50 with OpenAI Codex,
+\emph{Alternating shells for four-term progression colourings}.
+\link{https://github.com/enriquegil50/open-math-agents/blob/eb781b7f470c08d08592f08b419fd09b8f5c5aa8/paper/alternating-shells.pdf}{Earlier version}, 2026.
+\bibitem{Torus}
+enriquegil50 with OpenAI Codex,
+\emph{Local identification in four-term progression colourings}.
+\link{https://github.com/enriquegil50/open-math-agents/blob/de36e034c64da2185ce2b88a50604ccafef21031/paper/torus-centres.pdf}{Previous version}, 2026.
+\bibitem{Rounded}
+enriquegil50 with OpenAI Codex,
+\emph{Rounding the cuts in four-term progression colourings}.
+\link{https://github.com/enriquegil50/open-math-agents/blob/06797ee002a34e28963565da58dc62436d188f70/paper/rounded-cuts.pdf}{Previous version}, 2026.
+\bibitem{Cost}
+enriquegil50 with OpenAI Codex,
+\emph{A limitation of alternating records}.
+\link{https://github.com/enriquegil50/open-math-agents/blob/3f6c9b53b5b111baee4ba9d527ad46bd5c1afe0d/paper/record-cost.pdf}{Supplement to the previous version}, 2026.
+\bibitem{Caps}
+enriquegil50 with OpenAI Codex,
+\emph{Entropy and repeated shifts in Roth's theorem}.
+\link{https://github.com/enriquegil50/open-math-agents/blob/fb5ac4461e9669838bbbbe2789c0ca84a64356b6/paper/entropy.pdf}{Proposed lower bound}, 2026.
+\end{thebibliography}
+\end{document}
