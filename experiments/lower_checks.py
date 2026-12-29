@@ -166,8 +166,8 @@ def late_expansion():
     print(f"Copying an expanded side: {checks} instances, {decreases} decreases.")
 
 
-def audit_stages(paired=False):
-    """Exact ceilings and bounds for the the two cap schedules.
+def audit_stages(paired=False, levels=False, entropy=False):
+    """Exact ceilings and bounds for the cap schedules.
 
     L is integral. Determine the stopping index by bracketing log L
     with rational bounds for log 2, using the bit length as well.
@@ -181,19 +181,26 @@ def audit_stages(paired=False):
             hi = Fr(694*(t+1), 1000)
             k = (2*L-1).bit_length()
             J = k
-            if paired:
-                # Compare H_*^13 to dyadic powers. With the new schedule
+            if entropy:
+                while (2**(k-J+1))**5 < L**2:
+                    J -= 1
+                end = 2**(k-J)
+                assert end**5 < L**2 <= (2*end)**5
+                hi = 2*end
+            elif paired or levels:
+                # Compare powers of H_* to dyadic powers. In these schedules
                 # only take powers of two for a tight rational log bracket.
                 if L != 2**t:
                     continue
                 a = Fr(693147180559945309, 10**18)*t
                 b = Fr(693147180559945310, 10**18)*t
-                minimum = L**3*a**52
-                maximum = L**3*b**52
-                while (2**(k-J+1))**13 < minimum:
+                num, den = (6, 17) if levels else (3, 13)
+                minimum = L**num*a**(4*den)
+                maximum = L**num*b**(4*den)
+                while (2**(k-J+1))**den < minimum:
                     J -= 1
                 end = 2**(k-J)
-                assert end**13 < minimum <= maximum <= (2*end)**13
+                assert end**den < minimum <= maximum <= (2*end)**den
                 hi = 2*end
             else:
                 while 4*2**(k-J+1) < lo:
@@ -228,7 +235,8 @@ def audit_stages(paired=False):
                 possible_late += B*q <= lam
             assert expansions < L**12-1 and losses < Fr(4, 10**6)
             starts += 1
-    tag = "paired" if paired else "original"
+    tag = ("entropy" if entropy else "levels" if levels else
+           "paired" if paired else "original")
     print(f"Budgets ({tag}): {count} stages for {starts} initial parameters, "
           f"{possible_late} with cap allowing the late procedure.")
 
@@ -242,3 +250,5 @@ if __name__ == "__main__":
     late_expansion()
     audit_stages()
     audit_stages(paired=True)
+    audit_stages(levels=True)
+    audit_stages(entropy=True)

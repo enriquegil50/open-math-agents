@@ -15,6 +15,8 @@ check:
 	$(PYTHON) experiments/energy_split.py
 	$(PYTHON) experiments/sign_layers.py
 	$(PYTHON) experiments/fixed_moment.py
+	$(PYTHON) experiments/levels.py
+	$(PYTHON) experiments/entropy.py
 
 paper:
 	mkdir -p .build
@@ -31,3 +33,5 @@ paper:
 	cp .build/rounded-cuts.pdf paper/rounded-cuts.pdf
 	cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=../.build record-cost.tex
 	cp .build/record-cost.pdf paper/record-cost.pdf
+	cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=../.build entropy.tex
+	cp .build/entropy.pdf paper/entropy.pdf

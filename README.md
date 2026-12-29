@@ -2,27 +2,33 @@
 
 **Erdős problem 160 · Proposed partial results · 29 December 2026**
 
-[Upper bound (PDF)](paper/rounded-cuts.pdf) · [Lower bound (PDF)](paper/paired-shifts.pdf) · [Research log in Spanish](RESEARCH.md)
+[Upper bound (PDF)](paper/rounded-cuts.pdf) · [Lower bound (PDF)](paper/entropy.pdf) · [Research log in Spanish](RESEARCH.md)
 
 Let $h(N)$ be the minimum number of colours on $\{1,\ldots,N\}$ such that every nonconstant four-term arithmetic progression uses at least three colours. The two papers propose the bounds
 
 $$
-(\log N)^{26/127} \ll \log h(N) \ll (\log N)^{9/13}(\log\log N)^{23/13} .
+\left(\frac{\log N}{\log\log N}\right)^{5/24} \ll \log h(N) \ll (\log N)^{9/13}(\log\log N)^{23/13} .
 $$
 
 This concerns **all sufficiently large** $N$. The asymptotic order of $h(N)$ remains open. See [the problem](https://erdosproblemaday.com/problem/160) and the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/81b9ece3370fcb843744d41c74fa69ae8a125ac4/FormalConjectures/ErdosProblems/160.lean).
 
 ## Lower bound from density increments
 
-[Splitting energy witnesses in Roth's theorem](paper/paired-shifts.pdf) · [LaTeX](paper/paired-shifts.tex)
+[Entropy and repeated shifts in Roth's theorem](paper/entropy.pdf) · [LaTeX](paper/entropy.tex)
 
 The main claim is the same lower estimate for $\log(N/r_3(N))$. Write $r_3(N)$ for the largest cardinality of a three-term-progression-free subset of $[N]$. The first two thirds of any valid colouring are progression-free within each colour by [Hunter's observation](https://mathoverflow.net/q/410808).
 
 A failed trial for a large density increment gives a smoothed density with a smaller upper bound. One of the two sets used to test the correlation survives the smoothing. Running the test again at this lower cap reduces the rank of the Bohr set needed for a small increment. The proof also gives a separate way to enlarge one of the sets when the energy is high. See Sections 4–6 for these steps and Section 1.1 for prior work.
 
-The new argument in Sections 7 and 8 uses two successive averages. One set has lower logarithmic cost, measured by how much of its domain it occupies. If the energy after averaging over that set is high, we use it directly. Otherwise the average has lower total energy and the second set witnesses a large fraction of it. Iterating this choice reduces the logarithmic gap until a local form of Chang's lemma applies.
+Sections 7 and 8 use a new entropy estimate. Add a common uniform shift $Z$ to $m$ independent samples of law $a$, observe the shifted tuple and draw $Z'$ afresh from the conditional law of $Z$. Write $\nu$ for the law of $Z-Z'$. If $W_j$ has the law of independent noise $W$ plus $j$ independent shifts with law $\nu$ and $q_j=a*\mathcal L(W_j)$, then
 
-The [previous paper](paper/decreasing-caps.pdf) and [source](paper/decreasing-caps.tex) used a smaller cutoff and gave a lower bound with exponent $1/5$ and a logarithmic loss.
+$$
+m\sum_{j=1}^k D_{\mathrm{KL}}(q_{j-1}\Vert q_j) \le H(W_k)-H(W).
+$$
+
+The estimate follows by coupling each new noise variable to every member of the sample. Addition recovers the previous law under that coupling and gives the next law when applied to independent marginals. The proof uses this to keep a high-probability event through repeated shifts. A trigonometric cutoff bounds the radius loss in passing to a Bohr set.
+
+The [previous paper on splitting witnesses](paper/paired-shifts.pdf) and [source](paper/paired-shifts.tex) gave the power $26/127$. An [alternative using level sets](notes/level-terminal-v1.md) gives $17/82$. The [original paper](paper/decreasing-caps.pdf) and [source](paper/decreasing-caps.tex) used a smaller cutoff and gave $1/5$ with a logarithmic loss.
 
 ## Upper bound by rounding periodic cuts
 
@@ -63,9 +69,13 @@ python3 experiments/record_cost.py
 python3 experiments/energy_split.py
 python3 experiments/sign_layers.py
 python3 experiments/fixed_moment.py
+python3 experiments/levels.py
+python3 experiments/entropy.py
 ```
 
+* The [entropy tests](experiments/entropy.py) enumerate 96 conditional sampling experiments with 960 steps, as well as 8,238 tuples for the sift. They use rational probabilities and interval bounds for logarithms. Reversing the relative entropy leads to 30 finite counterexamples and 84 cases of infinite relative entropy.
 * The [energy split checks](experiments/energy_split.py) include 375 comparisons for asymmetric translated maxima, 155 full passing laws, 1,465 fibre checks and 4,401 cost allocations. One negative control shows why points outside the witness enter the count of exceptions.
+* The [level-set checks](experiments/levels.py) cover an [alternative terminal lemma](notes/level-terminal-v1.md), including exact rational comparisons throughout the interval table.
 * The [fixed-moment controls](experiments/fixed_moment.py) test an [auxiliary spectral calculation](notes/fixed-moment.md) and two choices of sampling law. The lower-bound paper does not assume this approach works.
 * The [sign layer certificates](experiments/sign_layers.py) check finite auxiliary models. The optional search described in that file needs python-sat. These models are exploratory.
 * The [lower-bound checks](experiments/lower_checks.py) cover two-sided random thinning with independent coins, moment transfer, the smoothing identity, copying an expanded set and the growth budgets.
@@ -78,7 +88,7 @@ python3 experiments/fixed_moment.py
 
 These are checks of ingredients. The proof of the asymptotic estimate uses no computational assumption. In particular these scripts do not construct the full random tables at the sizes used in the theorem.
 
-To rebuild all six PDFs, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. Compiled copies of all manuscripts are included.
+To rebuild all seven PDFs, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. Compiled copies of all manuscripts are included.
 
 ## Submission
 

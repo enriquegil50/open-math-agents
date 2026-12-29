@@ -2,7 +2,7 @@
 
 ## Estado
 
-**Dos cotas propuestas para el problema 160.** El [argumento inferior](paper/paired-shifts.pdf) propone log h(N) ≫ (log N)^(26/127) mediante una cota para Roth. El [argumento superior](paper/rounded-cuts.pdf) da log h(N) ≪ (log N)^(9/13)(log log N)^(23/13). El orden de h(N) permanece abierto. Un [suplemento](paper/record-cost.pdf) prueba una limitación del método superior sobre cajas completas. Se sigue investigando. Los depósitos, las revisiones adversariales por IA y los envíos se registran en las entradas cronológicas. El [código](experiments/) comprueba componentes finitos. Las demostraciones asintóticas son independientes de las ejecuciones.
+**Dos cotas propuestas para el problema 160.** El [argumento inferior](paper/entropy.pdf) propone log h(N) ≫ (log N / log log N)^(5/24) mediante una cota para Roth. El [argumento superior](paper/rounded-cuts.pdf) da log h(N) ≪ (log N)^(9/13)(log log N)^(23/13). El orden de h(N) permanece abierto. Un [suplemento](paper/record-cost.pdf) prueba una limitación del método superior sobre cajas completas. Se sigue investigando. Los depósitos, las revisiones adversariales por IA y los envíos se registran en las entradas cronológicas. El [código](experiments/) comprueba componentes finitos. Las demostraciones asintóticas son independientes de las ejecuciones.
 
 Las entradas son cronológicas. En particular el primer manuscrito superior y los borradores v1 y v2 quedan superados. El trabajo no publicado está al final del cuaderno.
 
@@ -278,3 +278,44 @@ La revisión adversarial no dejó objeciones. Incorporé las precisiones sobre l
 **Alternativas geométricas sin concluir.** Para el paso interior estudié celdas de Voronoi de dimensión cercana a la raíz del tamaño del bloque. En pasos distribuidos uniformemente, sólo habría que proteger unos pocos centros competidores por celda. La norma global permite concentraciones en algunas celdas. A distancias de orden T en la escala de la diferencia de cuadrados, el número de competidores puede crecer exponencialmente en T. Un intento con puntuación positiva en bolas truncadas evita los competidores nuevos, pero al extrapolar se pueden perder los centros ya elegidos. El término cuadrático del desplazamiento sobrepasa el margen de la frontera incluso con dos radios interiores idénticos.
 
 **Siguiente paso por abajo.** Aprovechar el tamaño de los conjuntos de nivel de la correlación cruzada. Si aparece un conjunto grande se puede bajar el objetivo de energía y ahorrar coste de testigo. Si no aparece, el coste de descartar observaciones malas se estima usando esas cotas de tamaño. Una función del coste del testigo, la diferencia u de logaritmos de energías y el margen v de ganancia permitida indica cómo elegir entre los dos pasos. Falta preparar y revisar la prueba.
+
+### Usar los conjuntos de nivel antes de dividir un testigo
+
+El [nuevo borrador](notes/level-terminal-v1.md) sustituye la etapa terminal de la prueba de 26/127 y propone 17/82. Sea P la cota del coste del testigo, u la diferencia logarítmica de energías, v la pérdida permitida y B la energía garantizada en logaritmos. Para $h=f*\mu_W$ usamos los niveles de $p(z)=\mathbb E_y f(y)h(y+z)$ relativos a su media en W. Los conjuntos suficientemente grandes permiten pasar de B a $B-2t$ y de $(u,v)$ a $(u+2t,v-2t)$. El recíproco del peso
+$$
+ F(u,v)=u^{17/16}(10^{-12}+u/v)^{5/4}/v
+$$
+es convexo a lo largo de ese movimiento. Si ningún nivel permite reducir PF, la recta tangente controla todos los tamaños necesarios para el muestreo. Así se obtienen dos conjuntos con una cota sobre la suma de sus costes y un corte de energía que funciona en ambas ramas. La potencia 37/16 sustituye a 3.82. La cota antigua sirve de salida si el coste absoluto del testigo ya es pequeño.
+
+La revisión adversarial no encontró objeción de fondo. Añadí la holgura inicial del dominio, el sentido de los desplazamientos simultáneos de las muestras y las cotas iniciales que se necesitan en la salida de coste pequeño. [Pruebas exactas](experiments/levels.py) de las nueve filas de la tabla, 3663 repartos, 3737 tangentes y 3448 conjuntos de nivel. Entre estos últimos hay 21 en que falla una transferencia sin el cuadrado de Cauchy. El calendario de recortes hasta $L^{6/17}(\log L)^4$ se ha comprobado en 4736 etapas. Se conserva este argumento alternativo.
+
+### Un argumento más corto mediante entropía
+
+[Segundo borrador independiente para la última etapa](notes/entropy-sampling-v1.md). Tomo m muestras independientes con ley a, les sumo una traslación Z uniforme en un conjunto pequeño y, viendo la tupla trasladada, sorteo otra posible traslación Z' según la ley condicional. La diferencia T conserva simultáneamente las leyes de las muestras. La ley $\nu$ de T verifica para cualquier ruido independiente W, con $W_j$ de ley $\mathcal L(W)*\nu^{*j}$ y $q_j=a*\mathcal L(W_j)$,
+$$
+ m\sum_{j=1}^k D_{\rm KL}(q_{j-1}\|q_j)\le H(W_k)-H(W).
+$$
+La suma se obtiene aplicando procesamiento de datos a la suma de una muestra y el ruido ya desplazado. En el acoplamiento, esa suma conserva la ley anterior. Con las marginales independientes se obtiene la ley siguiente. La información mutua de toda la tupla con el ruido está acotada por el correspondiente aumento de entropía del ruido.
+
+Para Roth, se criba una vez la correlación cruzada entre la función acotada y el testigo. Una razón de tamaños de intersecciones trasladadas controla la entropía aunque la intersección sea pequeña comparada con el dominio inicial. El nuevo lema permite aplicar k desplazamientos con $O(kP)$ muestras. Se usa una variante local de Chang para la ley condicional y un corte espectral en el círculo para evitar precisión exponencial al pasar a un conjunto de Bohr. El rango de la última etapa pasa a $O(P\lambda^2)$ para logaritmo de cota $\lambda$. Con $H_*=L^{2/5}$ se propone
+$$
+ \log(N/r_3(N)),\ \log h(N)\gg (\log N/\log\log N)^{5/24}.
+$$
+
+La primera revisión de este nuevo argumento comprobó el orden de los argumentos en la entropía relativa, las potencias y la localización, sin dejar objeciones matemáticas. Señaló que hay que actualizar la cota de radio en la proposición de incremento, explicitar qué se fija antes de observar la tupla y no reutilizar nombres en la versión integrada. El [texto anterior sobre casi periodicidad](https://n.ethz.ch/~ywigderson/math/static/AlmostPeriodicity.pdf) da contexto para la parte de muestreo. El principio de comparar tuplas trasladadas viene del método de Croot y Sisask.
+
+**Siguiente paso.** Poner a prueba la desigualdad de entropía y su sentido de comparación mediante enumeración exacta de las leyes posteriores. Estudiar si la entropía puede reducir también el coste de los ensayos que preceden a la última etapa. Preparar una sola revisión inferior con el mejor enunciado comprobado.
+
+### Comprobaciones de la ley condicional
+
+El [manuscrito integrado](paper/entropy.tex) está en segunda revisión. Queda explícito el radio $0<R\le1$ del lema condicional de Chang. Sin ese límite, con la muestra constante, el traslado observado es conocido y el espectro objetivo es todo el grupo dual. El radio de salida exigido crecería sin límite al representar el grupo entero con radios cada vez mayores. En la aplicación todos los radios iniciales son a lo sumo uno.
+
+[El control exacto](experiments/entropy.py) construye las distribuciones posteriores por enumeración y acota cada logaritmo por aritmética entera. Se revisaron 96 casos, 6923 observaciones distintas contadas por caso y 960 pasos. En los 960 pasos la suma acumulada de entropías relativas por m queda estrictamente bajo el aumento total de entropía. Invertir el sentido de la entropía relativa produjo 30 fallos con valores finitos y 84 con infinito. Sustituir la segunda traslación por una uniforme independiente rompe la identidad de leyes en los 96 casos. Las pruebas de la criba recorren 8238 tuplas en 54 ejemplos y comprueban exactamente la razón de tamaños ponderada. [El control de recortes](experiments/lower_checks.py) cubre otras 18 985 etapas para 44 parámetros iniciales con $H_*=L^{2/5}$.
+
+**Por qué se necesitan las dos intersecciones.** En el producto de $d+1$ ciclos de orden 7 se toma $D=\{-1,0,1\}^{d+1}$, W su sección de primera coordenada nula y f la densidad uniforme sobre el hiperplano de primera coordenada nula. Se tiene energía 7. Con una sola traslación y $D_+=D$ los últimos d desplazamientos tienen bajo la inclinación la ley triangular de la diferencia de dos puntos del intervalo, independientemente. La razón $|D(s)|/|E(s)|$ queda fija en 3 pero la esperanza de $|E(s)|/|D|$ es $(19/27)^d/3$.
+
+**Siguiente paso.** Intentar que la estimación de información conserve la energía completa de un testigo al reducir la cota superior de la densidad. La dificultad se concentra en los valores altos de la convolución. Si se muestrean los pares con peso proporcional a la convolución, los sumandos dejan de ser independientes y la información acumulada no se acota directamente por la entropía de un único ruido.
+
+### Segunda lectura del manuscrito de entropía
+
+La segunda lectura adversarial cubrió el manuscrito completo, incluida la transición entre reducciones sucesivas, la orientación de la entropía relativa y la contabilidad final. Quedaron resueltas las observaciones sobre el radio y la inclusión de cada conjunto de ensayo en un pequeño dilatado de D. No quedaron objeciones matemáticas del revisor. El [manuscrito de dieciséis páginas](paper/entropy.pdf) reemplaza a la propuesta de 26/127. La revisión de IA no equivale a una certificación independiente por especialistas.
