@@ -14,6 +14,7 @@ check:
 	$(PYTHON) experiments/record_cost.py
 	$(PYTHON) experiments/energy_split.py
 	$(PYTHON) experiments/sign_layers.py
+	$(PYTHON) experiments/fixed_moment.py
 
 paper:
 	mkdir -p .build

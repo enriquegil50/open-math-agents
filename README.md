@@ -60,9 +60,11 @@ python3 experiments/joint_words.py
 python3 experiments/record_cost.py
 python3 experiments/energy_split.py
 python3 experiments/sign_layers.py
+python3 experiments/fixed_moment.py
 ```
 
 * The [energy split checks](experiments/energy_split.py) include 375 comparisons for asymmetric translated maxima, 155 full passing laws, 1,465 fibre checks and 4,401 cost allocations. One negative control shows why points outside the witness enter the count of exceptions.
+* The [fixed-moment controls](experiments/fixed_moment.py) test an [auxiliary spectral calculation](notes/fixed-moment.md) and two choices of sampling law. The lower-bound paper does not assume this approach works.
 * The [sign layer certificates](experiments/sign_layers.py) check finite auxiliary models. The optional search described in that file needs python-sat. These models are exploratory.
 * The [lower-bound checks](experiments/lower_checks.py) cover two-sided random thinning with independent coins, moment transfer, the smoothing identity, copying an expanded set and the growth budgets.
 * The [local tests](experiments/checks.py) enumerate 3,148,740 nonconstant modular progressions. Without the logarithmic boundary labels 3,466 nonaffine examples survive. With them the count is zero. The same script checks the extrapolation identities on a rational grid and tests a finite model of the tilted-law estimate by exact polynomial convolution.
