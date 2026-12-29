@@ -70,3 +70,9 @@ La tercera lectura adversarial examinó directamente el original tipográfico. E
 **Pendiente.** Evaluación externa de la cota. Para acercar los dos lados de la estimación haría falta mejorar la separación de pares o el argumento inferior. Un obstáculo preciso de este método es el uso de nλδ ≫ log n en (10), con λ ≈ t^(−1/2) y δ ≈ t^(−3). Cambiar la inclinación o los cortes sin pagar más bits es una posible línea futura.
 
 En el cierre se añadió el reconocimiento a [Zach Hunter](https://mathoverflow.net/q/410808) por el argumento del primer intervalo y se identificó cada hijo por sistema y bloque, con las dos funciones fijadas antes de elegir las listas. El manuscrito y los programas son el resultado que se ofrece a revisión, con crédito a las contribuciones anteriores y declaración del uso de IA.
+
+## Depósito y envío · 29 de diciembre de 2026
+
+**Estado actual.** Publicado como propuesta de cota superior en la [rama independiente del repositorio público](https://github.com/enriquegil50/open-math-agents/tree/erdos-160-alternating-shells). La versión de la prueba que se envió está fijada en el [commit eb781b7](https://github.com/enriquegil50/open-math-agents/commit/eb781b7f470c08d08592f08b419fd09b8f5c5aa8). La descarga pública del PDF coincidió byte a byte con la copia revisada.
+
+Erdős Problem a Day confirmó el ingreso en su cola como resultado parcial, solicitud nwx7qb. Se conservan el [texto exacto](SUBMISSION.md) y el [acuse sin el correo](RECEIPT.md). La revisión del sitio no equivale a arbitraje humano. La pregunta sobre el orden de magnitud sigue abierta. El siguiente paso externo es contrastar el dictamen con el manuscrito y, si llega una objeción, localizar la primera desigualdad afectada o construir un contraejemplo.

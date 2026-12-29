@@ -34,6 +34,10 @@ These are checks of ingredients. The proof of the asymptotic estimate uses no co
 
 To rebuild the PDF, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. A compiled copy of the complete paper is included.
 
+## Submission
+
+Erdős Problem a Day acknowledged receipt of the [partial result](SUBMISSION.md) on 29 December 2026. The [submission record](RECEIPT.md) includes the fixed PDF link and the AI disclosure. At submission the verdict was pending.
+
 ## Review and provenance
 
 Prepared for **enriquegil50**. OpenAI Codex (GPT-6) developed the proposed proof, wrote the paper and code, and ran the checks. Separate AI agents reviewed the drafts adversarially. This is a submission for independent review. There is no claim of human peer review or Lean verification of this proof.
