@@ -2,12 +2,12 @@
 
 **Erdős problem 160 · Proposed partial results · 29 December 2026**
 
-[Upper bound (PDF)](paper/alternating-shells.pdf) · [Lower bound (PDF)](paper/decreasing-caps.pdf) · [Research log in Spanish](RESEARCH.md)
+[Upper bound (PDF)](paper/torus-centres.pdf) · [Lower bound (PDF)](paper/decreasing-caps.pdf) · [Research log in Spanish](RESEARCH.md)
 
 Let $h(N)$ be the minimum number of colours on $\{1,\ldots,N\}$ such that every nonconstant four-term arithmetic progression uses at least three colours. The two papers propose the bounds
 
 $$
-\frac{(\log N)^{1/5}}{(\log\log N)^{1/10}} \ll \log h(N) \ll (\log N)^{17/24}(\log\log N)^2 .
+\frac{(\log N)^{1/5}}{(\log\log N)^{1/10}} \ll \log h(N) \ll (\log N)^{7/10}(\log\log N)^{13/10} .
 $$
 
 This concerns **all sufficiently large** $N$. The asymptotic order of $h(N)$ remains open. See [the problem](https://erdosproblemaday.com/problem/160) and the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/81b9ece3370fcb843744d41c74fa69ae8a125ac4/FormalConjectures/ErdosProblems/160.lean).
@@ -20,13 +20,15 @@ The main claim is the same lower estimate for $\log(N/r_3(N))$. Write $r_3(N)$ f
 
 A failed trial for a large density increment gives a smoothed density with a smaller upper bound. One of the two sets used to test the correlation survives the smoothing. Running the test again at this lower cap reduces the rank of the Bohr set needed for a small increment. The proof also gives a separate way to enlarge one of the sets when the energy is high. See Sections 4–6 for these steps and Section 1.1 for prior work.
 
-## Upper bound by alternating shells
+## Upper bound by local identification
 
-[Alternating shells for four-term progression colourings](paper/alternating-shells.pdf) · [LaTeX](paper/alternating-shells.tex)
+[Local identification in four-term progression colourings](paper/torus-centres.pdf) · [LaTeX](paper/torus-centres.tex)
 
 A digit reduction leaves two pairs to separate, the outer and inner points of a progression. The [thin-shell construction](https://github.com/555tery/quandle-orbit-series/issues/135#issuecomment-7682550265) puts the inner points deep inside balls whenever the outer records agree. [Truth Mines](https://github.com/tomato414941/truth-mines/pull/893) uses different records for the two pairs and obtains the powers $23/31$ and $3$.
 
-Section 5 reverses the roles of the pairs. A change of probability measure selects a narrow band of periodic quadratic scores. Two inner points in the band force an outer point above the band. The key estimate is the ratio of two probabilities in equation (10). Section 6 alternates this construction with the spherical one, keeping separate counts for the two types of records. This gives $17/24<23/31$. The paper includes the prior ingredients, with references.
+Section 5 reverses the roles of the pairs. It identifies a shift into a narrow band of periodic scores and then counts the nearby interval words with Gaussian weights. Matching inner records force the outer point above the band. Section 6 alternates the two constructions. Section 7 proves a limitation of a particular local test on real vectors.
+
+The [earlier upper bound](paper/alternating-shells.pdf) and [its source](paper/alternating-shells.tex) give powers $17/24$ and $2$. The new exponents are $7/10$ and $13/10$.
 
 ## Reproduction
 
@@ -36,15 +38,17 @@ The finite checks need only Python 3.10 or later. Run `make check` or use
 python3 experiments/checks.py
 python3 experiments/schedule.py
 python3 experiments/lower_checks.py
+python3 experiments/torus.py
 ```
 
 * The [lower-bound checks](experiments/lower_checks.py) cover two-sided random thinning with independent coins, moment transfer, the smoothing identity, copying an expanded set and the growth budgets.
 * The [local tests](experiments/checks.py) enumerate 3,148,740 nonconstant modular progressions. Without the logarithmic boundary labels 3,466 nonaffine examples survive. With them the count is zero. The same script checks the extrapolation identities on a rational grid and tests a finite model of the tilted-law estimate by exact polynomial convolution.
-* The [schedule check](experiments/schedule.py) compares the record counts obtained by iterating the recurrences with the formulas in Section 6. The test covers 1,420 parameter values, including both ways of stopping.
+* The [new upper-bound tests](experiments/torus.py) compare 3,104 schedules, 1,372 Gaussian counts and all 8,128 pairs in a toy sign code for Section 7.
+* The [original schedule check](experiments/schedule.py) compares the record counts obtained by iterating the recurrences with the formulas in Section 6. The test covers 1,420 parameter values, including both ways of stopping.
 
 These are checks of ingredients. The proof of the asymptotic estimate uses no computational assumption. In particular these scripts do not construct the full random tables at the sizes used in the theorem.
 
-To rebuild both PDFs, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. Compiled copies of both manuscripts are included.
+To rebuild all PDFs, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. Compiled copies of all manuscripts are included.
 
 ## Submission
 
