@@ -76,3 +76,58 @@ En el cierre se añadió el reconocimiento a [Zach Hunter](https://mathoverflow.
 **Estado actual.** Publicado como propuesta de cota superior en la [rama independiente del repositorio público](https://github.com/enriquegil50/open-math-agents/tree/erdos-160-alternating-shells). La versión de la prueba que se envió está fijada en el [commit eb781b7](https://github.com/enriquegil50/open-math-agents/commit/eb781b7f470c08d08592f08b419fd09b8f5c5aa8). La descarga pública del PDF coincidió byte a byte con la copia revisada.
 
 Erdős Problem a Day confirmó el ingreso en su cola como resultado parcial, solicitud nwx7qb. Se conservan el [texto exacto](SUBMISSION.md) y el [acuse sin el correo](RECEIPT.md). La revisión del sitio no equivale a arbitraje humano. La pregunta sobre el orden de magnitud sigue abierta. El siguiente paso externo es contrastar el dictamen con el manuscrito y, si llega una objeción, localizar la primera desigualdad afectada o construir un contraejemplo.
+
+## Segunda etapa · orden de crecimiento
+
+Se reabre la investigación tras el depósito del 29 de diciembre. La versión enviada permanece identificada por eb781b7. Ahora el objetivo es determinar el orden de h(N) o aislar una obstrucción matemática concreta, incluidos los límites del ataque inferior. Salvo indicación expresa, lo que sigue es trabajo en curso.
+
+**Puntos de referencia.** Para M=⌊2N/3⌋ una progresión monocromática de tres términos en [M] se prolonga un término en [N]. Por tanto h(N) ≥ M/r₃(M). [Raghavan v3](https://arxiv.org/abs/2603.27045) da log h(N) ≫ (log N)^(1/6) / log log N. El [preprint de Kıral](https://aixiv.online/abs/2611.03316) anuncia la eliminación del logaritmo iterado. El [informe 33 de Pokulevskii](https://github.com/555tery/quandle-orbit-series/issues/135) describe una propuesta no certificada con exponente 2/11. Investigar su argumento, sin asumir la conclusión. Por arriba se parte del manuscrito propuesto, log h(N) ≪ (log N)^(17/24)(log log N)².
+
+**Próximos pasos.** Buscar una desigualdad de separación para los seis tipos de pares de una progresión, identificar qué información mantiene al localizar y contrastar el método de incrementos de densidad con la versión para una sola clase. En paralelo examinar si se puede ahorrar el coste de identificar centros en los niveles de la construcción superior.
+
+### Idea de recorte iterativo para la cota inferior
+
+El [paquete Max](https://github.com/user-attachments/files/36297114/Erdos-160-Max-proof-packets.zip) y el [registro 33](https://github.com/555tery/quandle-orbit-series/issues/135#issuecomment-7682550696) usan coste logarítmico D≈L² para la pareja de testigos, L≈log(1/α), y un coste de muestreo v≈√(DL) en el primer régimen. Tras producir un Bohr de rango O(Dv), si no se obtiene gran incremento, la densidad suavizada f=μ_A*μ_B tiene supremo menor. La idea es reiniciar la criba en la pareja final de testigos con f en lugar de μ_A, y L sustituido por la cota logarítmica λ del supremo relativo. El nuevo Bohr no necesitaría intersectarse con el anterior. Un incremento para la convolución ya promediada implica el mismo para μ_A al quitar las convoluciones sobrantes. Comprobar la conservación del testigo al añadir dos factores de suavizado, los traslados y la pérdida de masa en cada reinicio. Si se justifican todos los pasos, el coste O(D^{3/2}√λ) daría un candidato de exponente 1/5 salvo logaritmos. Es una idea en estudio, sin validar.
+
+### Primera prueba candidata para Roth y el problema 160
+
+[V1 de la cota inferior](notes/capped-lower-v1.md). Se obtiene como propuesta r₃(N) ≤ N exp(−c(log N/log log N)^(1/5)). La nueva etapa es reutilizar uno de los dos conjuntos de criba después de promediar dos veces en el test de Fourier. Cauchy y la contracción L² devuelven un testigo sin exigir que el soporte de la función suavizada permanezca local. En el primer incremento que sirve se quitan las convoluciones anteriores por contracción L∞. La pérdida de rango de cada Bohr aceptado es O(L³ λ), con incremento logarítmico de al menos cλ.
+
+El revisor adversarial independiente encontró un error en una constante del volumen de Bohr. En Z/5 y radio 1 para un carácter fiel, el conjunto tiene un elemento, menor que 5/4. Se ha cambiado 4 por 8 en la estimación absoluta con prueba por arcos. También se aclaró qué lado baja de coste antes de reordenar. No hubo objeción al reinicio ni al exponente. Falta la comprobación independiente de la redacción completa y las pruebas computacionales por piezas.
+
+**Vía para seguir.** Una forma de evitar la pérdida de la criba sería un Chang ponderado. Para una distribución de probabilidad con coste de entropía D, se querría que alguna familia de O(D) frecuencias cubriera, contando sumas cortas con signos, masa comparable a la media ponderada de los cuadrados de los coeficientes de Fourier. Las identidades de dos copias en grupos de orden impar introducen una segunda frecuencia duplicada. Investigar si se puede recuperar la potencia 2, en lugar de 3 o 4, sin añadir coste exponencial.
+
+### Pruebas exactas de la parte inferior y primer obstáculo espectral
+
+[lower_checks.py](experiments/lower_checks.py) se ejecuta con Python 3.10+ y la biblioteca estándar. Se contrastan con racionales ocho leyes de criba con los mismos cuatro elementos a ambos lados, 128 probabilidades conjuntas, 9720 comparaciones de momentos y 72075 identidades de reinicio con suavizado previo asimétrico. El control de pesos equivocados falla 960 veces. Los techos y desigualdades básicas de presupuesto se prueban en 6461 etapas. El cálculo verifica identidades en ejemplos pequeños. La deducción para N arbitrario debe sostenerse por sí sola.
+
+**Intento de mejorar la dimensión.** En un grupo impar tomé un polinomio real F que es una combinación convexa de cosenos y la densidad g proporcional a exp(tF). En dos copias, x=u+v, y=u−v, la expansión de exp(t(F(x)+F(y))) da monomios con los mismos factores coseno en u y v. Para cada multiconjunto m de frecuencias escribo a_m(δ) para la probabilidad de que una suma con signos dé δ. Con pesos proporcionales al coeficiente del monomio por a_m(0)², Cauchy da probabilidad de representar 2γ al menos ĝ(γ)^4/ĝ(2γ) cuando el denominador es positivo. Faltaría obtener un múltiplo de ĝ(γ)² y controlar la longitud de las representaciones. La falsa desigualdad a_m(δ)≤a_m(0) no lo resuelve. Para m formado por n copias de 1 y una de n, y módulo >4n, se tiene a_m(0)=2^(-n), mientras que a_m(n) es de orden 1/√n para n par. Añadir términos para hacer positiva la expansión condicional cambia el coste de los momentos, que puede concentrarse en la variable auxiliar.
+
+**Siguiente paso.** Volver al problema de cuatro términos y estudiar la pérdida superior debida a separar las dos parejas. Preparar en paralelo una redacción completa del incremento de densidad y buscar una forma de utilizar varias clases simultáneamente.
+
+
+### Más centros por familia en la construcción superior
+
+[Nuevo borrador](notes/torus-v1.md) en lectura adversarial. Un intento de usar distancias al centro esférico más próximo al extrapolar falló porque puede aparecer otro centro más cercano. El extremo opuesto es más favorable. Con muchos centros en el toro se puede permitir una banda de puntuación de probabilidad exp(−Θ(p)). Para un desplazamiento de norma O(√p), todo centro que funciona en el otro extremo tiene puntuación media a distancia O(1/P) de la banda o superior. La lista local tiene logaritmo O(p/P). El registro interior sólo ha de aislar el centro escogido en esa lista y proteger los cortes. La inclinación del cálculo de probabilidad puede ser 1, con lo que n≈t³ salvo logaritmos. El balance de la recurrencia daría exponente 7/10, todavía lejos de la cota inferior.
+
+**Siguiente paso.** Poner a prueba las cifras y la prueba de cobertura con todos los centros peligrosos, explorar la eliminación de los cortes o su control con coste O(√n) y separar los obstáculos para el orden de crecimiento.
+
+
+### Revisión del toro y modificación de las fases de energía grande
+
+La revisión adversarial de [torus-v1](notes/torus-v1.md) no dejó objeciones al exponente 7/10. Al integrar el texto hay que sustituir explícitamente el registro del índice completo de la familia por una función de identificación común por sistema y escala y su valor. El informe propuso una recurrencia más económica en logaritmos. Falta su auditoría.
+
+En el lado inferior hay una [variante del argumento](notes/high-energy-v2.md). Una vez que el logaritmo de la energía supera un múltiplo de q, al crecer una parte se puede copiar esa misma parte mediante Cauchy, sin el coste de una segunda criba. Se paga pérdida logarítmica O(s), compensada por el ahorro de V s en tamaños. El número de reinicios permisibles deja de limitar el muestreo en las primeras etapas. Al otro extremo, a λ≈log L se aplica Chang directamente al testigo. Esto propone reducir la pérdida logarítmica de 1/5 a 1/10. Investigar si se puede ahorrar toda la pérdida o mejorar la potencia principal.
+
+
+### Manuscrito de la cota inferior para revisión externa
+
+**Resultado propuesto.** [Decreasing density caps in Roth's theorem](paper/decreasing-caps.pdf) con [fuente](paper/decreasing-caps.tex). El argumento da log(N/r₃(N)) ≫ (log N)^(1/5)/(log log N)^(1/10) y la misma cota para log h(N). Usa la restricción a [⌊2N/3⌋]. La deducción principal se refiere a Roth y no utiliza ninguna mejora especial para varias clases de colores.
+
+**Objeciones resueltas.** La revisión independiente del segundo borrador pidió demostrar Chang para el umbral variable, separar los índices de escala y sumar las ganancias reales, incluida la última, que puede ser constante. El lema 3 y las secciones 4 y 7 lo hacen. Una nueva lectura adversarial del manuscrito pidió limitar la proposición de cada ensayo a etapas alcanzadas por el procedimiento. La hipótesis numérica del promedio por sí sola no limitaría el coste inicial ni el número de dominios disponibles. Incorporé la precisión, explicité las cotas suficientes para los parámetros y añadí la desigualdad binomial para el primer momento. El revisor comprobó las correcciones y no comunicó otras objeciones matemáticas. Estas revisiones por IA no equivalen a arbitraje humano. No puedo garantizar prioridad exhaustiva.
+
+La versión actual de [las comprobaciones](experiments/lower_checks.py) mantiene las pruebas de criba, momentos y reinicio, y reemplaza el antiguo calendario de v1 por el del manuscrito. Se comprobaron 31 297 etapas para 44 parámetros iniciales y 1842 comparaciones de energía de la copia de un nivel. En 850 de ellas la energía baja. Es imprescindible presupuestar esa pérdida.
+
+**Intento adicional.** En la expansión de dos copias anterior se puede ponderar el multiconjunto m por a_m(β)² para una frecuencia auxiliar β, en lugar de hacerlo siempre en cero. Cauchy da como factor extra ĝ(β+γ)²/(ĝ(β)ĝ(β+2γ)). Promediar en β con pesos ĝ(β)² recupera el factor deseado por la desigualdad aritmético-geométrica y simetría, para coeficientes positivos. El problema se traslada al tamaño de las representaciones. La normalización contiene ahora la función de partición con parámetro doble y la concentración puede cambiar drásticamente. La versión con momentos de longitud fija tampoco conserva la factorización. La prueba publicada no usa esta vía.
+
+**Siguiente paso.** Depositar esta cota inferior como contribución independiente, con identificación del envío anterior. Optimizar y revisar la versión integrada de la cota superior. Para una mejora más sustancial, investigar la distribución de los desplazamientos que cruzan los cortes y el uso de todas las clases de color en la parte inferior.

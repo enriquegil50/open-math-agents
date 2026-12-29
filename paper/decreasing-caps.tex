@@ -1,0 +1,863 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,enumitem}
+\usepackage{xcolor,caption,fancyhdr,titlesec}
+\definecolor{navy}{HTML}{15374F}
+\definecolor{teal}{HTML}{08685E}
+\definecolor{grey}{HTML}{475B69}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={Decreasing density caps in Roth's theorem},
+  pdfauthor={enriquegil50 with OpenAI Codex (GPT-6)}]{hyperref}
+\hypersetup{pdfdisplaydoctitle}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{grey}Decreasing density caps in Roth's theorem}
+\fancyhead[R]{\small\sffamily\color{grey}Erd\H os 160}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Research note for review \quad 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{navy}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.7ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.3ex}{1.1ex}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist{itemsep=.3em,topsep=.4em,leftmargin=*}
+\setlength\parindent{1.25em}
+\setlength\parskip{.24em}
+\setlength\emergencystretch{1.2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Out}{\mathsf{O}}
+\newcommand{\Inn}{\mathsf{I}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\kicker}[1]{\noindent{\small\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cg}{\mathcal G}
+\newcommand{\av}[1]{\mathop{\mathbb E}_{#1}}
+\newcommand{\ph}{\varphi}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+
+\begin{document}
+\thispagestyle{start}
+\kicker{ADDITIVE COMBINATORICS \qquad ERD\H OS PROBLEM 160}
+\vspace{2mm}
+{\noindent\fontsize{24}{28}\selectfont\sffamily\bfseries\color{navy}
+Decreasing density caps in\\Roth's theorem\par}
+\vspace{3mm}
+\noindent{\large enriquegil50 \quad\textnormal{with OpenAI Codex (GPT-6)}}\par
+\noindent{\small\color{grey}29 December 2026 \quad$\cdot$\quad Proposed result for external review}
+
+\vspace{3mm}
+\noindent
+We give a density-increment argument for sets of integers without
+three-term arithmetic progressions. A trial smoothing either gives
+a large density increment or lowers a supremum bound while preserving
+a pair of sets witnessing a large correlation. We can then repeat
+the argument with lower sampling costs. Only the final trial contributes
+to the new Bohr rank.
+
+\section{Bounds and context}
+
+Write $[N]=\{1,\ldots,N\}$ and let $r_3(N)$ be the largest size of a
+subset containing no three distinct terms in arithmetic progression.
+All logarithms are natural. Put
+\[
+ R(N)=(\log N)^{1/5}(\log\log N)^{-1/10}.
+\]
+\begin{thm}\label{main}
+There is an absolute $c>0$ such that $r_3(N)\le N\exp(-cR(N))$
+for all sufficiently large $N$.
+\end{thm}
+\begin{cor}\label{colour}
+Let $h(N)$ be the least number of colours on $[N]$ for which every
+nonconstant four-term arithmetic progression uses at least three
+colours. Then $\log h(N)\gg R(N)$.
+\end{cor}
+\begin{proof}
+Use Hunter's observation \cite{Hunter}. For $M=\floor{2N/3}$,
+any $a,a+d,a+2d\in[M]$ with $d>0$ satisfies
+$a+3d\le (3M-1)/2\le N$. If all three terms have the same colour,
+the four terms have at most two colours. Thus each colour meets
+$[M]$ in at most $r_3(M)$ points, and $h(N)\ge M/r_3(M)$.
+\end{proof}
+The corollary gives a partial answer to Erd\H os problem 160
+\cite{Bloom}. The order of $h(N)$ remains undetermined.
+
+
+\newpage
+\subsection{Prior arguments and the point of departure}
+Kelley and Meka \cite{KM} obtained a quasipolynomial bound for $r_3$.
+We use ingredients of their method, of Bloom and Sisask \cite{BS},
+and of Raghavan \cite{Rag}, who obtained the lower bound
+$\gg (\log N)^{1/6}/\log\log N$ for $\log(N/r_3(N))$.
+K{\i}ral \cite{Kiral} announces a removal of this logarithmic loss.
+Pokulevskii's research log and accompanying packet \cite{Pok}
+give a proposal with power $2/11$. We rely particularly on its
+multilevel sifting argument, its use of a growing sequence of
+domains inside a fixed Bohr set and its accounting of the two
+sides of a sift. We prove all the estimates we use here.
+
+The main changes concern the successive caps on a smoothed
+probability density and a separate argument for large correlations.
+Here is the calculation behind the parameters. Take
+$L\approx\log(2/\alpha_0)$ for initial density $\alpha_0$. An
+initial pair of sets witnessing a large correlation has logarithmic
+cost $O(L^2)$ relative to its local domain. At a stage with relative
+supremum bound $e^\lambda$ we want the following balance.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Main scale, ignoring stage weights\\
+\midrule
+Number of shifts in one sift & $q\approx L/\sqrt\lambda$\\
+Cost of one sift & $\lambda q\approx L\sqrt\lambda$\\
+Sample size for almost-periods & $m\approx L^2/q\approx L\sqrt\lambda$\\
+Additional rank of a trial & $mL^2\approx L^3\sqrt\lambda$\\
+Logarithmic gain if accepted & $\gg\lambda$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A difficulty is that $O(\lambda)$ repetitions of a sift need not fit
+the $O(L^2)$ budget. We run the full sifts for only $O(q)$ phases.
+If further phases are needed, the logarithm of the correlation is
+already large. We can then pay for losses by enlarging one side
+and copying it by Cauchy--Schwarz, using a constant-size sift.
+We stop lowering the cap at $\lambda\asymp\log L$, where a direct
+spectrum estimate suffices. This gives an additional rank per unit
+of logarithmic gain of order at most $L^3/\sqrt{\log L}$.
+
+
+\section{Notation and Bohr sets}\label{basics}
+
+Work in $G=\Z/n\Z$ of odd order, using uniform averages. For a
+nonempty set $U$ put $\sigma(U)=|U|/n$, $\mu_U=1_U/\sigma(U)$.
+A probability density is a nonnegative function of average one.
+We use the conventions
+\[
+ (f*g)(x)=\av{y}f(y)g(x-y),\qquad \tilde f(x)=f(-x),\qquad
+ f\circ g=f*\tilde g
+\]
+for real functions. Write $\E_\nu h=\E_x\nu(x)h(x)$ for a density
+$\nu$. We use $\hat f(\gamma)=\E_x f(x)\overline{\gamma(x)}$
+and the usual unnormalised sum over characters in Fourier inversion
+and Parseval's identity. Characters are indexed additively. The
+real inner product is $\pair{f}{g}=\E_x f(x)g(x)$.
+
+For a finite set of characters $\Gamma$ take
+\[
+ B=B(\Gamma,\rho)=\{x:\ |1-\gamma(x)|\le\rho
+                 \text{ for all }\gamma\in\Gamma\},
+ \qquad B_t=B(\Gamma,t\rho).
+\]
+Its rank in this proof is $d=\max(1,|\Gamma|)$. We have
+$B_t+B_{t'}\subset B_{t+t'}$. For $0<\rho,t\le1$,
+\begin{equation}\label{volume}
+ |B|\ge n(\rho/8)^d,\qquad |B_t|\ge (t/4)^d |B|.
+\end{equation}
+For the first estimate, partition each circle into
+$\ceil{2\pi/\rho}\le8/\rho$ equal arcs and subtract an element of
+the largest product cell from its elements. For the second, apply
+this argument within $B$ to the arcs allowed by $B$. Each has
+length $4\arcsin(\rho/2)\le 2.1\rho$ and can be divided into at most
+$4/t$ pieces of arc length at most $t\rho$.
+
+We call $B$ regular if, with fixed absolute constants,
+\[
+ \big|\, |B_{1+u}|/|B|-1\,\big|\le C_{\rm reg}d|u|
+ \qquad(|u|\le c_{\rm reg}/d).
+\]
+One can always make a regular choice of radius between $\rho/2$
+and $\rho$ for any prescribed $0<\rho\le1$. To see this, the
+nondecreasing function $F(v)=\log|B_{e^v}|$ on $[-\log2,0]$
+has variation at most $d\log8$. For each $v\in[-.5,-.2]$ admitting
+$|F(v+h)-F(v)|>A d|h|$ with $0<|h|\le .1$, take the interval of
+radius $|h|$ centred there.
+
+
+Select disjoint intervals whose fivefold dilates cover all such
+centres. For example, proceed in decreasing dyadic size classes,
+taking a maximal disjoint family among intervals still disjoint
+from previous selections. A rejected interval meets a selected
+one of at least half its radius. The dilates have total length at
+most $10\log8/A$ by the variation bound. For large $A$ some $v$
+is left over. Exponentiating the two-sided estimate at that $v$
+gives regularity for $B_{e^v}$.
+
+\subsection{A local form of Chang's lemma}
+For $0<\theta\le1$ let
+$\Spec_\theta(X)=\{\gamma:|\hat\mu_X(\gamma)|\ge\theta\}$.
+\begin{lem}\label{chang}
+Suppose $U$ is regular of rank $d$, radius $R\le1$, and
+$\varnothing\ne X\subset U$, $\xi=|X|/|U|$. For $0<\theta,\tau\le1$
+put $k=\ceil{C\theta^{-2}\log(4/\xi)}$ with large absolute $C$.
+There is a regular Bohr set $T\subset U$ of rank at most $d+k$
+and radius $\gg R\tau/(d^2 k)$ with
+$|1-\gamma(t)|\le\tau$ for all $t\in T$ and
+$\gamma\in\Spec_\theta(X)$.
+\end{lem}
+\begin{proof}
+Fix a sufficiently small absolute $\kappa>0$. Choose a regular shrink
+$U'$ of $U$ by a factor in $[\kappa/(2dk),\kappa/(dk)]$.
+Take a maximal subset of $\Spec_\theta(X)$ whose nonempty signed
+sums of distinct elements avoid $\Spec_{1/2}(U')$. If there are
+at least $k$ elements, choose $k$ and form
+$P=\prod_\gamma(1+(\theta/2)\Re(w_\gamma\gamma))$ with phases
+giving real averages at least $\theta$ on $X$. Since
+$\log(1+t)\ge t-t^2$ for $|t|\le1/2$, Jensen gives
+$\E_{\mu_X}P\ge e^{k\theta^2/4}$.
+
+By containment and regularity
+$\mu_U\le2\mu_{U_{1+\kappa/d}}*\mu_{U'}^{*k}$.
+The constant term of $P$ is one, and each other term gains a factor
+at most $2^{-k}$ in modulus when averaged against the convolution.
+Hence $\E_{\mu_X}P\le (2/\xi)(1+(1+\theta/2)^k2^{-k})$, a
+contradiction. By maximality every target character is a signed sum
+of fewer than $k$ generators plus a member of $\Spec_{1/2}(U')$.
+For the latter, translating $U'$ by $t\in(U')_{c\tau/d}$ changes
+$\mu_{U'}$ in $L^1$ by $O(c\tau)$ by regularity, whence
+$|1-\gamma(t)|\le\tau/2$ for small $c$. Adjoin the generators to
+the original frequencies and regularise at a sufficiently small
+absolute multiple of $R\tau/(d^2 k)$. Each generator contributes
+at most $\tau/(2k)$, as required.
+\end{proof}
+
+
+\section{The local problem and the initial pair}\label{local}
+
+Suppose a nonempty three-term-progression-free set in $G$ has density
+$\alpha_0$. Fix
+\[
+ L=\max\{L_*,\log(2/\alpha_0)\}
+\]
+throughout, with $L_*$ a sufficiently large absolute constant.
+We iterate the following assertion, starting with the empty
+frequency set and radius one.
+
+\begin{prop}\label{increment}
+Let $A\subset B$ be free of nonconstant three-term progressions,
+where $B$ is regular of rank $d$, radius $\rho\le1$, and
+$\alpha=|A|/|B|\ge\alpha_0$. Either there is a regular shrink of
+$B$ of radius $\gg\rho/d$ and size at most $\exp(O(L))$, or there
+is a regular Bohr set $T$ of radius at least $\rho(2dL)^{-C}$
+such that $A$ has relative density $\alpha e^g$ on a translate of
+$T$, with
+\begin{equation}\label{costpergain}
+ g\ge c>0,\qquad
+ \operatorname{rank}(T)\le d+CgL^3/\sqrt{\log L}.
+\end{equation}
+All constants here are absolute.
+\end{prop}
+
+Take $\kappa$ sufficiently small in terms of the regularity constants.
+Choose regular shrinks $B^{(1)}$ of $B$ and $B^{(2)}$ of $B^{(1)}$,
+each by a factor in $[\kappa/(2d),\kappa/d]$. If a translate of
+either has density at least $(1+10^{-6})\alpha$, the second outcome
+holds. Otherwise both have density at least $(1-10^{-4})\alpha$
+at a common translate. Indeed, average the two relative densities
+over shifts in $B_{1+\kappa/d}$. Each average is at least
+$(1-10^{-7})\alpha$ by regularity since $A-B^{(i)}$ is in that
+domain. The upper bound shows that fewer than a quarter of the
+shifts can be bad for either specified set.
+
+Translate $A$ back by a common good shift and still denote it by
+$A$. Put
+\[
+ A'=A\cap B^{(1)},\quad \alpha'=\frac{|A'|}{|B^{(1)}|},\quad
+ \beta=\sigma(B^{(1)}),\quad
+ E=2\cdot B^{(2)},\quad C=2\cdot(A\cap B^{(2)}).
+\]
+Here $2\cdot$ denotes the image under the doubling automorphism,
+so $E$ remains regular of the same rank and radius as $B^{(2)}$.
+If $(\alpha')^2 |B^{(1)}|\le4$, the first outcome holds. Otherwise
+\begin{equation}\label{missing}
+ \beta(\mu_{A'}*\mu_{A'})(x)<1/4\qquad (x\in C),
+\end{equation}
+because only the representation with equal summands is possible.
+
+
+\subsection{From missing sums to a large difference moment}
+
+Choose a regular shrink $D$ of $E$ by a factor in
+$[\kappa/(2d),\kappa/d]$. Set
+\[
+ P=\ceil{L^{12}},\qquad H_i=D_{1-\kappa/d+i\kappa/(dP)}
+ \quad(0\le i\le P),\qquad
+ \nu=\mu_{H_0}\circ\mu_{H_0}.
+\]
+Thus $|H_0|\ge.99|D|$, $\hat\nu\ge0$, and
+$\supp\nu\subset E_{2\kappa/d}\subset (B^{(1)})_{4\kappa^2/d^2}$.
+The latter inclusion follows from $|1-z^2|\le2|1-z|$ on the unit
+circle. Consequently
+$\mu_E\le2\mu_{E_{1+2\kappa/d}}*\nu$ by regularity.
+
+Set $B_+=(B^{(1)})_{1+10\kappa/d}$,
+$h=\mu_{A'}-\mu_{B_+}$ and $F=\beta(h\circ h)$. Since
+$E-B^{(1)}\subset B_+$, both mixed terms in $\beta(h*h)$
+have magnitude $c_0=\beta/\sigma(B_+)$ on $E$. The term from the
+two copies of $B_+$ is at most $c_0$, and $c_0\ge.999$.
+By \eqref{missing}, $|\beta(h*h)|\ge1/2$ on $C$.
+
+For an even integer $p_0\asymp L$ with sufficiently large constant,
+\begin{equation}\label{posmoment}
+ \E_\nu F^{p_0}\ge\tfrac12\E_{\mu_E}|\beta(h*h)|^{p_0}
+ \ge 4^{-p_0}.
+\end{equation}
+Indeed, for each translate of $\nu$, expand the Fourier sum for
+the $p_0$th power of $\beta(h*h)$. Taking termwise absolute values
+replaces $\hat h(\gamma)^2$ by $|\hat h(\gamma)|^2$ and the
+translated Fourier coefficient by $\hat\nu$ at the same frequency.
+This gives the first comparison after using the majorant for
+$\mu_E$. The second uses $|C|/|E|\ge(1-10^{-4})\alpha$.
+The same nonnegative Fourier coefficients give $\E_\nu F^r\ge0$
+for every integer $r\ge0$.
+
+On $\supp\nu$ the mixed terms are again $c_0$ in magnitude.
+The overlap of $B_+$ and its translate contains $B^{(1)}$, so the
+term from two copies of $B_+$ lies between $c_0^2$ and $c_0$.
+This gives
+$|\beta(\mu_{A'}\circ\mu_{A'})-(1+F)|\le .001$ there.
+For $r=16p_0$, the binomial theorem, its $p_0$th term and
+$\binom{16p_0}{p_0}\ge16^{p_0}$ give
+\begin{equation}\label{initialmoment}
+ \norm{\beta(\mu_{A'}\circ\mu_{A'})}_{L^r(\nu)}
+ \ \ge\ {\binom r{p_0}}^{1/r}4^{-p_0/r}-.001>1.08 .
+\end{equation}
+
+
+\subsection{Sifting for probability densities}
+
+In the rest of the proof $f$ will be a probability density, initially
+$\mu_{A'}$, with $\beta\norm{f}_\infty\le e^\lambda$, $\lambda\ge1$.
+Write $\ph=\beta(f\circ f)$. For nonempty $U,V\subset D$, with $x,y$ uniform and independent on $U,V$ respectively, put
+\[
+ M_f(U,V)=\av{U,V}\ph(x-y)
+   =\beta\pair{f*\mu_U}{f*\mu_V},\qquad
+ M_{f,q}(U,V)=\left(\av{U,V}\ph(x-y)^q\right)^{1/q}.
+\]
+In particular $M_f(U,V)\le e^\lambda$ and
+$M_f(U,V)^2\le M_f(U,U)M_f(V,V)$. Call $M_f(U,U)$ the self-energy
+of $U$. Neither $f$ nor its translates need be supported on a
+particular local set.
+
+\begin{lem}\label{sift}
+For $q\ge1$ an integer, suppose $M=M_{f,q}(U,V)\ge1$.
+There are subsets of $U,V$, each of relative size at least
+$e^{-\lambda q}/4$, with either of the following properties as
+desired, allowing separate choices.
+\begin{enumerate}[label=(\roman*)]
+\item For prescribed $0<\eta<1$, the fraction of pairs with
+$\ph(x-y)<(1-\eta)M$ is at most $4(1-\eta)^q$.
+\item Their mean of $\ph(x-y)$ is at least $(1-4/q)M$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For each of $q$ independent uniform shifts $t\in G$ keep $x$ with
+probability $\beta e^{-\lambda}f(x+t)$, using independent coins for
+all points and both sides even if $U=V$. Keep the intersections
+over the shifts. For the relative sizes $z_1,z_2$,
+\[
+ \E z_i=(\beta e^{-\lambda})^q,\qquad
+ \E z_1z_2=(\beta e^{-2\lambda})^q M^q .
+\]
+Under the law tilted by $z_1z_2$ the probability of either specified
+size being too small is at most $1/4$, by bounding its factor by
+$e^{-\lambda q}/4$ and averaging the other. The tilted expectation
+of the bad fraction in (i) is at most $(1-\eta)^q$ by the joint
+retention probability. Likewise the tilted expected mean of
+$(1-\ph/M)_+$ is at most $1/q$ since $(1-t)_+t^q\le1/q$ for
+$t\ge0$. Use Markov's inequality and the union bound.
+\end{proof}
+Take $\lambda_0$ the least power of two at least $2L$. We have
+$1/\alpha'\le e^{\lambda_0}$. Apply (i) to $H_0,H_0$ with
+$q=r$ from \eqref{initialmoment} and $\eta=.005$. The resulting
+mean is at least $1.05$ for large $L$. By Cauchy--Schwarz one of
+these sets $U$ satisfies $M_f(U,U)\ge1.05$ and
+\begin{equation}\label{firstcost}
+ \ell(U):=\log(2|D|/|U|)\le C_0L^2
+\end{equation}
+for an absolute $C_0$.
+
+
+\section{Reducing the cap}\label{stages}
+We first describe the stages and give a common target for the
+two ways of growing a set. The proofs of termination and smoothing
+follow in Sections~\ref{growth} and~\ref{smooth}.
+
+Take $\lambda_j=\lambda_0 2^{-j}$ and let $J$ be the first index
+with $\lambda_J<\frac14\log L$, so $\lambda_J\ge\frac18\log L$.
+At the start of stage $j$ the current $f$ is $\mu_{A'}$ convolved
+with zero or more probability densities. The two invariants are
+\begin{equation}\label{invariant}
+ \beta\norm{f}_\infty\le e^{\lambda_j},\qquad
+ M_f(U,U)\ge 1.05\prod_{l<j}(1-5\zeta_l)>1.04
+\end{equation}
+for a nonempty $U\subset H_i$. Here $i$ counts completed expansions
+in all stages of this local step, initially zero. We use
+\[
+ a=a_j=1+\min(j,J-j),\qquad
+ \zeta=\zeta_j=10^{-6}/a^2,\qquad
+ \sum_{j=0}^J\zeta_j\le4\cdot10^{-6}.
+\]
+For $j<J$ set $\lambda=\lambda_j$ and
+\begin{equation}\label{parameters}
+ q=\left\lceil\frac{L}{a^2\sqrt\lambda}\right\rceil,\qquad
+ V_*=\frac{M_* a^4 L^2}{q}.
+\end{equation}
+Here $M_*$ is a sufficiently large absolute constant fixed as in
+Section~\ref{growth}. In particular
+$q\gg\sqrt L/(1+\log L)^2$ exceeds any required fixed power
+of $a$ for large $L$. Put $B_*=2000$.
+
+\begin{prop}\label{trial}
+At any stage $j<J$ reached from \eqref{firstcost} by the preceding
+prescribed trials and continuations, assuming \eqref{invariant},
+one can produce a regular
+Bohr set $T$ of radius at least $\rho(2dL)^{-C}$ and rank at most
+\[
+ d+O(a^{14}L^3\sqrt\lambda)
+\]
+and a nonempty set $W\subset H_{i'}$ at the new expansion count
+$i'\ge i$, such that $f_{\rm new}=f*\mu_T$ satisfies
+\[
+ M_{f_{\rm new}}(W,W)\ \ge\
+ \min\{1.05,(1-5\zeta)M_f(U,U)\}.
+\]
+Over the successively invoked stages, every set used as one side
+has cost $\ell\le C_1L^2$, and the cumulative number of expansions
+is less than $P-1$. These bounds start from \eqref{firstcost}.
+\end{prop}
+
+
+\subsection{Using the trial}
+Assume Proposition~\ref{trial}. If
+$\beta\norm{f_{\rm new}}_\infty<\exp(\lambda/2)$,
+continue with $W,W$ and $f_{\rm new}$ at stage $j+1$.
+This preserves \eqref{invariant} with no additional cost for $W$.
+
+Otherwise we accept the trial. All the previous trial densities
+can be removed by contraction in $L^\infty$. In particular,
+\[
+ \beta\norm{\mu_{A'}*\mu_T}_\infty
+ \ge \beta\norm{f_{\rm new}}_\infty\ge e^{\lambda/2}.
+\]
+Since $T=-T$, the maximum density of $A'$ on a translate of $T$
+is at least $\alpha'e^{\lambda/2}$. Relative to the original
+density $\alpha$ the logarithmic gain is at least $\lambda/3$.
+For the rank estimate, observe that
+\[
+ a^{14}L^3\sqrt\lambda\ll
+ \frac{\lambda L^3}{\sqrt{\log L}}
+\]
+since $\sqrt{\lambda/\log L}\gg2^{(J-j)/2}$ and
+$a\le1+J-j$. Thus \eqref{costpergain} holds. Only the frequencies
+and radius of this last $T$ enter the next local step.
+
+\subsection{The terminal stage}
+If $j=J$, apply Lemma~\ref{chang} to the current $U\subset D$ with
+$\theta=e^{-\lambda_J/2}/100$ and $\tau=10^{-4}$. It gives a
+regular $T$ of additional rank $O(L^2 e^{\lambda_J})=O(L^{9/4})$
+by the cost bound, and radius at least $\rho(2dL)^{-C}$.
+In
+\[
+ M_f(U,U)=\beta\sum_\gamma|\hat f(\gamma)|^2
+                      |\hat\mu_U(\gamma)|^2
+\]
+the part off the indicated spectrum is at most
+$\theta^2\beta\norm{f}_2^2\le10^{-4}$ by the cap. On the spectrum,
+$|\hat\mu_T|\ge1-\tau$. Hence
+\begin{align*}
+ \beta\norm{\mu_{A'}*\mu_T}_\infty
+ &\ge\beta\norm{f*\mu_T}_\infty
+ \ge\beta\norm{f*\mu_T*\mu_U}_2^2\\
+ &\ge(1-\tau)^2(1.04-10^{-4}).
+\end{align*}
+Here we used the norm inequality $\norm{g}_2^2\le\norm{g}_\infty$
+for a probability density. As $\alpha'\ge(1-10^{-4})\alpha$, the
+gain in log density is at least $0.01$. This is a fixed gain, which
+suffices for \eqref{costpergain}. This proves
+Proposition~\ref{increment} subject to Proposition~\ref{trial}.
+
+
+\section{Growing the two sides}\label{growth}
+
+Fix a stage $j<J$. The density $f$ stays fixed until smoothing.
+A phase starts with a pair of mean $\Lambda$. We use early phases
+as long as $\Lambda<\exp(B_*q)$. A phase can be restarted with
+a single side copied to both entries. Once the mean at the start
+of a phase reaches $\exp(B_*q)$, use the late procedure for the
+rest of this stage. In particular the late procedure always starts
+from a pair of identical sets.
+
+\subsection{Early phases}
+Put $H=100/\zeta$ and $\eta=H/q\le\zeta$. Let $\Sigma$ be the
+sum of all positive integer levels $s$ of completed expansions
+in this phase. At each turn order the current sides $U,V\subset H_i$
+so $\ell(U)\ge\ell(V)$. Maintain the mean lower bound
+\begin{equation}\label{b}
+ M_f(U,V)\ge b=\Lambda e^{-(2H+20)\Sigma/q}
+ \ge(1-\zeta)\Lambda .
+\end{equation}
+The numerical budgets justifying this and the applications of
+Lemma~\ref{sift} are proved below. Apply (i) of that lemma with
+$q,\eta$ to get $W_1\subset U,W_2\subset V$. Since the $q$-moment
+norm dominates the mean, for
+\[
+ S=\{x:\ph(x)\ge(1-\eta)b\},\qquad
+ p(x)=\Prob_{y\in W_2}(x-y\in S)
+\]
+we have $\E_{x\in W_1}p(x)\ge 1-4e^{-H}\ge 1-\zeta$.
+
+If $M_f(W_l,W_l)>8b$ for either $l$, restart with $W_l,W_l$.
+The new starting mean exceeds $4\Lambda$. Otherwise form
+\begin{equation}\label{levels}
+ P_s=\{x\in H_{i+1}:p(x)\ge e^{-s}\},
+ \qquad 1\le s\le q .
+\end{equation}
+If $|P_s|\le e^{V_*s}|W_1|$ at every level, keep this pair $W_1,W_2$
+for smoothing. If some level violates this bound, use any such $s$.
+The moment norm on $P_s,W_2$ is at least $e^{-s/q}(1-\eta)b\ge1$.
+Apply (ii) of Lemma~\ref{sift} to these two sides with the same $q$.
+The resulting mean is at least
+\[
+ (1-4/q)e^{-s/q}(1-\eta)b\ \ge\
+ b\exp(-(2H+20)s/q).
+\]
+Use the new sides, increment $i$ by one, add $s$ to $\Sigma$,
+and continue in this phase.
+
+
+\subsection{Late procedure}
+Write $b=M_f(U,U)$ for the current self-energy. The first such $b$
+in the procedure is at least $e^{B_*q}$. Use Lemma~\ref{sift}(i)
+on $U,U$ with $q_c=1000$ in place of $q$ and $\eta=1/10$.
+For the resulting $W_1,W_2$, use $S,p$ and the levels
+\eqref{levels} as above, still taking levels through $q$.
+Now $\E_{x\in W_1}p(x)\ge1-4(9/10)^{1000}>1-10^{-6}$.
+
+If either side has self-energy greater than $8b$, restart with
+that side twice. Otherwise check the same expansion condition.
+If no expansion is possible, pass the current $W_1,W_2$ to smoothing.
+If $|P_s|>e^{V_*s}|W_1|$ at some level, then
+\[
+ M_f(P_s,W_2)\ge .9 b e^{-s},\qquad
+ M_f(P_s,P_s)\ge\frac{(.9 b e^{-s})^2}{8b}\ge b e^{-5s}.
+\]
+The second inequality uses Cauchy--Schwarz and the self-energy
+bound on $W_2$. Replace $U$ by $P_s$ on both sides, increase $i$
+by one and continue. This expansion uses no second sift.
+
+\subsection{Accounting within early phases}
+Each full sift increases the cost of each side by at most
+$\lambda q+\log4$. Set $w=10\lambda q$. For $M_*$ large and
+$L$ sufficiently large, $V_*\ge8w$ and $V_*\ge30000\lambda$
+by \eqref{parameters}. At a completed early expansion the new
+sides, before reordering, satisfy
+\begin{equation}\label{costdrop}
+ \ell(U')\le\ell(U)-V_*s+w,\qquad
+ \ell(V')\le\ell(V)+w .
+\end{equation}
+The sum falls by at least $V_*s/2$. Suppose the starting maximum
+in this phase is $F_0$. The smaller current cost is always at most
+$F_0$ by the sum bound. The larger cost after any expansion is at
+most $F_0+w$ by induction from \eqref{costdrop}. In particular the
+maximum including a further sift before restarting or smoothing is
+at most $F_0+2w$. It is the previously more expensive side that
+falls in \eqref{costdrop}. Reordering need not decrease the maximum.
+
+Since each early restart more than quadruples the starting mean,
+at most $O(B_*q)$ early phases occur in a stage. Thus their combined
+addition to the maximum cost is $O(B_*\lambda q^2)$.
+
+
+\subsection{Accounting in the late procedure}
+One constant-size sift increases the cost of either side by at
+most $1002\lambda$. For any prefix of this procedure let $R$ be
+the number of restarts and let $\Sigma$ now count the sum of
+expansion levels in the entire late procedure of this stage. With
+$F_{\rm start}$ the cost of the entering set, the current set
+before its next sift satisfies
+\begin{align}
+ 0\le\ell(U)&\le F_{\rm start}+1002\lambda R
+                            -V_*\Sigma/2,\label{latecost}\\
+ \log b&\ge B_*q+(\log 8)R-5\Sigma . \label{lateb}
+\end{align}
+Indeed an expansion copies the enlarged side, saving at least
+$V_*s/2$ after paying for the sift. As $\log b\le\lambda$ we have
+$R\le\lambda+5\Sigma$. Substitution in \eqref{latecost} gives
+\[
+ \Sigma\le4(F_{\rm start}+1002\lambda^2)/V_*,
+ \qquad \ell(U)\le F_{\rm start}+1002\lambda^2
+\]
+since $V_*\ge30000\lambda$. Allowing also the sets just after
+a sift, the maximum cost has increased by at most
+$1002(\lambda^2+\lambda)$ over the entire late procedure.
+
+\subsection{Uniform bounds and termination}
+By \eqref{parameters}, $\lambda q^2\ll L^2/a^4$.
+Since $\sum_j a_j^{-4}=O(1)$ and $\sum_j\lambda_j^2=O(L^2)$,
+the initial bound \eqref{firstcost} and both accounts bound all
+costs by $C_1L^2$ for an absolute $C_1$ depending on $C_0,B_*$.
+For example, take $M_*\ge 10^{16}C_1$ and choose $L_*$ sufficiently
+large given all constants, ensuring $q\ge 10^{14}a^4$.
+
+In each early phase the sum decrease gives
+$\Sigma\le4C_1L^2/V_*$. Thus $(2H+20)\Sigma/q\le\zeta/2$
+by the factor $a^4$ in $V_*$. Also before the second sift at a
+proposed expansion, $sV_*<\ell(W_1)\le C_1L^2$, justifying the
+moment lower bound of one by \eqref{invariant} and \eqref{b}.
+In the late procedure the bound for $\Sigma$ gives $\Sigma\le q$,
+so $\log b\ge(B_*-5)q$ throughout.
+
+These estimates hold up to any first proposed failure of a lower
+bound or exhaustion of the domains $H_i$. There are $O(q)$ early
+phases of $O(q)$ expansions each, and at most $q$ late expansions
+per stage. Equation \eqref{lateb} bounds the late restarts as well.
+Thus the loops terminate, and $O((1+\log L)L^2)<P-1$ expansions
+suffice across all stages, excluding any such failure.
+
+
+\section{Smoothing and keeping a witness}\label{smooth}
+We now use either stopping pair from Section~\ref{growth}.
+In both cases $W_1,W_2\subset H_i$, $\ell(W_l)\le C_1L^2$ and
+\begin{equation}\label{smoothinput}
+ M_f(W_l,W_l)\le8b,\quad
+ |P_s|\le e^{sV_*}|W_1|\ (1\le s\le q),\quad
+ \E_{x\in W_1}p(x)\ge1-z,
+\end{equation}
+where $z=\zeta$ for an early stop and $z=10^{-6}$ for a late one.
+Set
+\[
+ u=\ceil{100/z},\qquad \epsilon=\frac{z}{100u},\qquad
+ m=\ceil{C V_*/\epsilon^2}
+\]
+for a sufficiently large absolute $C$. Here $m$ is a sample size.
+We use a sampling argument in the spirit of Croot and Sisask
+\cite{CS}, with the level bounds in \eqref{smoothinput}.
+
+\subsection{Approximation on translates}
+For independent uniform $y_1,\ldots,y_m\in W_2$ let
+$p_Y(x)=m^{-1}\sum_{l=1}^m1_S(x-y_l)$. If $p(x)\le e^{-s}$,
+$s\ge1$ an integer, then
+\begin{equation}\label{tail}
+ \Prob(|p_Y(x)-p(x)|>\epsilon)\le2e^{-c\epsilon^2 sm}
+\end{equation}
+for an absolute $c>0$. For $s\le2\log(2)/\epsilon+1$, the
+Bernstein bound for Bernoulli averages has exponent at least
+$c'\epsilon^2m/(p(x)+\epsilon)\gg\epsilon^2 sm$, since
+$s(e^{-s}+\epsilon)=O(1)$. For larger $s$ only the upper tail is
+possible, and a union bound over subsets of successful trials
+gives $2^m e^{-s\epsilon m}$. This proves \eqref{tail}.
+
+Count exceptions in $H_{i+1}$, using Hoeffding's inequality on
+$P_1$, then \eqref{tail} on $P_{s+1}\setminus P_s$ and on the
+complement of $P_q$. Their expected number is at most
+\[
+ 2|W_1|\left(e^{V_*-2\epsilon^2m}
+ +\sum_{s=1}^{q-1} e^{(s+1)V_*-c\epsilon^2sm}\right)
+ +2|D|e^{-c\epsilon^2 q m}.
+\]
+This is at most $\epsilon |W_1|/2$. Indeed $qV_*\ge M_*L^2$,
+$V_*\gg L$ and $1/\epsilon$ is at most a fixed power of $1+\log L$
+times an absolute constant. Thus at least half the tuples have
+at most $\epsilon|W_1|$ exceptions. Call these tuples good.
+
+
+\subsection{A set of shifts}
+Take a regular shrink $D_0$ of $D$ by a factor in
+$[\kappa/(80duP),\kappa/(40duP)]$. We have
+\[
+ H_i+u(D_0-D_0)\subset H_{i+1}
+\]
+where $u$ denotes repeated set addition.
+Every good tuple $Y$ and $t\in D_0$ gives a sum
+$Y+(t,\ldots,t)$ in $D^m$. For a fixed sum each $t$ determines
+its tuple. Thus some sum gives a set $X\subset D_0$ of shifts with
+\begin{equation}\label{xsize}
+ \frac{|X|}{|D_0|}\ge\frac12
+   \left(\frac{|W_2|}{|D|}\right)^m\ge \exp(-O(mL^2)).
+\end{equation}
+For $t,t'\in X$ and corresponding good tuples $Y,Y'$,
+$p_Y(x)=p_{Y'}(x+t-t')$. On every translate of $W_1$ lying
+in $H_{i+1}$ both before and after the shift by $t-t'$, the mean
+absolute change of $p$ is at most $4\epsilon$. The two exceptional
+sets each affect at most $\epsilon|W_1|$ points and the change
+outside them is at most $2\epsilon$. This works for translates
+chosen after sampling.
+
+Put $\psi=(\mu_X\circ\mu_X)^{*u}$ and
+$K=\ph*\mu_{W_1}*\tilde\mu_{W_2}$. Telescoping the last comparison
+through $u$ shifts and using $\ph\ge(1-\eta)b\,1_S$ gives
+\begin{equation}\label{low}
+ (\psi*K)(0)\ge(1-\eta)b(1-z-4u\epsilon).
+\end{equation}
+Indeed, by evenness of $\ph$ the left hand side averages
+$\ph(x-y+t)$ over $x\in W_1$, $y\in W_2$, $t$ distributed with
+density $\psi$. By Cauchy--Schwarz and \eqref{smoothinput},
+\begin{equation}\label{fouriermass}
+ \sum_\gamma|\hat K(\gamma)|
+ =\beta\sum_\gamma|\hat f(\gamma)|^2
+       |\hat\mu_{W_1}(\gamma)\hat\mu_{W_2}(\gamma)|\le8b .
+\end{equation}
+
+Apply Lemma~\ref{chang} to $X\subset D_0$ with $\theta=1/2$ and
+$\tau=z/1000$. It gives a regular $T$ of rank at most $d+O(mL^2)$
+by \eqref{xsize}, and radius at least $\rho(2dL)^{-C'}$ for an
+absolute $C'$. The shrinks from $B$ to $D_0$ have involved only
+a fixed number of factors, each bounded below by an inverse
+polynomial in $d,L$, and $m,1/z$ are polynomially bounded in $L$.
+
+
+\subsection{The reset}
+Outside $\Spec_{1/2}(X)$ we have $0\le\hat\psi\le4^{-u}$, and
+inside, $1-|\hat\mu_T|^2\le2\tau$. By \eqref{fouriermass}, adding
+the factor $\mu_T\circ\mu_T$ to \eqref{low} costs at most
+$8b(2\tau+4^{-u})\le zb$. We conclude that
+\begin{equation}\label{reset}
+ ((\mu_T\circ\mu_T)*\psi*K)(0)
+ \ \ge\
+ \begin{cases}
+  (1-4\zeta)b & \text{at an early stop},\\
+  b/2 & \text{at a late stop}.
+ \end{cases}
+\end{equation}
+Here $\eta\le\zeta$ in the first case and $\eta=1/10$ in the
+second. Define $f_{\rm new}=f*\mu_T$. The left hand side is
+exactly
+\[
+ \beta\pair{\mu_X^{*u}*f_{\rm new}*\mu_{W_1}}
+           {\mu_X^{*u}*f_{\rm new}*\mu_{W_2}} .
+\]
+By Cauchy--Schwarz and $L^2$ contraction under convolution with a
+probability density, one of the two sets, say $W$, satisfies
+\[
+ M_{f_{\rm new}}(W,W)=\beta\norm{f_{\rm new}*\mu_W}_2^2
+       \ge ((\mu_T\circ\mu_T)*\psi*K)(0).
+\]
+In the early case \eqref{b} and the increase at early restarts
+give the desired factor $1-5\zeta$ relative to the entering
+mean. In the late case $b/2\ge1.05$ by \eqref{lateb} and the
+bound on $\Sigma$.
+
+The surviving side $W$ is already in $H_i$. Smoothing has changed
+the density in the test while leaving the location and size of
+this side intact. In particular there is no need to intersect the
+trial sets to use this witness at the next cap.
+Finally, $u\ll a^2$, $1/\epsilon\ll a^4$, so
+\[
+ m L^2\ll a^{12} L^4/q\ll a^{14}L^3\sqrt{\lambda}.
+\]
+Together with Section~\ref{growth}, this proves
+Proposition~\ref{trial}, completing the local argument.
+
+
+\section{Iteration}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First work with the given set in $G$. On the second outcome of
+Proposition~\ref{increment}, translate the dense part back into
+$T$. It remains free of nonconstant three-term progressions.
+At all such steps, the actual logarithmic gains satisfy
+\[
+ \sum g\le \log(1/\alpha_0)\le L.
+\]
+There are $O(L)$ steps as each $g$ has an absolute positive lower
+bound. Thus we must reach the first outcome. By
+\eqref{costpergain} the rank throughout is $O(L^4/\sqrt{\log L})$.
+Each radius loss has logarithm $O(\log L)$, including the last
+shrink. Consequently we end with a set of radius at least
+$\exp(-O(L\log L))$ and size at most $\exp(O(L))$.
+Using \eqref{volume} gives
+\[
+ n\exp\!\left(-O\big(L^5\sqrt{\log L}\big)\right)
+       \le \exp(O(L)).
+\]
+It follows that $\log n\ll L^5\sqrt{\log L}$.
+
+Now embed $[N]$ into $\Z/(2N+1)\Z$. For elements of $[N]$ the
+quantity $x+z-2y$ has absolute value less than $2N+1$, so there
+are no new progressions. Take a set of size $r_3(N)$ and put
+$\alpha_0=r_3(N)/(2N+1)$. For large $N$ we have $L>L_*$. If
+$L\le\log n$ then $\log L\le\log\log n$ gives $L\gg R(N)$, and
+the same is immediate for larger $L$. Since
+$L=\log(N/r_3(N))+O(1)$, the result follows.
+\end{proof}
+
+\section*{Scope and verification}
+The use of the four-term colouring condition in this argument is
+confined to Corollary~\ref{colour}. A stronger lower bound for
+$h(N)$ might use the remaining restrictions on pairs of colours.
+The checks in \texttt{experiments/lower\_checks.py} test individual
+identities and parameter choices on finite examples. The proof
+does not depend on them.
+
+The proposed argument and accompanying files were developed with
+OpenAI Codex (GPT-6) for the account \texttt{enriquegil50}.
+Separate AI agents were asked to look for counterexamples and
+gaps. Independent mathematical review is requested.
+
+
+\newpage
+\begin{thebibliography}{10}
+\small
+\bibitem{Bloom}
+T.~F.~Bloom, \emph{Erd\H os Problem 160}.
+\link{https://www.erdosproblems.com/160}{erdosproblems.com/160}.
+
+\bibitem{BS}
+T.~F.~Bloom and O.~Sisask,
+\emph{An improvement to the Kelley--Meka bounds on three-term
+arithmetic progressions}.
+\link{https://arxiv.org/abs/2309.02353}{arXiv:2309.02353} (2023).
+
+\bibitem{CS}
+E.~Croot and O.~Sisask,
+\emph{A probabilistic technique for finding almost-periods of convolutions}.
+\link{https://arxiv.org/abs/1003.2978}{arXiv:1003.2978} (2010).
+
+\bibitem{Hunter}
+Z.~Hunter, question on colourings of four-term arithmetic progressions,
+\link{https://mathoverflow.net/q/410808}{MathOverflow 410808} (2021).
+
+\bibitem{KM}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for 3-progressions}.
+\link{https://arxiv.org/abs/2302.05537}{arXiv:2302.05537} (2023).
+
+\bibitem{Kiral}
+B.~C.~K{\i}ral, \emph{Removing a logarithmic loss in a bound for Roth's
+theorem}. \link{https://doi.org/10.5281/zenodo.24643030}{Zenodo 24643030},
+\link{https://aixiv.online/abs/2611.03316}{aiXiv:2611.03316} (2026).
+
+\bibitem{Pok}
+D.~Pokulevskii,
+\link{https://github.com/555tery/quandle-orbit-series/issues/135\#issuecomment-7682550696}{Research log 33}
+and \texttt{Roth-multilevel-2-11.md} in the
+\link{https://github.com/user-attachments/files/36297114/Erdos-160-Max-proof-packets.zip}{Max proof packet}
+linked in \link{https://github.com/555tery/quandle-orbit-series/issues/135\#issuecomment-7682770411}{issue 135}
+of \texttt{555tery/quandle-orbit-series} (2026).
+The note is a candidate proof in Russian.
+
+\bibitem{Rag}
+R.~Raghavan, \emph{Improved bounds for 3-progressions}.
+\link{https://arxiv.org/abs/2603.27045v3}{arXiv:2603.27045v3} (2026).
+\end{thebibliography}
+\end{document}
