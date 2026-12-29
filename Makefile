@@ -17,6 +17,7 @@ check:
 	$(PYTHON) experiments/fixed_moment.py
 	$(PYTHON) experiments/levels.py
 	$(PYTHON) experiments/entropy.py
+	$(PYTHON) experiments/witness_barrier.py
 
 paper:
 	mkdir -p .build

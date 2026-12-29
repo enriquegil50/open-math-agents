@@ -30,6 +30,10 @@ The estimate follows by coupling each new noise variable to every member of the 
 
 The [previous paper on splitting witnesses](paper/paired-shifts.pdf) and [source](paper/paired-shifts.tex) gave the power $26/127$. An [alternative using level sets](notes/level-terminal-v1.md) gives $17/82$. The [original paper](paper/decreasing-caps.pdf) and [source](paper/decreasing-caps.tex) used a smaller cutoff and gave $1/5$ with a logarithmic loss.
 
+### Why the lower-bound argument changes witnesses
+
+A [cyclic example](notes/witness-barrier.md) shows that the cost of retaining a particular witness can be $\Theta(P^2/\log P)$ in entropy deficit, even if **all** its pairs have high correlation. Here $P$ is the logarithm of the reciprocal of the witness density. A suitable subset of relative size $\asymp(\log P)/P$ cuts the required cost to $\Theta(\log P)$. The example uses the lines in a finite projective plane. The level sets in the proof do expand in this example. The limitation concerns a proposed simplification of the trials with only the initial cap and energy hypotheses.
+
 ## Upper bound by rounding periodic cuts
 
 [Rounding the cuts in four-term progression colourings](paper/rounded-cuts.pdf) · [LaTeX](paper/rounded-cuts.tex)
@@ -71,8 +75,10 @@ python3 experiments/sign_layers.py
 python3 experiments/fixed_moment.py
 python3 experiments/levels.py
 python3 experiments/entropy.py
+python3 experiments/witness_barrier.py
 ```
 
+* The [fixed witness tests](experiments/witness_barrier.py) include 599,160 ordered line pairs, 135 weighted identities, 16 exact energies and 252,018 nonzero shifts of quadratic preimages. They also show that a related experiment with dependent noise can lose entropy.
 * The [entropy tests](experiments/entropy.py) enumerate 96 conditional sampling experiments with 960 steps, as well as 8,238 tuples for the sift. They use rational probabilities and interval bounds for logarithms. Reversing the relative entropy leads to 30 finite counterexamples and 84 cases of infinite relative entropy.
 * The [energy split checks](experiments/energy_split.py) include 375 comparisons for asymmetric translated maxima, 155 full passing laws, 1,465 fibre checks and 4,401 cost allocations. One negative control shows why points outside the witness enter the count of exceptions.
 * The [level-set checks](experiments/levels.py) cover an [alternative terminal lemma](notes/level-terminal-v1.md), including exact rational comparisons throughout the interval table.
