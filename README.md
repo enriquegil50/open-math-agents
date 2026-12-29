@@ -35,6 +35,10 @@ The estimate follows by coupling each new noise variable to every member of the 
 
 The [previous paper on splitting witnesses](paper/paired-shifts.pdf) and [source](paper/paired-shifts.tex) gave the power $26/127$. An [alternative using level sets](notes/level-terminal-v1.md) gives $17/82$. The [original paper](paper/decreasing-caps.pdf) and [source](paper/decreasing-caps.tex) used a smaller cutoff and gave $1/5$ with a logarithmic loss.
 
+### Limits of the initial sift
+
+[Quadratic cost of the first witness](notes/initial-cost.md) gives cyclic partitions into $k$ nearly equal classes with an arbitrarily large polynomial in $\log k$ as a lower bound for $\log |G|$. Every point has at most $e^{-100}$ times the expected number of representations as the midpoint of two points of its own class. For each normalized class density $f$, the least log inverse density of a set $U$ giving $\|f*\mu_U\|_2^2\ge1.05$ is $\Theta((\log k)^2)$. The least total log inverse density for a rectangle $U\times V$ with mean of $f(x-y)$ at least $1.2$ is $\Theta(\log k)$. The example is a partition after random rounding. It still has monochromatic progressions and essentially random counts of the patterns AABB, ABAB and ABBA. It limits a proof that keeps just the midpoint deficit.
+
 ### Why the lower-bound argument changes witnesses
 
 A [cyclic example](notes/witness-barrier.md) shows that the cost of retaining a particular witness can be $\Theta(P^2/\log P)$ in entropy deficit, even if **all** its pairs have high correlation. Here $P$ is the logarithm of the reciprocal of the witness density. A suitable subset of relative size $\asymp(\log P)/P$ cuts the required cost to $\Theta(\log P)$. The example uses the lines in a finite projective plane. The level sets in the proof do expand in this example. The limitation concerns a proposed simplification of the trials with only the initial cap and energy hypotheses.
@@ -101,6 +105,7 @@ python3 experiments/voronoi.py
 python3 experiments/cloud_cost.py
 python3 experiments/sections.py
 python3 experiments/global_tests.py
+python3 experiments/initial_cost.py
 ```
 
 * The [random centre tests](experiments/voronoi.py) use rational arithmetic to check 112,288 masked second differences, 5,440 cases of complete gap agreement, 10,006 cases of separation and both stopping rules in 3,104 schedules. The controls include 354 failed extrapolations when only the nearest centre is recorded.
@@ -112,6 +117,7 @@ python3 experiments/global_tests.py
 * The [sign layer certificates](experiments/sign_layers.py) check finite auxiliary models. The optional search described in that file needs python-sat. These models are exploratory.
 * The [lower-bound checks](experiments/lower_checks.py) cover two-sided random thinning with independent coins, moment transfer, the smoothing identity, copying an expanded set and the growth budgets.
 * The [local tests](experiments/checks.py) enumerate 3,148,740 nonconstant modular progressions. Without the logarithmic boundary labels 3,466 nonaffine examples survive. With them the count is zero. The same script checks the extrapolation identities on a rational grid and tests a finite model of the tilted-law estimate by exact polynomial convolution.
+* The [initial cost checks](experiments/initial_cost.py) use rational arithmetic and formal character products for the three-term and four-term biases, the role of independent translations, a finite product norm estimate and passage to intervals.
 * The [global test checks](experiments/global_tests.py) compare the two sides of the heat equation identity by numerical integration on unions of boxes, then use rational arithmetic for the clipping estimate and the exponent balances.
 * The [section checks](experiments/sections.py) verify 48 discrete summation identities and test the cancellation of linear terms by a barycentre.
 * The [cloud cost checks](experiments/cloud_cost.py) cover reflection pairs, changes at dyadic thresholds, the weights on pairs, margins at the tested distances and the power balances in both notes.

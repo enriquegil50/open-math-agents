@@ -22,6 +22,7 @@ check:
 	$(PYTHON) experiments/cloud_cost.py
 	$(PYTHON) experiments/sections.py
 	$(PYTHON) experiments/global_tests.py
+	$(PYTHON) experiments/initial_cost.py
 
 paper:
 	mkdir -p .build
