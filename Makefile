@@ -20,6 +20,7 @@ check:
 	$(PYTHON) experiments/witness_barrier.py
 	$(PYTHON) experiments/voronoi.py
 	$(PYTHON) experiments/cloud_cost.py
+	$(PYTHON) experiments/sections.py
 
 paper:
 	mkdir -p .build
