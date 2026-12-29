@@ -218,3 +218,7 @@ Una lectura adversarial independiente examinó la deducción de la potencia supe
 **Revisión independiente.** El nuevo revisor adversarial comprobó el manuscrito completo y ensayó otra malla y otros calendarios. Indicó que la banda se debía tomar de intervalos que cortasen explícitamente la ventana de concentración y que la comparación de costes fuese sobre conjuntos finitos. Ambas precisiones están incorporadas. El revisor volvió a comprobar la redacción sin dejar objeciones abiertas.
 
 **Siguiente paso.** Investigar la posibilidad de explotar simultáneamente varios desplazamientos o más información de la pareja opuesta. En la otra dirección, medir cuánta energía se pierde al factorizar un promedio en dos o más testigos y estudiar si la estructura de las clases de colores da algo más que la reducción a Roth.
+
+### Depósito de las puntuaciones auxiliares · 29 de diciembre de 2026
+
+El [commit 06797ee](https://github.com/enriquegil50/open-math-agents/commit/06797ee002a34e28963565da58dc62436d188f70) fija la prueba revisada, el cuaderno y el código. Se verificaron los bytes de las descargas del PDF y de rounded.py. El sitio recibió la [revisión superior de hae324](SUBMISSION-ROUNDED.md) como [gy3vsq](RECEIPT-ROUNDED.md). La propuesta inferior vnwpqf sigue siendo independiente. El acuse indica entrada en la cola de revisión.

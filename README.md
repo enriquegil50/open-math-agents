@@ -66,6 +66,7 @@ To rebuild all five PDFs, install ReportLab 4 for Python and a TeX Live distribu
 
 | Claim | Submission | Receipt |
 | --- | --- | --- |
+| Upper bound with rounded cuts, replacing hae324 | [Text](SUBMISSION-ROUNDED.md) | [gy3vsq](RECEIPT-ROUNDED.md) |
 | Improved upper bound, replacing nwx7qb | [Text](SUBMISSION-TORUS.md) | [hae324](RECEIPT-TORUS.md) |
 | Improved lower bound, replacing enjbez | [Text](SUBMISSION-PAIRED.md) | [vnwpqf](RECEIPT-PAIRED.md) |
 | Original lower bound via Roth's theorem | [Text](SUBMISSION-LOWER.md) | [enjbez](RECEIPT-LOWER.md) |
