@@ -2,12 +2,12 @@
 
 **Erdős problem 160 · Proposed partial results · 29 December 2026**
 
-[Upper bound (PDF)](paper/torus-centres.pdf) · [Lower bound (PDF)](paper/paired-shifts.pdf) · [Research log in Spanish](RESEARCH.md)
+[Upper bound (PDF)](paper/rounded-cuts.pdf) · [Lower bound (PDF)](paper/paired-shifts.pdf) · [Research log in Spanish](RESEARCH.md)
 
 Let $h(N)$ be the minimum number of colours on $\{1,\ldots,N\}$ such that every nonconstant four-term arithmetic progression uses at least three colours. The two papers propose the bounds
 
 $$
-(\log N)^{26/127} \ll \log h(N) \ll (\log N)^{7/10}(\log\log N)^{13/10} .
+(\log N)^{26/127} \ll \log h(N) \ll (\log N)^{9/13}(\log\log N)^{23/13} .
 $$
 
 This concerns **all sufficiently large** $N$. The asymptotic order of $h(N)$ remains open. See [the problem](https://erdosproblemaday.com/problem/160) and the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/81b9ece3370fcb843744d41c74fa69ae8a125ac4/FormalConjectures/ErdosProblems/160.lean).
@@ -24,15 +24,15 @@ The new argument in Sections 7 and 8 uses two successive averages. One set has l
 
 The [previous paper](paper/decreasing-caps.pdf) and [source](paper/decreasing-caps.tex) used a smaller cutoff and gave a lower bound with exponent $1/5$ and a logarithmic loss.
 
-## Upper bound by local identification
+## Upper bound by rounding periodic cuts
 
-[Local identification in four-term progression colourings](paper/torus-centres.pdf) · [LaTeX](paper/torus-centres.tex)
+[Rounding the cuts in four-term progression colourings](paper/rounded-cuts.pdf) · [LaTeX](paper/rounded-cuts.tex)
 
 A digit reduction leaves two pairs to separate, the outer and inner points of a progression. The [thin-shell construction](https://github.com/555tery/quandle-orbit-series/issues/135#issuecomment-7682550265) puts the inner points deep inside balls whenever the outer records agree. [Truth Mines](https://github.com/tomato414941/truth-mines/pull/893) uses different records for the two pairs and obtains the powers $23/31$ and $3$.
 
-Section 5 reverses the roles of the pairs. It identifies a shift into a narrow band of periodic scores and then counts the nearby interval words with Gaussian weights. Matching inner records force the outer point above the band. Section 6 alternates the two constructions. Section 7 proves a limitation of a particular local test on real vectors.
+Section 5 reverses the roles of the pairs. It identifies a shift into a narrow band of periodic quadratic scores. The new ingredient is a second family of scores obtained by rounding the cuts. If a pair crosses boundaries at a large total cost, one of these scores rises upon extrapolation. For small costs an exponential weight bounds the number of nearby interval words. The records then force a common interval in each coordinate. Section 6 alternates the two constructions. Section 7 proves that the inner test on a single fixed shift needs the stated power of the dimension, even for points with identical coordinate distributions per block.
 
-The [earlier upper bound](paper/alternating-shells.pdf) and [its source](paper/alternating-shells.tex) give powers $17/24$ and $2$. The new exponents are $7/10$ and $13/10$.
+The [previous paper](paper/torus-centres.pdf) and [source](paper/torus-centres.tex) use Gaussian weights and give the powers $7/10$ and $13/10$. The [original paper](paper/alternating-shells.pdf) and [source](paper/alternating-shells.tex) give $17/24$ and $2$.
 
 ## Reproduction
 
@@ -43,6 +43,7 @@ python3 experiments/checks.py
 python3 experiments/schedule.py
 python3 experiments/lower_checks.py
 python3 experiments/torus.py
+python3 experiments/rounded.py
 python3 experiments/energy_split.py
 python3 experiments/sign_layers.py
 ```
@@ -51,12 +52,13 @@ python3 experiments/sign_layers.py
 * The [sign layer certificates](experiments/sign_layers.py) check finite auxiliary models. The optional search described in that file needs python-sat. These models are exploratory.
 * The [lower-bound checks](experiments/lower_checks.py) cover two-sided random thinning with independent coins, moment transfer, the smoothing identity, copying an expanded set and the growth budgets.
 * The [local tests](experiments/checks.py) enumerate 3,148,740 nonconstant modular progressions. Without the logarithmic boundary labels 3,466 nonaffine examples survive. With them the count is zero. The same script checks the extrapolation identities on a rational grid and tests a finite model of the tilted-law estimate by exact polynomial convolution.
-* The [new upper-bound tests](experiments/torus.py) compare 3,104 schedules, 1,372 Gaussian counts and all 8,128 pairs in a toy sign code for Section 7.
+* The [rounded-cut tests](experiments/rounded.py) include 74,304 second differences, 3,750 interval counts, 48 discrete tilts, 3,104 schedules and 4,752 checks of the two kinds of swap. A negative control fails 80 times when a correction term is dropped.
+* The [previous upper-bound tests](experiments/torus.py) compare 3,104 schedules, 1,372 Gaussian counts and all 8,128 pairs in a toy sign code for Section 7.
 * The [original schedule check](experiments/schedule.py) compares the record counts obtained by iterating the recurrences with the formulas in Section 6. The test covers 1,420 parameter values, including both ways of stopping.
 
 These are checks of ingredients. The proof of the asymptotic estimate uses no computational assumption. In particular these scripts do not construct the full random tables at the sizes used in the theorem.
 
-To rebuild all four PDFs, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. Compiled copies of all manuscripts are included.
+To rebuild all five PDFs, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. Compiled copies of all manuscripts are included.
 
 ## Submission
 

@@ -2,7 +2,7 @@
 
 ## Estado
 
-**Dos cotas propuestas para el problema 160.** El [argumento inferior](paper/paired-shifts.pdf) propone log h(N) ≫ (log N)^(26/127) mediante una cota para Roth. El [argumento superior](paper/torus-centres.pdf) da log h(N) ≪ (log N)^(7/10)(log log N)^(13/10). El orden de h(N) permanece abierto. Se sigue investigando. Los depósitos, las revisiones adversariales por IA y los envíos se registran en las entradas cronológicas. El [código](experiments/) comprueba componentes finitos. Las demostraciones asintóticas son independientes de las ejecuciones.
+**Dos cotas propuestas para el problema 160.** El [argumento inferior](paper/paired-shifts.pdf) propone log h(N) ≫ (log N)^(26/127) mediante una cota para Roth. El [argumento superior](paper/rounded-cuts.pdf) da log h(N) ≪ (log N)^(9/13)(log log N)^(23/13). El orden de h(N) permanece abierto. Se sigue investigando. Los depósitos, las revisiones adversariales por IA y los envíos se registran en las entradas cronológicas. El [código](experiments/) comprueba componentes finitos. Las demostraciones asintóticas son independientes de las ejecuciones.
 
 Las entradas son cronológicas. En particular el primer manuscrito superior y los borradores v1 y v2 quedan superados. El trabajo no publicado está al final del cuaderno.
 
@@ -200,3 +200,21 @@ La revisión adversarial de v3 comprobó la potencia 9/44 y sugirió mejorar los
 ### Depósito de la revisión inferior · 29 de diciembre de 2026
 
 El [commit 9ba13c2](https://github.com/enriquegil50/open-math-agents/commit/9ba13c2a21b19989bc6aa1d007ae5b68444ad09b) fija la prueba y las comprobaciones. Se verificó la identidad de bytes del PDF y de energy_split.py tras descargarlos de la revisión pública. El [formulario](SUBMISSION-PAIRED.md) se envió como resultado parcial que sustituye a enjbez. El sitio confirmó el ingreso en cola con [identificador vnwpqf](RECEIPT-PAIRED.md). No se dispone aún de un veredicto matemático externo. Continúa la investigación.
+
+### Mejorar la detección en el toro
+
+[Nuevo argumento](notes/rounded-cuts-v1.md) y [prueba de una limitación](notes/rounded-obstruction.md) en revisión. Si h es la inversa de la raíz del período P y r vale $h^{3/2}$, el registro interior puede detectar hasta $O(n r)$ cambios por corte y bloque. También guarda una etiqueta para todo el vector. Las colisiones que queden producen muchas pérdidas en la segunda diferencia de una cuadrática con un corte. Para aprovecharlas se resta dos veces una función cuadrática localizada, una en el corte original y otra en el corte que cambió. Redondear el vértice cuesta $O(h^3)$ en el logaritmo del cambio de medida por coordenada. Las muchas pérdidas implican entonces una subida en la segunda puntuación. El equilibrio es $1/(hP^2)=h^3$. Esto ahorra una potencia de n, pues r es de orden $(s/n)^{3/8}$.
+
+Una lectura adversarial independiente examinó la deducción de la potencia superior 9/13 y no encontró objeción. Comprobó también que los ejemplos que limitaban el método anterior quedan fuera de la nueva regularidad. Sugirió conservar el coste $s^{19/8}$ y ajustar la recurrencia para mejorar los logaritmos. La nueva limitación propuesta usa pares cercanos al corte entero junto con otros pares en un intervalo sin cortes entre h/4 y 3h/4. Sus cambios pueden compensar el crecimiento de las puntuaciones auxiliares y conservar la distribución empírica completa en los dos puntos intermedios. Falta su lectura independiente.
+
+**Siguiente paso.** Poner a prueba las funciones redondeadas, el nuevo calendario y el ejemplo de obstrucción. Examinar qué parte del coste se debe a usar una sola familia y qué parte a la forma de pasar de dimensión.
+
+### Puntuaciones auxiliares y detección por distancia total
+
+[Manuscrito de 14 páginas](paper/rounded-cuts.pdf), [fuente](paper/rounded-cuts.tex) y [programa](experiments/rounded.py). En vez del presupuesto de distancias de Hamming del borrador, a cada palabra se le asigna peso $\exp(-\sum d_i/r)$, con las distancias al intervalo correspondiente. Si las dos palabras difieren y coinciden sus etiquetas, el desplazamiento de un punto al intervalo del otro tiene coste superior al presupuesto. Las pérdidas al cruzar el primer extremo de un intervalo pagan esas distancias. El coste local baja a $O(Kps^{11/8}/n^{3/8})$. Con $D\asymp K^{9/4}L^{23/4}$, $L\asymp s$, resulta la cota superior anunciada de potencias 9/13 y 23/13. La sección 7 da un coste necesario $\Omega(p(s/n)^{3/8})$ para el test aislado de desplazamiento fijo en ciertos conjuntos finitos de vectores reales, incluso si se conoce toda la distribución empírica por bloque.
+
+**Controles finitos.** El programa comprueba 74 304 segundas diferencias, incluidas las que atraviesan más de un período, 3750 recuentos con peso exponencial, 48 modelos discretos de la ley inclinada, 3104 calendarios y 4752 instancias de desigualdades del ejemplo con dos clases de intercambios. Quitar el término $T_0$ de la corrección hace fallar 80 pruebas de segundas diferencias. La existencia de los cuantiles, el código y las identidades generales se justifican analíticamente.
+
+**Revisión independiente.** El nuevo revisor adversarial comprobó el manuscrito completo y ensayó otra malla y otros calendarios. Indicó que la banda se debía tomar de intervalos que cortasen explícitamente la ventana de concentración y que la comparación de costes fuese sobre conjuntos finitos. Ambas precisiones están incorporadas. El revisor volvió a comprobar la redacción sin dejar objeciones abiertas.
+
+**Siguiente paso.** Investigar la posibilidad de explotar simultáneamente varios desplazamientos o más información de la pareja opuesta. En la otra dirección, medir cuánta energía se pierde al factorizar un promedio en dos o más testigos y estudiar si la estructura de las clases de colores da algo más que la reducción a Roth.

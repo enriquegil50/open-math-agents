@@ -9,6 +9,7 @@ check:
 	$(PYTHON) experiments/schedule.py
 	$(PYTHON) experiments/lower_checks.py
 	$(PYTHON) experiments/torus.py
+	$(PYTHON) experiments/rounded.py
 	$(PYTHON) experiments/energy_split.py
 	$(PYTHON) experiments/sign_layers.py
 
@@ -23,3 +24,5 @@ paper:
 	cp .build/paired-shifts.pdf paper/paired-shifts.pdf
 	cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=../.build torus-centres.tex
 	cp .build/torus-centres.pdf paper/torus-centres.pdf
+	cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=../.build rounded-cuts.tex
+	cp .build/rounded-cuts.pdf paper/rounded-cuts.pdf
