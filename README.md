@@ -52,7 +52,13 @@ To rebuild all PDFs, install ReportLab 4 for Python and a TeX Live distribution 
 
 ## Submission
 
-Erdős Problem a Day acknowledged receipt of the [first upper bound](SUBMISSION.md) on 29 December 2026. The [submission record](RECEIPT.md) includes the fixed PDF link and the AI disclosure. The [lower bound](SUBMISSION-LOWER.md) was submitted separately as a partial result. Its [receipt](RECEIPT-LOWER.md) identifies the manuscript and reports the status at submission. Both were in the queue when acknowledged.
+[Erdős Problem a Day](https://erdosproblemaday.com/submit) acknowledged the following partial results. The acknowledgements document entry into the review queue. They do not certify the proofs.
+
+| Claim | Submission | Receipt |
+| --- | --- | --- |
+| Improved upper bound, replacing nwx7qb | [Text](SUBMISSION-TORUS.md) | [hae324](RECEIPT-TORUS.md) |
+| Lower bound via Roth's theorem | [Text](SUBMISSION-LOWER.md) | [enjbez](RECEIPT-LOWER.md) |
+| Original upper bound | [Text](SUBMISSION.md) | [nwx7qb](RECEIPT.md) |
 
 ## Review and provenance
 
