@@ -65,7 +65,8 @@ To rebuild all four PDFs, install ReportLab 4 for Python and a TeX Live distribu
 | Claim | Submission | Receipt |
 | --- | --- | --- |
 | Improved upper bound, replacing nwx7qb | [Text](SUBMISSION-TORUS.md) | [hae324](RECEIPT-TORUS.md) |
-| Lower bound via Roth's theorem | [Text](SUBMISSION-LOWER.md) | [enjbez](RECEIPT-LOWER.md) |
+| Improved lower bound, replacing enjbez | [Text](SUBMISSION-PAIRED.md) | [vnwpqf](RECEIPT-PAIRED.md) |
+| Original lower bound via Roth's theorem | [Text](SUBMISSION-LOWER.md) | [enjbez](RECEIPT-LOWER.md) |
 | Original upper bound | [Text](SUBMISSION.md) | [nwx7qb](RECEIPT.md) |
 
 ## Review and provenance

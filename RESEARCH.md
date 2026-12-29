@@ -196,3 +196,7 @@ La revisión adversarial de v3 comprobó la potencia 9/44 y sugirió mejorar los
 **Reproducción.** La comprobación de máximos incluye ahora 375 desplazamientos de parejas asimétricas con hasta 308 traslaciones. El control con traslaciones independientes falla 192 veces. Se verifican 4401 repartos de costes y las potencias críticas por aritmética exacta. La prueba del calendario previo con el nuevo umbral cubre 5697 etapas de 11 tamaños iniciales. La ejecución de make all pasó. El PDF final tiene 17 páginas.
 
 **Siguiente paso.** Depositar esta revisión de enjbez y seguir buscando una mejora de orden, en particular una separación superior sin el coste de todos los cortes. La parte inferior aún usa sólo la obstrucción de tres términos de un mismo color.
+
+### Depósito de la revisión inferior · 29 de diciembre de 2026
+
+El [commit 9ba13c2](https://github.com/enriquegil50/open-math-agents/commit/9ba13c2a21b19989bc6aa1d007ae5b68444ad09b) fija la prueba y las comprobaciones. Se verificó la identidad de bytes del PDF y de energy_split.py tras descargarlos de la revisión pública. El [formulario](SUBMISSION-PAIRED.md) se envió como resultado parcial que sustituye a enjbez. El sitio confirmó el ingreso en cola con [identificador vnwpqf](RECEIPT-PAIRED.md). No se dispone aún de un veredicto matemático externo. Continúa la investigación.
