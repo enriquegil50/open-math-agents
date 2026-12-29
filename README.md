@@ -20,7 +20,7 @@ The main claim is the same lower estimate for $\log(N/r_3(N))$. Write $r_3(N)$ f
 
 A failed trial for a large density increment gives a smoothed density with a smaller upper bound. One of the two sets used to test the correlation survives the smoothing. Running the test again at this lower cap reduces the rank of the Bohr set needed for a small increment. The proof also gives a separate way to enlarge one of the sets when the energy is high. See Sections 4–6 for these steps and Section 1.1 for prior work.
 
-Sections 7 and 8 use a new entropy estimate. Add a common uniform shift $Z$ to $m$ independent samples of law $a$, observe the shifted tuple and draw $Z'$ afresh from the conditional law of $Z$. Write $\nu$ for the law of $Z-Z'$. If $W_j$ has the law of independent noise $W$ plus $j$ independent shifts with law $\nu$ and $q_j=a*\mathcal L(W_j)$, then
+Sections 7 and 8 use an entropy estimate. For $V=G$ the shift distribution is already in [Fei, Definition 2.3](https://arxiv.org/abs/2611.38354). This reference and [Hosseini, Kelley and Lovett](https://arxiv.org/abs/2612.03344) were added after submission 7eqkeg, with no change to the proof. Add a common uniform shift $Z$ to $m$ independent samples of law $a$, observe the shifted tuple and draw $Z'$ afresh from the conditional law of $Z$. Write $\nu$ for the law of $Z-Z'$. If $W_j$ has the law of independent noise $W$ plus $j$ independent shifts with law $\nu$ and $q_j=a*\mathcal L(W_j)$, then
 
 $$
 m\sum_{j=1}^k D_{\mathrm{KL}}(q_{j-1}\Vert q_j) \le H(W_k)-H(W).

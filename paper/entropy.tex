@@ -108,7 +108,7 @@ The corollary gives a partial answer to Erd\H os problem 160
 For a probability density $f$, a set $W$ witnesses high energy
 when the average of $f$ over translates of $W$ has large squared
 $L^2$ norm. We use such a set after successive smoothings of $f$.
-The new sampling argument, Lemma~\ref{posterior}, is independent of
+The entropy estimate, Lemma~\ref{posterior}, is independent of
 the earlier stages. A conditional distribution produces a shift
 that preserves the joint law of a sample. Its effect on an independent
 average is bounded using mutual information. Section~\ref{terminal}
@@ -130,9 +130,15 @@ sides of a sift. We prove all the estimates we use here.
 Our earlier notes \cite{Caps,Paired} gave powers $1/5$ with a
 logarithmic loss, and $26/127$, respectively. We include the argument
 up to a changed stopping point in Sections~\ref{basics}--\ref{smooth}.
-The new argument in Sections~\ref{sampling} and~\ref{terminal} uses
-entropy to study a sample and its translates, inspired by the
-almost-periodicity method of Croot and Sisask \cite{CS}.
+Sections~\ref{sampling} and~\ref{terminal} use entropy to study
+translates of a sample in the spirit of Croot and Sisask \cite{CS}.
+For $V=G$ our shift has Fei's law \cite[Definition 2.3]{Fei}.
+Given a tuple modulo common translation, take two independent draws
+from its conditional law and subtract. Indeed the uniform translation
+makes the observation uniform on that coset. Fei uses a martingale.
+We localize the shift and bound the sum of relative entropies by a
+single entropy difference. For related total variation bounds see
+Hosseini, Kelley and Lovett \cite{HKL}.
 
 The first steps concern successive caps on a smoothed
 probability density and a separate argument for large correlations.
@@ -1115,6 +1121,7 @@ gaps. Independent mathematical review is requested.
 
 
 \begin{thebibliography}{10}
+\raggedright
 \small
 \bibitem{Bloom}
 T.~F.~Bloom, \emph{Erd\H os Problem 160}.
@@ -1135,6 +1142,16 @@ arithmetic progressions}.
 E.~Croot and O.~Sisask,
 \emph{A probabilistic technique for finding almost-periods of convolutions}.
 \link{https://arxiv.org/abs/1003.2978}{arXiv:1003.2978} (2010).
+
+\bibitem{Fei}
+Y.~Fei, \emph{Improved almost-periodicity bounds and the
+Bogolyubov--Ruzsa lemma}.
+\link{https://arxiv.org/abs/2611.38354}{arXiv:2611.38354} (2026).
+
+\bibitem{HKL}
+K.~Hosseini, Z.~Kelley and S.~Lovett, \emph{Improvements and
+barriers on the Bogolyubov--Ruzsa theorem}.
+\link{https://arxiv.org/abs/2612.03344}{arXiv:2612.03344} (2026).
 
 \bibitem{Hunter}
 Z.~Hunter, question on colourings of four-term arithmetic progressions,
