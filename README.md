@@ -34,6 +34,18 @@ Section 5 reverses the roles of the pairs. It identifies a shift into a narrow b
 
 The [previous paper](paper/torus-centres.pdf) and [source](paper/torus-centres.tex) use Gaussian weights and give the powers $7/10$ and $13/10$. The [original paper](paper/alternating-shells.pdf) and [source](paper/alternating-shells.tex) give $17/24$ and $2$.
 
+## How far the upper construction can go
+
+[A limitation of alternating records](paper/record-cost.pdf) · [LaTeX](paper/record-cost.tex)
+
+On the full boxes $N=q^D$, any construction satisfying the three requirements in the supplement must actually use at least $\exp((\log N)^{9/13-o(1)})$ colours. Thus varying the dimensions and branching of these records cannot improve the main power. The argument counts images of the maps, allowing joint encodings. It includes point-dependent lists and dictionaries with a point-dependent choice of shift.
+
+The result is a **limitation of the construction**. Arbitrary valid colourings need not meet these three requirements. The lower estimate for $h(N)$ is the separate one obtained from Roth's theorem.
+
+### Several fixed shifts
+
+An additional limitation of the inner test is proved in the [binary-word lemma](notes/joint-words-v1.md) and its [geometric application](notes/joint-geometry-v1.md). If a list of up to $1/h$ shifts is fixed in advance, with $h$ the rounding width of Section 5, there are choices for which even a joint label must use $\Omega(pr)$ bits. The proof allows arbitrary nonlinear labels. It concerns a single system of real coordinates. Adaptive choices and the integer colouring problem remain open.
+
 ## Reproduction
 
 The finite checks need only Python 3.10 or later. Run `make check` or use
@@ -44,6 +56,8 @@ python3 experiments/schedule.py
 python3 experiments/lower_checks.py
 python3 experiments/torus.py
 python3 experiments/rounded.py
+python3 experiments/joint_words.py
+python3 experiments/record_cost.py
 python3 experiments/energy_split.py
 python3 experiments/sign_layers.py
 ```
@@ -52,13 +66,15 @@ python3 experiments/sign_layers.py
 * The [sign layer certificates](experiments/sign_layers.py) check finite auxiliary models. The optional search described in that file needs python-sat. These models are exploratory.
 * The [lower-bound checks](experiments/lower_checks.py) cover two-sided random thinning with independent coins, moment transfer, the smoothing identity, copying an expanded set and the growth budgets.
 * The [local tests](experiments/checks.py) enumerate 3,148,740 nonconstant modular progressions. Without the logarithmic boundary labels 3,466 nonaffine examples survive. With them the count is zero. The same script checks the extrapolation identities on a rational grid and tests a finite model of the tilted-law estimate by exact polynomial convolution.
+* The [record cost checks](experiments/record_cost.py) cover swap margins, matching bins, integer prefixes, variable trees and exponent balances.
+* The [simultaneous-shift checks](experiments/joint_words.py) cover conditional fibre counts, multiscale binary codes and the score margins of the example.
 * The [rounded-cut tests](experiments/rounded.py) include 74,304 second differences, 3,750 interval counts, 48 discrete tilts, 3,104 schedules and 4,752 checks of the two kinds of swap. A negative control fails 80 times when a correction term is dropped.
 * The [previous upper-bound tests](experiments/torus.py) compare 3,104 schedules, 1,372 Gaussian counts and all 8,128 pairs in a toy sign code for Section 7.
 * The [original schedule check](experiments/schedule.py) compares the record counts obtained by iterating the recurrences with the formulas in Section 6. The test covers 1,420 parameter values, including both ways of stopping.
 
 These are checks of ingredients. The proof of the asymptotic estimate uses no computational assumption. In particular these scripts do not construct the full random tables at the sizes used in the theorem.
 
-To rebuild all five PDFs, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. Compiled copies of all manuscripts are included.
+To rebuild all six PDFs, install ReportLab 4 for Python and a TeX Live distribution with pdfLaTeX and latexmk. Run `make paper`. The [diagram](paper/figure.py) is generated locally. Compiled copies of all manuscripts are included.
 
 ## Submission
 
@@ -76,4 +92,4 @@ To rebuild all five PDFs, install ReportLab 4 for Python and a TeX Live distribu
 
 Prepared for **enriquegil50**. OpenAI Codex (GPT-6) developed the proposed proofs, wrote the papers and code, and ran the checks. Separate AI agents reviewed the drafts adversarially. This is a submission for independent review. There is no claim of human peer review or Lean verification of this proof.
 
-The [review log](RESEARCH.md) records objections, corrections and abandoned approaches. Files in `notes/` are earlier working drafts. Please use the linked papers for the current statements and proofs.
+The [review log](RESEARCH.md) records objections, corrections and abandoned approaches. The `notes/` directory contains earlier working drafts and the two supplementary notes on simultaneous shifts. Please use the linked papers for the current statements and proofs.

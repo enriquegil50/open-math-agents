@@ -1,0 +1,555 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,enumitem}
+\usepackage{xcolor,caption,fancyhdr,titlesec}
+\definecolor{navy}{HTML}{15374F}
+\definecolor{teal}{HTML}{08685E}
+\definecolor{grey}{HTML}{475B69}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={A limitation of alternating records},
+  pdfauthor={enriquegil50 with OpenAI Codex (GPT-6)}]{hyperref}
+\hypersetup{pdfdisplaydoctitle}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{grey}A limitation of alternating records}
+\fancyhead[R]{\small\sffamily\color{grey}Erd\H os 160}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Research note for review \quad 29 December 2026}
+\fancyfoot[R]{\small\sffamily\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{navy}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.7ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.3ex}{1.1ex}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist{itemsep=.3em,topsep=.4em,leftmargin=*}
+\setlength\parindent{1.25em}
+\setlength\parskip{.24em}
+\setlength\emergencystretch{1.2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Out}{\mathsf{O}}
+\newcommand{\Inn}{\mathsf{I}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\kicker}[1]{\noindent{\small\sffamily\bfseries\color{teal}#1}\par}
+\begin{document}
+\thispagestyle{start}
+\kicker{ADDITIVE COMBINATORICS \qquad ERD\H OS PROBLEM 160}
+\vspace{2mm}
+{\noindent\fontsize{24}{28}\selectfont\sffamily\bfseries\color{navy}
+A limitation of alternating records\\for progression colourings\par}
+\vspace{3mm}
+\noindent{\large enriquegil50 \quad\textnormal{with OpenAI Codex (GPT-6)}}\par
+\noindent{\small\color{grey}29 December 2026 \quad$\cdot$\quad Supplement for external review}
+\vspace{3mm}
+
+\noindent\textbf{Abstract.}
+For a specific construction in the study of Erd\H os problem 160 we
+prove that the exponent $9/13$ is sharp up to $o(1)$ when
+optimizing over the admitted constructions on full boxes. The bound
+counts distinct colours actually used on full digit boxes. The two
+ingredients are a volume estimate for identifying nearby centres
+and an orbit argument for the simultaneous cost of identifying
+shifted interval data across many scales. We allow different
+splits in different branches and selection of shifts and lists by
+the input. The result gives no lower bound for the minimum over
+all colourings.
+
+\section{Which constructions are covered?}
+
+The problem \cite{Bloom} asks for estimates of the minimum $h(N)$ of
+the numbers of colours on $[N]$ forcing at least three colours on
+every nonconstant four-term arithmetic progression. The proposal
+\cite{Rounded} gives
+\[
+  \log h(N)\ll (\log N)^{9/13}(\log\log N)^{23/13}.
+\]
+It uses two records, outer and inner. To exclude four terms in two
+colours it suffices after a digit reduction to exclude a common outer
+record at the two ends and a common inner record at the middle two
+points. We study how few colours a construction retaining particular
+features of those records could use.
+
+Write $\log$ for the natural logarithm. Take a large integer $s$,
+$K=2^s$, $q=1+6\cdot 2^K$, $1\le D\le K^3$ and $N=q^D$.
+The input is the full box $\{0,\ldots,q-1\}^D$ of raw digits.
+We require the colour to determine the two root records and every
+digit modulo six. This includes the colour of \cite{Rounded}.
+All record values may be encoded jointly by any injective encoding
+of the data required.
+
+Consider an initial tree of outer steps, possibly empty. Follow
+only the identity system $d^2 I$ at each node of dimension $d$.
+End each branch at the first inner step or at a leaf storing its
+full vector in one of the records. The tree and all splits are fixed
+before inputs are given. The steps, splits and depths may vary among
+nodes. Every step has a split into $m$ blocks of length $n$, with
+\[
+   d=mn,\qquad m\ge s^2,\qquad n\ge K^{1/10}.
+\]
+The input to each child is the corresponding block of the parent
+input multiplied by $d^2$. Thus the input at any node is its raw block
+times an integer $H$, the product of the squares of its ancestors'
+dimensions. We have $\log_2 H\le10s^2$, since the depth is at most
+$3s/(2\log_2 s)$. Records are functions only of the inputs at
+their nodes, on the full domains. We require three properties.
+
+\paragraph{1. Identification of centres.}
+At each outer node its outer record determines all the child outer
+records. At each scale $|j|\le 10K$ with $j$ integral, each input $v$
+selects a centre per block, within distance $\sqrt n$ of that block of
+the scaled input $2^j d^2 v$. Two inputs of the same outer record use
+the same centre in each block where their scaled distance is at most
+$3\cdot 10^6$. All block distances are Euclidean.
+
+\paragraph{2. Lists of blocks.}
+The inner record at an outer node determines a list of child
+indices and the corresponding inner records. For an arithmetic
+progression $x,y,z,w$ in its domain with equal outer records at
+$x,w$, if a nonzero step has at least $m/64$ moderate blocks,
+the list at $y$ contains a block with nonzero step. Here moderate
+means that its squared length lies between $10^{-4}/m$ and
+$1024/m$ times the squared length of the full step. We allow empty
+lists when this property permits.
+
+\paragraph{3. The inner test.}
+At a first inner node its inner record is a label subject to
+the conditions in Section~\ref{inner} below.
+
+\begin{thm}\label{main}
+Put $\lambda=1-\log(64/63)/(2\log s)$. With these requirements
+the number $F_*$ of colours satisfies
+\[
+ \log F_*\gg (KD)^{(8\lambda+1)/(11\lambda+2)}
+                s^{(\lambda-1/2)/(11\lambda+2)}
+      \ge (\log N)^{9/13-o(1)}.
+\]
+If all nodes at any given depth have the same type and split,
+distinguishing the two types of full-vector leaf, one may take
+$\lambda=1$, giving
+$\log F_*\gg(\log N)^{9/13}(\log\log N)^{1/26}$.
+\end{thm}
+
+Sharpness here is over the allowed choices of dimensions and
+records. It follows by using the sequence of full boxes in
+\cite{Rounded}. No matching upper bound for every choice of $D$
+is asserted.
+
+In \cite{Rounded} the common family and isolation maps give
+property 1. At the scale of property 2 the identity system puts
+the first inner point deep in at least $m/64$ blocks. Its list
+meets the set of deep blocks. No block with zero step can be deep
+because the first outer point is good there. This is the argument
+of Sections 3 and 4 of \cite{Rounded}. The third property follows
+from its Section 5 as detailed next. These checks do not require
+discarding any of the other local data of that construction.
+
+\section{The inner test}\label{inner}
+
+For a first inner step, temporarily use $p=mn$ for the dimension
+and $h$ for a width. We give all the assumptions on the test.
+They are weaker than the conditions enforced by the inner construction
+in Section 5 of \cite{Rounded}. Write
+\[
+ P^2=n/(10^8s),\quad h=P^{-1/2},\quad r=h^{3/2},\quad
+ \delta=10s/n=10^{-7}/P^2.
+\]
+For $b\in\mathcal B=\{0\}\cup\{\pm 2^{-l}:0\le l\le 10s\}$ put
+\[
+ F(t)=(\{t\}-1/2)^2,\quad
+ T_b(t)=\frac{(h-\dist(t-b,\Z))_+^2}{2h},\quad G_b=F-T_0-T_b.
+\]
+In particular $F$ is 1-Lipschitz and $G_b$ is 3-Lipschitz. Write
+$Z=\int_0^1e^F$ and take fixed real numbers $a,\tau_b$.
+For a shift $\sigma\in[0,1)^p$ all means at $v$ and scale $j$
+use the $p$ arguments $2^j p^2 v_i/P+\sigma_i$. We call the input
+good for the shift if its mean $F$ is in $[a,a+\delta]$ and all
+its mean $G_b$ are at most $a-\tau_b+2h^3$. Call it dangerous if
+its mean $F$ is at least $a+5\delta$ or some mean $G_b$ is at least
+$a-\tau_b+20h^3$.
+
+At each integral scale $|j|\le 10K$ use an arbitrary dictionary
+of shifts of size at most
+\[
+  J_{\max}=2K^8(4/\delta)^m Z^{-p} e^{p(a+\delta)} .
+\]
+Each input in $H\{0,\ldots,q-1\}^p$ chooses a good shift in this
+dictionary, arbitrarily but before pairs are tested. For equal
+labels at $y,z$ that also select the same shift, suppose
+$x=2y-z$ and $w=2z-y$ lie in the domain, $\norm y=\norm z$ and
+\begin{equation}\label{step}
+ g=2^j p^2(z-y),\quad p\le\norm{g}^2<4p,\quad
+ \#\{i:10^{-4}n\le\norm{g_i}^2\le1024 n\}\ge m/64 ,
+\end{equation}
+where $i$ now indexes blocks. We require $x$ or $w$ to be dangerous
+for this shift at this scale. This is the only restriction on the
+labels beyond the availability of the good shifts.
+
+The dictionary bound follows in \cite{Rounded} from its estimate
+on the probability of a good family. There goodness implies the
+bounds used here, and danger implies one of our global tests.
+The interval-word argument there applies at any scale satisfying
+\eqref{step}, using only the two bounds on block steps in the
+display and the total upper bound. Its block upper bound was even
+$4096n$. Matching inner records enforce the common shift in that
+argument. Here we permit different selections with no restriction
+on such pairs.
+
+\begin{lem}\label{innercost}
+Put $b_0=40s$ and $t_0=\floor{K/(2b_0)}$. For a uniform raw input
+on any integer subbox of side $2^{b_0t_0}$ in the middle half of
+the box, the probability of any given label is at most
+\[
+ \exp(-\Omega(Kpr/s))\le\exp(-cKp^{5/8}s^{1/8}).
+\]
+The same last estimate holds for a record storing the full vector
+when $p\ge K^{1/10}$.
+\end{lem}
+Append the squared norm to the label. This costs $O(K)$ bits,
+negligible since $pr/s\to\infty$. We can now assume equal norms
+inside a label and prove the bound for the enlarged labels.
+
+\subsection{One scale, arbitrary representatives}
+
+Fix a scale, an offset $c\in\mathbb R^p$ and a label. For a measurable
+set of $t\in[0,4)^p$ suppose there is a representative $v(t)$ of the
+label, satisfying
+\begin{equation}\label{proxy}
+ \|2^j p^2 v(t)/P-c-t\|_\infty\le \delta/100.
+\end{equation}
+Assume also that the extrapolations of any two representatives
+stay in the domain. We only need the case of
+a measurable choice, automatic if one chooses the first eligible
+representative in a fixed ordering. We claim the relative volume of
+this set is at most $\exp(-c_1pr)$ for an absolute $c_1>0$.
+
+For a fixed selected shift $\sigma$ take $u=t+c+\sigma$. Under
+uniform $t$, each coordinate of $u$ ranges over an interval of
+length four. We may translate these intervals by individual integers
+to make their left endpoints belong to $[0,1)$, applying the same
+translations to the true arguments of the representatives.
+Differences and affine extrapolations respect this fixed change. Products
+of uniform laws on these new intervals will be the reference measure.
+Under the tilted law of independent coordinates, multiply the density
+of each by $e^{F(u)}/Z$, with $Z$ as above. Every representative
+assigned this shift has mean $F$ at least $a$ in its true arguments,
+so its ideal vector $u$ has mean $F$ at least $a-\delta/100$.
+
+We show that under the tilted law, the part assigned this shift has
+measure at most $\exp(-c_2pr)$. Changing back and taking the union
+bound over the dictionary gives the one-scale claim. Indeed
+\[
+ J_{\max} Z^p e^{-p(a-\delta/100)}
+ \le 2K^8(4/\delta)^m e^{1.01p\delta}
+ =\exp(O(ms))=\exp(o(pr))
+\]
+by the assumed dictionary bound and $p\delta=10ms$.
+
+\subsection{Typical blocks under the tilted law}
+
+All the coordinate intervals contain $[1,3]$. A block is usable if
+it admits the following disjoint pairs of its entries.
+
+\begin{itemize}
+\item $k=\lfloor .001nr\rfloor$ pairs with one entry in
+  $2+[r,2r]$ and one in $2-[r,2r]$.
+\item $k_0=\lfloor .01n\rfloor$ pairs from $2+[.27,.48]$
+  with separations between $12.875h^2$ and $13.125h^2$.
+\end{itemize}
+
+The probability of failure is $\exp(-\Omega(nr))$.
+For the first test each interval has mass at least $e^{-1/4}r/4$
+and the usual binomial lower tail suffices. For the second, put
+$w=h^2/8$ and fit as many intervals of length $208w$ as possible
+end to end into $2+[.27,.48]$. Divide each into $208$ consecutive
+bins of length $w$ and pair the first $104$ with the last $104$
+by translation by $104w=13h^2$. Pair entries up to the smaller count
+in each pair of bins. The total available number is the minimum,
+over all choices of one bin from each pair, of the number of entries
+in the chosen bins. Every such union has length $.105-o(1)$ and
+probability at least $(.105-o(1))e^{-1/4}/4>.019$. A binomial
+tail and union bound over $2^{O(h^{-2})}=\exp(o(n))$ choices prove
+the second test. Endpoint conventions for bins can be half open.
+
+By independence the probability that fewer than $.98m$ blocks
+are usable is at most $2^m\exp(-\Omega(mnr))$,
+that is, $\exp(-\Omega(pr))$.
+
+\subsection{Orbits and well-separated orders}
+
+Act in every block by permutations of the entries in $[1,3]$,
+holding the other entries fixed. Conditional on the set of indices
+inside $[1,3]$, their tilted law is exchangeable. In particular a
+uniform random permutation preserves the law and the usable blocks.
+
+Take a configuration with $m'\ge.98m$ usable blocks. Choose the
+indicated pairs there. All orders of these pairs belong to its orbit.
+There is a binary code on the $m'k+m'k_0$ choices of order, of size
+$\exp(\Omega(pr))$, in which two distinct codewords differ on at least
+one third of each of the two collections of pairs. Take independent
+uniform codewords and use the binomial tail and union bound. The
+first collection has size at least $(.00098-o(1))pr$.
+
+We verify that no two such orders can both belong to the part of
+the label assigned to this shift, even after any common permutation
+within the orbit. First compute in the ideal arguments.
+The second kind of changed pairs contributes at least
+\[
+ (2\cdot.98\cdot .01\cdot12.875^2/3-o(1))ph^4>1.07 ph^4
+\]
+to the sum of squared steps and at most
+$2\cdot .01\cdot13.125^2 nh^4<3.45nh^4$ per block.
+The first kind contributes at most $32 k r^2=o(nh^4)$ per block.
+Returning to original scaled coordinates multiplies squared lengths
+by $P^2=h^{-4}$. The errors of \eqref{proxy} contribute at most
+$2P\delta/100=o(1)$ in each step coordinate. Therefore $p\le
+\|g\|^2<4p$ and the block condition in \eqref{step} follows from the total
+and the per-block upper bound of $4n$. Indeed the fraction $f$ of passing
+blocks satisfies $1\le 4f+10^{-4}(1-f)$. The ideal vectors are
+different by more than the tolerance in \eqref{proxy}.
+
+The sum of $F$ over the two positions of a changed pair near 2 goes
+down by at least $2r$ at either extrapolation. Indeed, writing the
+two entries relative to 2 as $v,-v'$ for $r\le v,v'\le2r$, their
+new distances to 2 are $2v+v'$ and $2v'+v$. Use
+$F(t)=1/4-|t|+t^2$ near the integer. The exact decrease
+is $2S-4S^2$ with $S=v+v'\in[2r,4r]$. Such pairs lower the global
+mean by $\Omega(r^2)=\Omega(h^3)$. The second kind adds at most
+$7h^4$ to the mean by the quadratic identity. Thus the mean $F$ of
+each extrapolation lies below the danger threshold whenever the
+two representatives were good, since $\delta=o(h^3)$ and all errors
+are bounded by $3\delta/100$ in each ideal extrapolated coordinate.
+
+For each $G_b$ the first kind of pairs can add to the ideal mean at most
+$2\cdot .001r\cdot 3\cdot4r=.024h^3$ by the Lipschitz bound.
+For the second kind all the paths stay farther than $h$ from
+the cuts for large $s$, since the initial distances are at least
+$.02$ and each step is at most $13.125h^2$. Hence
+$G_b=F$ there and the same $7h^4$ estimate applies. Since good
+representatives have mean $G_b$ at most $a-\tau_b+2h^3$, the
+Lipschitz errors $O(\delta)$ leave both extrapolations below every
+global danger threshold. This proves the claimed incompatibility.
+
+Under a uniform common permutation each order of the code is
+uniform over the orbit. As at most one can be assigned the label and
+this shift, the proportion of the orbit so assigned is at most the
+reciprocal code size. Averaging over the tilted law and including
+the exceptional configurations proves the required tilted estimate.
+
+\subsection{Integer digits at many scales}
+Write $A_0=\floor{\log_2 H}$, $\theta=2^{-A_0}Hp^2$ and
+$L=\theta/P$. Choose a uniform raw input on the box in
+Lemma~\ref{innercost} by using $t_0$ independent digit vectors
+in base $2^{b_0}$ above a fixed lower corner $v_0$. Thus the
+actual node input is
+\[
+ v=H\left(v_0+\sum_{l=1}^{t_0}2^{b_0(t_0-l)}d_l\right).
+\]
+We can take $d_l$ to be the coordinatewise floor of $t_l/\Delta$
+for uniform $t_l\in[0,L)^p$ and $\Delta=2^{-b_0}L$.
+Note that $\Delta\ll K^{-34}=o(\delta)$, and any two inputs in
+this box have both extrapolations in the node domain.
+
+Fix a label and a prefix through level $l-1$. Use the scale
+$j=-A_0-b_0(t_0-l+1)$, with $|j|\le 10K$. In the arguments
+$2^j p^2 v/P$ the prefix and base give a fixed offset, the next
+digit contributes $\Delta d_l$, and the suffix contributes less
+than $\Delta$ per coordinate. Thus \eqref{proxy} holds for
+every completion. Take the union of all next-digit cells admitting
+a completion of this label and choose one such completion in each.
+Partition $[0,L)^p$ by cubes of side four, extending the last partial
+cubes outwards. For each cube translate the offset and apply the
+one-scale estimate. The overhang costs a factor of at most
+\[
+ (1+4/L)^p=\exp(o(pr)),
+\]
+since $p/L\le P/p\ll p^{-1/2}$. The conditional probability of an
+eligible digit is therefore at most $\exp(-c_3pr)$ after every
+eligible prefix. Multiplication over the $t_0$ levels gives at most
+$\exp(-c_3t_0pr)$ for the enlarged label.
+
+Summing over the norm values gives the first estimate in
+Lemma~\ref{innercost}. The second follows from
+$r=(10^8s/n)^{3/8}$ and $n\le p/s^2$. Full vectors in dimension
+$p\ge K^{1/10}$ give the last estimate directly by counting.
+\hfill$\square$
+
+\section{Volume growth for the outer record}
+At any outer node we claim
+\[
+ \log(\#\text{outer records})\gg Kd/\sqrt n .              \tag{O}
+\]
+Use raw digit coordinates and the norm which is the maximum of the
+Euclidean block norms. Write $U$ for its unit ball. Fix a record
+class $A$ and put $A_R=A+RU$. Use $R=2^{-j}/(H d^2)$.
+Partition $A$ by its actual centre tuple in raw coordinates at this
+scale. Each part $A_C$ lies in $C+\sqrt n R U$. The $2R$-neighbourhoods
+of distinct parts are disjoint by property 1. Dilate each $A_C+RU$
+about $C$ by the factor $1+1/(\sqrt n+1)$. Each point moves at most
+$R$ in the block norm, so its image belongs to $A_C+2RU$.
+Adding volumes gives
+\[
+ |A_{2R}|\ge(1+1/(\sqrt n+1))^d |A_R|,
+\]
+with vertical bars denoting volume here. Starting at the first such
+radius at least $\sqrt n$, the neighbourhood contains disjoint
+unit cubes up to their boundaries, one per element of $A$.
+End at the last such radius at most $q/\sqrt n$. The volume is then
+at most $(q+2q/\sqrt n)^d$. All scales are available, and there are
+at least $K-O(s)$ doublings since $n\le K^3$. Thus the fraction of
+grid points in $A$ is at most $\exp(-\Omega(Kd/\sqrt n))$.
+
+\section{Counting the colours}\label{count}
+\subsection{Forcing a large terminal to appear on a list}
+
+Write $C=\log F_*$, so that
+$C\ge D\log6$ by the digit residues. For now suppose the root is an outer step.
+Fix a real threshold
+$1\le P_0\le D$. Among the terminals of dimension at least $P_0$, mark those that are
+first-inner nodes or full-inner leaves, and no other terminals. Full-outer leaves are unmarked.
+Mark a parent exactly when at least $m/64$ of its children are marked.
+
+Suppose the root is marked. We show
+\[
+ C\gg K P_0^{5/8}s^{1/8}.                                \tag{M}
+\]
+Use only the subtree of marked vertices connected to the root.
+Let $a_v$ be the number of children of an internal vertex in this
+subtree. For each of its terminal nodes $i$ let $b_i$ be the product
+of the $a_v$ on the path from the root to it, and put
+$t_i=\lceil 100D/\sqrt{b_i}\rceil$. We have $b_i\le D$ by dimensions.
+Set $l=\max(\lceil P_0\rceil,\lceil K^{1/10}\rceil)$ and take a seed $u$ uniform on a cube of
+$l$ integer digits from 0 to $2^{\lfloor K/4\rfloor}-1$.
+Define $E(u)$ on the root box coordinates by putting $t_i u$
+in the first $l$ positions of each subtree terminal, zero elsewhere.
+Independently choose $z_0$ uniform on a root cube of side $2^{b_0t_0}$
+and lower corner $\lfloor q/3\rfloor\mathbf1$ as in Lemma~\ref{innercost}. For two
+independent seeds $u,v$ consider
+\[
+ \begin{aligned}
+ x&=z_0+3E(u),& y&=z_0+2E(u)+E(v),\\
+ z&=z_0+E(u)+2E(v),& w&=z_0+3E(v).
+ \end{aligned}
+\]
+All points are well inside the middle half of the box. Conditional on
+$z_0$, the probability of equality of the outer records of $x,w$ is
+at least $1/F_*$. The probability of identical seeds is at most
+$\exp(-c K l)$.
+
+For distinct seeds, below every internal vertex in the marked subtree,
+all its marked children have nonzero moderate steps. Indeed the ideal
+squared weights $1/b_i$ split equally at every branch and sum to one.
+The actual weights $t_i^2/(100D)^2$ are between these and $1.03$
+times these. Thus each nonzero child has between $1/(1.03a_v)$
+and $1.03/a_v$ times the parent's raw squared step. At a given
+vertex the common dilation cancels in these ratios. The remaining
+children have zero step.
+
+When the root outer records agree, the same holds in every outer
+node along the identity system by property 1. Property 2 forces the
+inner record at $y$ to reveal the inner record of at least one of
+the marked children. Repeating this, any fixed root colour of $y$
+arising from such a collision determines a particular marked
+terminal and a value of its inner record. Indeed the entire selected
+list is revealed, and one may follow the first marked child in each
+such list. The set of marked nodes was fixed independently of the
+seeds and the offset.
+
+Conditional on any $u,v$, the corresponding raw terminal input at
+$y$ is uniform on a translated cube as in Lemma~\ref{innercost}, by the random offset.
+Taking the union over root colours therefore gives
+\[
+ F_*^{-1}\le\exp(-cK l)+F_*\exp(-c'K P_0^{5/8}s^{1/8}).
+\]
+All terminals here have dimension at least $K^{1/10}$, so the seed
+fits and $l\ge P_0^{5/8}s^{1/8}$ for large $s$. This proves (M).
+
+\subsection{If the root is unmarked}
+
+Put $\lambda=1-\log(64/63)/(2\log s)$. Follow all unmarked
+children of each unmarked node, stopping at full-outer leaves
+or at an outer node whose child dimension $n$ is less than $P_0$.
+This frontier meets all paths that stay unmarked. In fact its
+nodes have dimensions $d\ge P_0$, and any unmarked terminal that
+is not a full-outer leaf has dimension less than $P_0$.
+Replacing $d$ by its unmarked child dimensions preserves or increases
+the sum of the $\lambda$-th powers since
+$(63/64)m^{1-\lambda}\ge1$. Thus, summing over the disjoint
+frontier,
+\[
+ \sum d\ \ge\ P_0^{1-\lambda}\sum d^\lambda
+       \ \ge\ P_0^{1-\lambda}D^\lambda .
+\]
+Each of these outer records has log range at least $cKd/\sqrt{P_0}$
+by (O) or full-vector counting. The root outer record determines
+them all. Their full Cartesian product occurs on the raw box because
+the input blocks are disjoint. Consequently
+\[
+ C\gg KD^\lambda P_0^{1/2-\lambda}.                     \tag{U}
+\]
+In the uniform case all children of a given unmarked node are
+unmarked and one can take $\lambda=1$ throughout.
+
+\subsection{Balancing}
+
+Take $P_0=(D^{8\lambda}/s)^{1/(8\lambda+1)}$. This is in $[1,D]$
+for any nonterminal root. The two alternatives give
+\[
+ C\gg K D^{5\lambda/(8\lambda+1)}s^{(\lambda-1/2)/(8\lambda+1)}.
+\]
+Combine this with $C\gg D$, using powers $(8\lambda+1)/(11\lambda+2)$
+and $(3\lambda+1)/(11\lambda+2)$, respectively. This gives
+\[
+ C\gg (KD)^{(8\lambda+1)/(11\lambda+2)}
+             s^{(\lambda-1/2)/(11\lambda+2)}.
+\]
+Use $\lambda\to1$ and $\log N\asymp KD$ to conclude. For a terminal
+root, an inner step has $D\ge K^{1/10}$ and Lemma~\ref{innercost} is stronger than the
+balanced bound, while a full-vector leaf costs $\Omega(KD)$.
+This proves Theorem~\ref{main}.\hfill$\square$
+
+\section*{Scope and provenance}
+The estimate concerns full boxes and the three features in
+Section 1. In particular the first feature requires identification
+even for block distances below the active range. A method using a
+different local implication, a smaller input domain, or a different
+way to treat the two pairs could avoid this limitation. The order
+of $h(N)$ is still unknown.
+
+This supplementary argument was developed by OpenAI Codex (GPT-6)
+for \texttt{enriquegil50}. Independent AI readers examined the
+components adversarially. Suggestions from those readings led to the
+neighbourhood iteration, the treatment of empty lists and the count
+over disjoint subtrees. Finite tests are provided with the paper.
+Neither human peer review nor formal certification is claimed.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Bloom}
+T. F. Bloom, \emph{Erd\H os problem \#160}.
+\link{https://www.erdosproblems.com/160}{Problem page}.
+\bibitem{Rounded}
+enriquegil50 with OpenAI Codex,
+\emph{Rounding the cuts in four-term progression colourings}.
+\link{https://github.com/enriquegil50/open-math-agents/blob/06797ee002a34e28963565da58dc62436d188f70/paper/rounded-cuts.pdf}{Construction and references}, 2026.
+See also D. Pokulevskii,
+\link{https://github.com/555tery/quandle-orbit-series/issues/135\#issuecomment-7682678626}{research log 37}
+and \link{https://github.com/555tery/quandle-orbit-series/issues/135\#issuecomment-7886933959}{log 44}
+for related limitations of spherical tests.
+\end{thebibliography}
+\end{document}

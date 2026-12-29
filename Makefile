@@ -10,6 +10,8 @@ check:
 	$(PYTHON) experiments/lower_checks.py
 	$(PYTHON) experiments/torus.py
 	$(PYTHON) experiments/rounded.py
+	$(PYTHON) experiments/joint_words.py
+	$(PYTHON) experiments/record_cost.py
 	$(PYTHON) experiments/energy_split.py
 	$(PYTHON) experiments/sign_layers.py
 
@@ -26,3 +28,5 @@ paper:
 	cp .build/torus-centres.pdf paper/torus-centres.pdf
 	cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=../.build rounded-cuts.tex
 	cp .build/rounded-cuts.pdf paper/rounded-cuts.pdf
+	cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=../.build record-cost.tex
+	cp .build/record-cost.pdf paper/record-cost.pdf
