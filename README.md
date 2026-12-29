@@ -42,6 +42,10 @@ The inner pair of a progression can share a nearest centre and still lose it on 
 
 The argument averages over perturbations of the individual scores. Each change of membership is detected with an explicit probability. Using it in the count of possible lists reduces the cost per block of length $n$ to $O(n^{7/12}s^{5/4})$ bits per scale, where $s$ is logarithmic in the bit length of a digit. The schedule in Section 6 gives the main exponent $13/19$.
 
+### Limits of the random-centre method
+
+The [cloud cost note](notes/cloud-cost.md) gives a lower bound of $\exp((\log N)^{13/19-o(1)})$ on the number of colours actually used on full digit boxes under the listed requirements on the records. They include auxiliary-point identification for large cells and the separation of competing centre sets in small cells with typical random tables. A [second note](notes/cloud-annulus.md) replaces the latter condition with the danger test itself and requires both comparisons only at the tested distances. The dimension of a cell may depend on the input. The main power is sharp under these assumptions. Improving the general upper bound remains possible by changing how the records work.
+
 ### Earlier construction with rounded cuts
 
 [Rounding the cuts in four-term progression colourings](paper/rounded-cuts.pdf) · [LaTeX](paper/rounded-cuts.tex)
@@ -85,6 +89,7 @@ python3 experiments/levels.py
 python3 experiments/entropy.py
 python3 experiments/witness_barrier.py
 python3 experiments/voronoi.py
+python3 experiments/cloud_cost.py
 ```
 
 * The [random centre tests](experiments/voronoi.py) use rational arithmetic to check 112,288 masked second differences, 5,440 cases of complete gap agreement, 10,006 cases of separation and both stopping rules in 3,104 schedules. The controls include 354 failed extrapolations when only the nearest centre is recorded.
@@ -96,6 +101,7 @@ python3 experiments/voronoi.py
 * The [sign layer certificates](experiments/sign_layers.py) check finite auxiliary models. The optional search described in that file needs python-sat. These models are exploratory.
 * The [lower-bound checks](experiments/lower_checks.py) cover two-sided random thinning with independent coins, moment transfer, the smoothing identity, copying an expanded set and the growth budgets.
 * The [local tests](experiments/checks.py) enumerate 3,148,740 nonconstant modular progressions. Without the logarithmic boundary labels 3,466 nonaffine examples survive. With them the count is zero. The same script checks the extrapolation identities on a rational grid and tests a finite model of the tilted-law estimate by exact polynomial convolution.
+* The [cloud cost checks](experiments/cloud_cost.py) cover reflection pairs, changes at dyadic thresholds, the weights on pairs, margins at the tested distances and the power balances in both notes.
 * The [record cost checks](experiments/record_cost.py) cover swap margins, matching bins, integer prefixes, variable trees and exponent balances.
 * The [simultaneous-shift checks](experiments/joint_words.py) cover conditional fibre counts, multiscale binary codes and the score margins of the example.
 * The [rounded-cut tests](experiments/rounded.py) include 74,304 second differences, 3,750 interval counts, 48 discrete tilts, 3,104 schedules and 4,752 checks of the two kinds of swap. A negative control fails 80 times when a correction term is dropped.

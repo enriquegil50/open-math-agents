@@ -19,6 +19,7 @@ check:
 	$(PYTHON) experiments/entropy.py
 	$(PYTHON) experiments/witness_barrier.py
 	$(PYTHON) experiments/voronoi.py
+	$(PYTHON) experiments/cloud_cost.py
 
 paper:
 	mkdir -p .build
