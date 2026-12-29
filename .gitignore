@@ -1,0 +1,6 @@
+.work/
+__pycache__/
+*.pyc
+.build/
+var/cache/
+paper/records.pdf
